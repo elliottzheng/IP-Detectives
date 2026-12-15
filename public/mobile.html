@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>手机巡堂控制台 · IP探案社</title>
+<style>
+:root{--bg:#080e24;--card:#101a40;--card2:#162458;--bd:#2c428c;--gold:#f5c542;--blue:#4b7bff;--green:#3cf06e;--red:#ff5a5f;--muted:#9fb6ff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:#fff;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column}
+header{flex:none;background:#0c1434;border-bottom:2px solid var(--bd);padding:10px 12px 8px;display:flex;flex-direction:column;gap:6px}
+.top-r{display:flex;align-items:center;gap:8px}
+.ch{font-size:15px;font-weight:900;color:var(--gold);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:12px;font-weight:800;padding:3px 8px;border-radius:10px;background:#1a2b68;color:#cfe0ff;white-space:nowrap}
+.badge.ok{background:#0f4524;color:var(--green)}
+.top-a{font-size:12px;color:#9fb6ff;text-decoration:none;border:1px solid #3c54a8;padding:3px 8px;border-radius:8px;white-space:nowrap}
+.cur-line{font-size:14px;color:#eef3ff;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note-box{background:rgba(245,197,66,.14);border-left:3px solid var(--gold);border-radius:6px;padding:6px 10px;font-size:13px;color:#ffe48a;line-height:1.45}
+.tip-live{display:flex;align-items:center;gap:8px;background:rgba(60,240,110,.15);border:1px solid var(--green);border-radius:8px;padding:6px 10px;font-size:13px;color:#dfffe9}
+.tip-live span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tip-live button{flex:none;background:#a81c24;color:#fff;border:0;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:800}
+main{flex:1;min-height:0;overflow-y:auto;padding:10px 12px 16px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kpi{background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:8px 6px;text-align:center}
+.kpi small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.kpi b{font-size:24px;font-family:Consolas,monospace;line-height:1.1}
+.kpi.k-done b{color:#fff}.kpi.k-ok{border-color:#1e7a42}.kpi.k-ok b{color:var(--green)}.kpi.k-no{border-color:#9e2a32;background:rgba(190,30,45,.16)}.kpi.k-no b{color:#ff7a7f}.kpi.k-wait{border-color:#3a4b88}.kpi.k-wait b{color:#ffd96a}
+.pbar-wrap{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 10px}
+.pbar-h{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:5px}.pbar-h b{color:var(--gold)}
+.pbar{position:relative;height:10px;background:#192556;border-radius:6px;overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .35s}.pbar em{position:absolute;top:0;bottom:0;width:2px;background:var(--gold)}
+.sec{background:var(--card);border:1.5px solid var(--bd);border-radius:14px;overflow:hidden}.sec.err{border-color:#b8323c;background:rgba(165,24,38,.12)}.sec.todo{border-color:#4a5d9e}.sec.ok{border-color:#1c6e3b}
+.sec-h{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;font-size:14px;font-weight:900;border-bottom:1px solid rgba(255,255,255,.08)}
+.sec.err .sec-h{color:#ff8a8f;background:rgba(190,30,45,.2)}.sec.todo .sec-h{color:#ffd96a;background:rgba(245,197,66,.1)}.sec.ok .sec-h{color:#7dff9a;background:rgba(30,130,68,.18)}
+.sec-h small{font-weight:700;opacity:.85}.sec-b{padding:8px 10px}
+.err-list{display:flex;flex-direction:column;gap:6px}.err-row{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.28);border:1px solid rgba(255,105,110,.35);border-radius:10px;padding:8px 10px}
+.seat{flex:none;min-width:44px;text-align:center;font-family:Consolas,monospace;font-size:13px;font-weight:900;background:#1d2e72;color:#ffd96a;padding:3px 6px;border-radius:7px}.err-row .seat{background:#7d1822;color:#fff}
+.nm{font-size:15px;font-weight:900;color:#fff;white-space:nowrap}.why{flex:1;min-width:0;font-size:13px;color:#ffb4b8;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{display:inline-flex;align-items:center;gap:5px;background:#162456;border:1px solid #3550a8;border-radius:9px;padding:6px 9px;font-size:14px;font-weight:700;color:#eef3ff}
+.chip .sn{font-family:Consolas,monospace;font-size:12px;color:#ffd96a;font-weight:900}.chip.off{opacity:.48;border-style:dashed}.chip.okc{background:#0f3620;border-color:#268a4c;color:#d6ffe4}.chip.okc .sn{color:#7dff9a}.chip em{font-style:normal;font-size:11px;color:#9fb6ff}
+.empty{font-size:13px;color:#8fa6e6;text-align:center;padding:8px 4px}
+details.sec summary{list-style:none;cursor:pointer}details.sec summary::-webkit-details-marker{display:none}details.sec summary::after{content:"展开 ▾";font-size:12px;opacity:.85}details.sec[open] summary::after{content:"收起 ▴"}
+.ln-list{display:flex;flex-direction:column;gap:6px}.ln-item{display:flex;align-items:center;gap:8px;background:#121e4c;border:1.5px solid #2b4088;border-radius:10px;padding:7px 9px}.ln-item.ans{border-color:var(--green);background:#0d3320}.ln-item.cur{box-shadow:0 0 0 2px var(--gold)}
+.ln-tx{flex:1;min-width:0;font-size:13px;line-height:1.4;color:#e6eeff}.ln-tx b{color:var(--green);margin-left:4px}.ln-btn{flex:none;background:#2644a8;color:#fff;border:0;border-radius:8px;padding:7px 11px;font-size:13px;font-weight:800}
+.story-card{background:var(--card);border:1.5px solid var(--bd);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.story-card h3{font-size:14px;color:var(--gold)}.story-card p{font-size:15px;line-height:1.6;color:#eef3ff}.story-next{font-size:13px;color:var(--muted);padding-top:6px;border-top:1px dashed #2c428c}
+.mini-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.mini-acts button{background:#1c2f78;color:#fff;border:1px solid #4b7bff;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:800}
+footer{flex:none;background:#0b1332;border-top:2px solid var(--bd);padding:8px 10px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.ctx-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.ctx-row::-webkit-scrollbar{display:none}
+.cbtn{flex:1 0 auto;min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid #3a54b2;background:#162560;color:#fff;font-size:14px;font-weight:800;white-space:nowrap}
+.cbtn:active,.nbtn:active{transform:scale(.97);filter:brightness(1.15)}.cbtn.open{background:#126832;border-color:#3cf06e}.cbtn.lock{background:#8c5408;border-color:#f5c542}.cbtn.rev{background:#a81c24;border-color:#ff7a7f}.cbtn.tip{background:#2d2068;border-color:#a288ff;color:#ffe9a0}.cbtn.peek{background:#153c6e;border-color:#6cc8ff}.cbtn.ep2{background:#9b1d28;border-color:#ff8a7a}
+.nav-row{display:grid;grid-template-columns:1fr 2.2fr;gap:8px}.nbtn{min-height:52px;border-radius:13px;border:2px solid #4b7bff;background:#1a2b6c;color:#fff;font-size:17px;font-weight:900}
+.nbtn.next{background:linear-gradient(180deg,#2d6bf2,#1743b8);border-color:#8eb8ff;font-size:19px;box-shadow:0 4px 16px rgba(45,107,242,.4)}.nbtn.next.hot{background:linear-gradient(180deg,#e5a918,#b57704);border-color:#fff0a8;color:#1d1100}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(3,7,20,.78);display:none;flex-direction:column;justify-content:flex-end}.modal.on{display:flex}
+.sheet{background:#0f1940;border-top:3px solid var(--gold);border-radius:18px 18px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));max-height:78vh;display:flex;flex-direction:column;gap:10px}
+.sh-h{display:flex;align-items:center;justify-content:space-between}.sh-h h3{font-size:16px;color:var(--gold)}.sh-x{background:#243578;color:#fff;border:0;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:800}
+.presets{display:flex;flex-direction:column;gap:7px;overflow-y:auto}.pre{text-align:left;background:#16255e;border:1.5px solid #3c56b0;color:#fff;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700;line-height:1.4}.pre:active{background:#24409c;border-color:var(--gold)}
+.tip-in{display:flex;gap:8px}.tip-in input{flex:1;min-width:0;background:#08102c;border:2px solid #4b7bff;border-radius:10px;padding:10px 12px;color:#fff;font-size:15px}.tip-in button{flex:none;background:var(--gold);color:#201200;border:0;border-radius:10px;padding:0 16px;font-size:15px;font-weight:900}
+.toc-list{overflow-y:auto;display:flex;flex-direction:column;gap:6px}.toc-ch{font-size:13px;font-weight:900;color:var(--gold);padding:8px 10px;background:#16245c;border-radius:8px;text-align:left;border:0}.toc-st{font-size:14px;color:#dfe8ff;padding:8px 12px;background:#101b46;border:1px solid #263a82;border-radius:8px;text-align:left}.toc-st.cur{border-color:var(--gold);background:#1b2e74;color:#fff;font-weight:800}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:120;background:rgba(16,32,88,.96);border:2px solid var(--gold);color:#ffe9a0;padding:8px 16px;border-radius:12px;font-size:14px;font-weight:800;display:none}.toast.on{display:block}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-r">
+    <div class="ch" id="mCh">连接课堂中…</div>
+    <span class="badge" id="mStep">—</span>
+    <span class="badge ok" id="mCnt">0 人</span>
+    <a class="top-a" id="pcLink" href="teacher">电脑版</a>
+  </div>
+  <div class="cur-line" id="mCur">正在同步当前进度…</div>
+  <div class="note-box" id="mNote" style="display:none"></div>
+  <div class="tip-live" id="mTipLive" style="display:none"><span id="mTipTxt"></span><button type="button" id="mClearTip">撤回</button></div>
+</header>
+<main id="mMain"></main>
+<footer>
+  <div class="ctx-row" id="mCtx"></div>
+  <div class="nav-row">
+    <button type="button" class="nbtn" id="mPrev">◀ 上一步</button>
+    <button type="button" class="nbtn next" id="mNext">下一步 ▶</button>
+  </div>
+</footer>
+<div class="modal" id="tipModal">
+  <div class="sheet">
+    <div class="sh-h"><h3>💡 推送提示到大屏与学生端</h3><button type="button" class="sh-x">关闭</button></div>
+    <div class="tip-in"><input id="tipInput" type="text" maxlength="60" placeholder="输入自定义提示（自动显示 25 秒）…"><button type="button" id="btnSendTip">发送</button></div>
+    <div class="presets" id="tipPresets"></div>
+  </div>
+</div>
+<div class="modal" id="tocModal">
+  <div class="sheet">
+    <div class="sh-h"><h3>📑 快速跳转章节与任务</h3><button type="button" class="sh-x">关闭</button></div>
+    <div class="toc-list" id="tocList"></div>
+  </div>
+</div>
+<div class="toast" id="mToast"></div>
+<script src="js/core/parser.js"></script>
+<script src="js/core/common.js"></script>
+<script src="js/core/teacher-core.js"></script>
+<script src="js/mobile.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>IP探案社 · 侦探手册</title>
+<link rel="stylesheet" href="css/student.css">
+<link rel="stylesheet" href="css/student_v2.css">
+<link rel="stylesheet" href="css/conv.css">
+<link rel="stylesheet" href="css/lobby.css">
+<link rel="stylesheet" href="css/student_v7.css">
+<link rel="stylesheet" href="episode/episode.css">
+</head>
+<body>
+<div id="app">
+  <div id="standby" class="hide">
+    <video class="sb-art" src="assets/video_lo/cover_idle.mp4" poster="assets/bg/cover_idle_poster.jpg" autoplay muted loop playsinline disablepictureinpicture></video><div class="sb-shade"></div>
+    <div class="sb-logo"><div class="sb-ip">IP</div><div class="sb-main">探案社</div><div class="sb-ep"></div></div>
+    <button class="sb-go" id="sbGo">点击进入</button>
+    <div class="sb-tip">见习侦探，欢迎来到法庭</div>
+  </div>
+  <div id="login" class="hide">
+    <div class="logo">IP 探案<em>社</em></div>
+    <div class="sub" id="loginSub"></div>
+    <div class="login2"><div class="seatbox"><input id="seat" class="big mono" inputmode="numeric" maxlength="4" placeholder="座号" autocomplete="off"><span class="seatdd" id="seatDd" title="选座号"></span><div id="seatPick" class="hide"></div></div><input id="nm" class="big" maxlength="12" placeholder="姓名" autocomplete="off"></div>
+    <div class="small" id="nmTip"></div>
+    <div id="loginErr" class="lerr"></div><button class="btn" id="joinBtn">领取侦探证</button>
+    <div class="small" id="connInfo"></div>
+    <p class="small hide" id="rvLink"><a href="review.html" style="color:#9fb6ff">侦探训练营（不用登录）</a></p>
+  </div>
+  <div id="game" class="hide">
+    <div id="top">
+      <div class="tb-logo"><span class="tb-ip">IP</span><b>探案社</b><small id="tCh"></small></div>
+      <div id="freeCtl" class="hide"><span class="fr-tag">自由游玩</span><button data-f="prev" title="上一步（←）">◀</button><button data-f="next" class="fr-next" title="下一步（→ / 回车）">下一步 ▶</button><button data-f="toc" title="选章节 / 从头再玩"><i data-ic="list"></i></button></div>
+      <div class="tb-me"><span class="tb-card" title="你的侦探证"><i data-ic="search"></i><b id="tName"></b></span><span class="hearts" id="tHp"></span><span class="sc" id="tSc"></span><button id="tbOut" class="tb-out" title="退出登录（换人或登错座号时用）"><i data-ic="logout"></i>退出</button></div>
+      <span id="recBtn" title="证物册（知识字典）"><i data-ic="files"></i> 证物册 <b id="recN">0</b></span><span id="convBtn" title="进制转换器：输入 0~255，查二进制和十六进制"><i data-ic="calc"></i> 进制转换器</span><span id="fsBtn" title="全屏"><i data-ic="expand"></i></span>
+    </div>
+    <div id="lobby" class="hide"></div>
+    <div id="arena" class="watching">
+      <div id="stageBox"><iframe id="stageFrame" title="法庭" allow="autoplay; fullscreen"></iframe><div id="deskBar" class="hide"><button type="button" id="deskSwitch"><i data-ic="tv"></i> 看大屏剧情</button><button type="button" id="deskBook"><i data-ic="files"></i> 证物册</button></div><div id="evPresent" class="hide"></div></div>
+      <main id="main"></main>
+    </div>
+  </div>
+</div>
+<div id="book"></div>
+<div id="convBox"><div class="bk-head"><b><i data-ic="calc"></i> 进制转换器</b><span class="bk-x" id="convX"><i data-ic="x"></i></span></div><p class="bk-tip">输入 0~255 转成二进制，再自己对照下方分类表判断类别。随便用，不扣分。</p><div id="convIn"></div></div>
+<div id="fb" class="hide"></div>
+<div id="modal" class="modal hide"><div class="box" id="mbox"></div></div>
+<script src="js/core/parser.js"></script>
+<script src="js/core/common.js"></script>
+<script src="js/core/registries.js"></script>
+<script src="js/widgets/conv.js"></script>
+<script src="js/widgets/simcmd.js"></script>
+<script src="episode/client-student.js"></script>
+<script src="js/lobby.js"></script>
+<script src="js/student.js"></script>
+</body>
+</html>

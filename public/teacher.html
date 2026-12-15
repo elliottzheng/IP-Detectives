@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>IP探案社 · 老师控制台</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;background:#0b0f24;color:#e8ecff;font-family:"Microsoft YaHei",sans-serif;display:grid;grid-template-columns:330px 1fr 420px;grid-template-rows:auto 1fr;gap:12px;padding:12px;overflow:hidden}
+.r{color:#ff6b6b}.g{color:#3cf06e}.b{color:#6cc8ff}.y{color:#f5c542}
+header{grid-column:1/4;display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:linear-gradient(90deg,#1d3c8c,#13255e);border-radius:12px;padding:10px 18px;border-bottom:3px solid #f5c542}
+header h1{font-size:22px;letter-spacing:3px;white-space:nowrap}header h1 em{font-style:normal;color:#f5c542}
+.pill{background:#0a1440;border:2px solid #4b7bff;padding:5px 12px;border-radius:18px;font-size:15px;white-space:nowrap}
+.pill b{color:#3cf06e;font-family:Consolas,monospace;font-size:17px}
+.sp{flex:1}
+select,input[type=text]{background:#0a1440;color:#fff;border:2px solid #4b7bff;border-radius:8px;padding:4px 8px;font-size:14px}
+label{font-size:14px;white-space:nowrap}
+#extraSettingsBox{display:inline-flex;align-items:center;flex-wrap:wrap;gap:12px}
+.panel{background:#121a3d;border:2px solid #263a85;border-radius:14px;padding:14px;overflow:auto;min-height:0}
+.panel h3{font-size:16px;color:#9fb6ff;letter-spacing:2px;margin:4px 0 10px}
+#tree .ch{font-weight:900;color:#f5c542;margin:12px 0 4px;font-size:15px;cursor:pointer}
+#tree .st{padding:4px 8px;border-radius:6px;font-size:13px;color:#aab6e0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tree .st:hover{background:#1d2a60}#tree .st.done{color:#5d6b9a}#tree .st.cur{background:#f5c542;color:#2a1a00;font-weight:900}#tree .st.key{color:#ff9b6b}
+#center{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
+#center>*{flex:none}
+#pv{position:relative;width:100%;aspect-ratio:16/9;border:3px solid #4b7bff;border-radius:10px;overflow:hidden;background:#000;flex:none;max-height:52vh}
+#pv iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none}
+#cur{background:#0a0f2a;border-radius:10px;padding:10px 14px;font-size:17px;line-height:1.6;min-height:64px}
+#cur small{color:#9fb6ff;display:block;font-size:13px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.b{flex:1;min-width:90px;text-align:center;padding:12px 6px;border-radius:10px;font-size:17px;font-weight:900;border:2px solid #fff3;cursor:pointer;background:#1a2350;color:#fff;user-select:none}
+.b:hover{filter:brightness(1.2)}.b:active{transform:translateY(2px)}
+.b.next{background:linear-gradient(180deg,#5aa0ff,#1d4fb8);flex:2;font-size:24px}
+.b.open{background:linear-gradient(180deg,#3cf06e,#0f8a3a);color:#002a10}
+.b.lock{background:#555}.b.reveal{background:linear-gradient(180deg,#ff6a4d,#b81d1d)}.b.dis{opacity:.35;pointer-events:none}
+#lines .ln{display:flex;gap:6px;align-items:center;margin:4px 0;font-size:13px}
+#lines .ln span{flex:1;padding:6px 8px;border-radius:6px;background:#0a1a10;color:#3cf06e;cursor:pointer}
+#lines .ln span.cur{outline:2px solid #ff3}#lines .ln span.ans{background:#1f3a10}
+#lines .ln button{background:#1d4fb8;color:#fff;border:0;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:800}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.stat div{background:#0a0f2a;border-radius:10px;padding:8px;text-align:center;font-size:13px}
+.stat b{display:block;font-size:32px;color:#f5c542}
+.dist .r2{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:13px}
+.dist .r2 span{width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dist .r2 i{height:16px;border-radius:4px;background:#4b7bff;display:block;min-width:2px}.dist .r2.ok i{background:#3cf06e}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:4px 6px;border-bottom:1px solid #1d2a60;text-align:left;white-space:nowrap}
+th{color:#9fb6ff;font-weight:600}.off{opacity:.45}
+.hint{font-size:12px;color:#7f8fc0;line-height:1.7}
+kbd{background:#263a85;border-radius:4px;padding:0 5px;font-family:Consolas}
+.note{margin-top:6px;padding:6px 10px;border-radius:8px;background:#2a2200;border-left:4px solid #f5c542;font-size:14px;line-height:1.6;color:#ffe9a8}
+.danger{background:#5a1010;color:#fff;border:1px solid #f66;border-radius:6px;padding:4px 10px;cursor:pointer}
+.gi{width:1.2em;height:1.2em;object-fit:contain;vertical-align:-.25em;display:inline-block;flex:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.ic{width:1em;height:1em;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block}.ic .f{fill:currentColor;stroke:none}
+.medal{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;font-weight:900;font-family:Georgia,serif;font-size:.9em;color:#fff;background:#3a4a7a;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+.medal.m1{background:radial-gradient(circle at 35% 30%,#fff3b0,#f5c542 45%,#a86b00);color:#4a2c00}
+.medal.m2{background:radial-gradient(circle at 35% 30%,#fff,#c8d0dc 45%,#6b7686);color:#2a3240}
+.medal.m3{background:radial-gradient(circle at 35% 30%,#ffd9b0,#d08540 45%,#7a3e10);color:#3a1c00}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="headerTitle">IP 探案<em>社</em> · 控制台</h1>
+  <div class="pill" id="urls">学生地址 …</div>
+  <div class="pill">班级 <select id="clsSel" title="选好后只有这个班名单里的学生能登录"></select> <button class="b" id="btnRoster" style="flex:none;padding:3px 10px;font-size:13px"><i data-ic="users"></i> 名单</button></div>
+  <div class="pill">在线 <b id="online">0</b> / <span id="joined">0</span></div>
+  <div class="pill"><i data-ic="timer"></i> <span id="timer">00:00</span></div>
+  <button class="b" id="btnOpenStage" style="flex:none;padding:6px 14px;font-size:15px"><i data-ic="tv"></i> 打开投影大屏</button>
+  <button class="b" id="btnRecords" style="flex:none;padding:6px 14px;font-size:15px;background:#1c4028;border-color:#3cf06e"><i data-ic="files"></i> 做题记录</button>
+  <div class="sp"></div>
+  <label><input type="checkbox" id="pvSnd"> <i data-ic="volume"></i> 控制台出声</label>
+  <label>配音 <select id="sVoice"><option value="all">全部台词</option><option value="shout">仅关键喊声</option><option value="off">关闭</option></select></label>
+  <label>配音音量 <input type="range" id="sVolVoice" min="0" max="1" step="0.05" style="width:70px;vertical-align:middle"></label>
+  <label>音乐 <input type="range" id="sVolBgm" min="0" max="1" step="0.05" style="width:70px;vertical-align:middle"></label>
+  <label>音效 <input type="range" id="sVolSfx" min="0" max="1" step="0.05" style="width:70px;vertical-align:middle"></label>
+  <label>封面IP <select id="sHostIp" style="max-width:190px"><option value="">自动（优先以太网）</option></select></label>
+  <label>进度 <select id="sProg"><option value="none">都不显示（默认）</option><option value="stage">只在大屏</option><option value="all">大屏+学生屏</option></select></label>
+  <label>质证 <select id="sCross"><option value="reveal">选定后公布（默认）</option><option value="instant">即时判定</option></select></label>
+  <label>预告 <select id="sPv"><option value="zh">中文版</option><option value="jp">日语版</option><option value="both">中日轮流</option><option value="off">关闭待机</option></select></label>
+  <label>学生视频 <select id="sStuVid"><option value="hd">高清（默认）</option><option value="lo">流畅（低码率）</option></select></label>
+  <span id="extraSettingsBox"></span>
+  <button class="b" id="btnMobile" style="flex:none;padding:4px 12px;font-size:13px;background:#16306e;border-color:#6cc8ff">手机巡堂版</button>
+  <label><input type="checkbox" id="sFree"> <b style="color:#3cf06e">自由游玩</b></label>
+</header>
+
+<div class="panel" id="treeP"><h3>▍剧本（点击跳转）</h3><div id="tree"></div>
+  <p class="hint" style="margin-top:14px"><button class="danger" id="btnReset">重置课堂</button>　<button class="danger" id="btnReload" style="background:#1d2a60;border-color:#4b7bff">重新载入剧本</button></p></div>
+
+<div id="center">
+  <div id="pv"><iframe id="pvf" allow="autoplay"></iframe></div>
+  <div id="cur"></div>
+  <div class="ctrl"><div class="b" data-ctrl="prev">◀ 上一步</div><div class="b" data-ctrl="replay">↻ 重播</div><div class="b next" data-ctrl="next">下一步 ▶</div></div>
+  <div class="ctrl" id="ans"><div class="b open" data-ctrl="open">① 开放作答</div><div class="b lock" data-ctrl="lock">② 锁定</div><div class="b reveal" data-ctrl="reveal">③ 公布答案</div><div class="b" id="hintBtn" data-ctrl="hint"><i data-ic="bulb"></i> 提示</div></div>
+  <div id="lines"></div>
+  <p class="hint">快捷键：<kbd>空格</kbd>/<kbd>→</kbd> 下一步　<kbd>←</kbd> 上一步　<kbd>O</kbd> 开放　<kbd>L</kbd> 锁定　<kbd>R</kbd> 公布　<kbd>H</kbd> 提示　<kbd>1</kbd>~<kbd>5</kbd> 追问对应证言</p>
+</div>
+
+<div class="panel"><h3>▍实时作答</h3><div id="stats"><p class="hint">当前步骤没有作答</p></div>
+  <h3 style="margin-top:16px">▍侦探名单（积分 · 红心 · IP）</h3><table id="board"></table></div>
+
+<div id="rosterM" style="display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);align-items:center;justify-content:center">
+  <div style="background:#101632;border:3px solid #f5c542;border-radius:16px;padding:18px 22px;width:min(640px,94vw);max-height:90vh;overflow:auto">
+    <h3>▍班级名单（跨剧集共享）</h3>
+    <p class="hint">每行一位学生：<b>班级,座号,姓名</b>（座号 1~60）。Excel 选中三列直接复制粘贴或选择 CSV 文件。</p>
+    <p style="margin:8px 0"><a href="api/roster/sample" download style="color:#6cc8ff">下载名单样例（CSV）</a>　<input type="file" id="rosterFile" accept=".csv,.txt"></p>
+    <textarea id="rosterTxt" rows="8" style="width:100%;background:#0a0f2a;color:#fff;border:2px solid #4b7bff;border-radius:8px;padding:8px;font-family:Consolas,monospace" placeholder="七年级1班,1,张三&#10;七年级1班,2,李四"></textarea>
+    <p style="margin:8px 0"><button class="b" id="btnRosterImport" style="padding:6px 16px">导入</button> <span id="rosterMsg" class="hint"></span></p>
+    <h3 style="margin-top:10px">▍已导入的班级</h3><div id="rosterList"></div>
+    <p style="text-align:right;margin-top:10px"><button class="b" id="btnRosterClose" style="padding:6px 16px">关闭</button></p>
+  </div></div>
+
+<div id="recordsM" style="display:none;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.76);align-items:center;justify-content:center">
+  <div style="background:#101632;border:3px solid #3cf06e;border-radius:16px;padding:18px 22px;width:min(1160px,96vw);max-height:90vh;display:flex;flex-direction:column;gap:10px;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <h3 style="margin:0;color:#3cf06e">▍学生做题记录与课堂存档（按剧集自动持久保存）</h3>
+      <select id="recSess"></select>
+      <button class="b" id="btnRecRefresh" style="flex:none;padding:5px 12px;font-size:13px">刷新</button>
+      <a id="recExpSum" href="api/records/export?type=summary" download style="color:#ffd96a;font-size:13px;font-weight:700">导出成绩汇总(CSV)</a>
+      <a id="recExpLog" href="api/records/export?type=log" download style="color:#6cc8ff;font-size:13px;font-weight:700">导出逐条流水(CSV)</a>
+      <div class="sp"></div>
+      <button class="b" id="btnRecClose" style="flex:none;padding:5px 14px;font-size:14px">关闭</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <button class="b" id="recTabStu" style="flex:none;padding:5px 14px;font-size:14px">按学生汇总</button>
+      <button class="b" id="recTabLog" style="flex:none;padding:5px 14px;font-size:14px">逐条做题流水</button>
+      <input type="text" id="recFilter" placeholder="按姓名或题号筛选…" style="width:180px">
+      <span id="recMeta" class="hint"></span>
+    </div>
+    <div id="recBody" style="flex:1;min-height:0;overflow:auto;border:1px solid #263a85;border-radius:10px;padding:10px;background:#0a0f2a"></div>
+  </div></div>
+
+<script src="js/core/parser.js"></script>
+<script src="js/core/common.js"></script>
+<script src="js/core/teacher-core.js"></script>
+<script src="js/teacher.js"></script>
+</body>
+</html>

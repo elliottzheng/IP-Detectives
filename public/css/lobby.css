@@ -1,0 +1,106 @@
+/* ===== 课前待机大厅 ===== */
+#lobby{flex:1;overflow:auto;padding:12px 14px 90px}
+.lb-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:16px}
+.lb-hi b{color:#f5c542;font-size:20px}
+.lb-wait{display:flex;align-items:center;gap:6px;color:#cfe0ff;flex:1}
+.lb-wait i{width:12px;height:12px;border-radius:50%;background:#f5c542;box-shadow:0 0 10px #f5c542;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.lb-bd{display:flex;align-items:center;gap:5px;font-weight:900;font-size:14px;padding:4px 12px;border-radius:16px;background:#2a1a1a;border:2px solid #8a3a3a;color:#ffb0a0}
+.lb-bd.ok{background:#0e3a1e;border-color:#3cf06e;color:#9fffb8}
+.lb-bd .ic,.lb-bd .gi{width:18px;height:18px}
+.lb-grid{display:grid;grid-template-columns:1.15fr 1fr .85fr;gap:12px;align-items:start}
+.lb-c{margin:0}
+.lb-c h3{display:flex;align-items:center;gap:8px;font-size:19px;color:#f5c542;margin-bottom:10px}
+.lb-c h3 .ic,.lb-c h3 .gi{width:26px;height:26px}
+.lb-tip{font-size:14px;color:#cfe0ff;line-height:1.7;margin-bottom:8px}
+.lb-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px}
+.lb-steps span{font-size:12px;text-align:center;padding:6px 2px;border-radius:8px;background:#13255e;color:#9fb6ff;cursor:pointer;border:2px solid transparent}
+.lb-steps span.on{background:#f5c542;color:#2a1a00;font-weight:900}
+.lb-step{min-height:200px;font-size:15px;line-height:1.7}
+.lb-step>p{margin-top:8px}
+.lb-nav{display:flex;gap:8px;margin:8px 0}
+.lb-nav .btn{flex:1;margin:0}
+.btn.ghost{background:#13255e}
+.lb-ver{display:flex;gap:8px;margin-top:6px}
+.lb-ver input{font-size:20px;padding:10px}
+.lb-ver .btn{width:auto;flex:none;margin:0;padding:10px 16px}
+/* 仿真键盘：Win 按住、R 轻点 */
+.kb{background:#1a1f33;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;width:max-content;margin:0 auto;box-shadow:inset 0 -4px 0 #0b0e1a}
+.kr{display:flex;gap:6px}
+.kr i{font-style:normal;width:42px;height:40px;border-radius:7px;background:#e8ecff;color:#222;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #8a90a8;font-size:15px}
+.kr i.w{width:56px;font-size:12px}
+.kr i.sp{width:150px}
+.kr:nth-child(2){padding-left:12px}
+.kr i.win kbd{background:none;box-shadow:none;padding:0}
+.kr i.hk{outline:3px solid #f5c542}
+.kr i.win{animation:kWin 3s infinite}
+.kr i.r{animation:kR 3s infinite}
+@keyframes kWin{0%,8%{transform:none;box-shadow:0 4px 0 #8a90a8}12%,80%{transform:translateY(4px);box-shadow:0 0 0 #8a90a8;background:#ffe48a}86%,100%{transform:none}}
+@keyframes kR{0%,38%{transform:none}42%,52%{transform:translateY(4px);box-shadow:0 0 0 #8a90a8;background:#ffe48a}56%,100%{transform:none}}
+/* 仿“运行”框 */
+.win7{background:#f0f0f0;color:#222;border-radius:6px;border:1px solid #888;width:min(320px,100%);margin:0 auto;font-size:13px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.win7 .wt{background:#fff;padding:6px 10px;font-weight:700;border-bottom:1px solid #ddd}
+.win7 p{padding:8px 10px 0;margin:0}
+.win7 .wi{padding:8px 10px;display:flex;align-items:center;gap:6px}
+.win7 .wi span{flex:1;background:#fff;border:1px solid #7a9ad0;padding:3px 6px;font-size:15px}
+.win7 .wb{display:flex;justify-content:flex-end;gap:6px;padding:6px 10px 10px}
+.win7 .wb span{border:1px solid #999;background:#e5e5e5;padding:3px 16px;border-radius:3px}
+.win7 .wb .hk{outline:3px solid #f5c542;background:#cfe3ff}
+.typing,.typing2{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;border-right:2px solid #333;animation:type 3s steps(3) infinite}
+.typing2{border-color:#ccc;animation:type2 4s steps(8) infinite}
+@keyframes type{0%{width:0}60%,100%{width:3ch}}
+@keyframes type2{0%{width:0}60%,100%{width:8ch}}
+/* 进制试手题 */
+.lb-qs{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.lb-q{background:#0a0f2a;border:2px solid #263a85;border-radius:10px;padding:8px 10px;font-size:14px}
+.lb-q.ok{border-color:#3cf06e}
+.lb-q>div{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.lb-o{font:inherit;font-weight:800;color:#fff;background:#13255e;border:2px solid #4b7bff;border-radius:8px;padding:4px 12px;cursor:pointer}
+.lb-o.ok{background:#0e3a1e;border-color:#3cf06e}
+.lb-o.no{background:#3a0e0e;border-color:#ff4d4d;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* 号外 & 角色 */
+.lb-paper{background:#f7ecd0;color:#3a2a10;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.7;border:2px solid #8a6a2a}
+.lb-paper .r{color:#c0201c}.lb-paper .y{color:#a06a00}
+.lb-cast{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center}
+.lb-cast div{background:#0a0f2a;border-radius:10px;padding:4px 2px;overflow:hidden}
+.lb-cast img{width:100%;height:84px;object-fit:cover;object-position:top}
+.lb-cast b{display:block;font-size:12px}.lb-cast small{font-size:10px;color:#9fb6ff}
+.lb-mys img{filter:brightness(0) drop-shadow(0 0 6px #6cf0ff)}
+.lb-mys b{color:#6cf0ff}
+.lb-mt{font-size:12px;color:#9fb6ff;margin-top:6px;line-height:1.6}
+/* 课前弹幕条 */
+.lb-dm{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(180deg,#14266a,#0b1640);border-top:3px solid #f5c542}
+.lb-dm.lock{filter:grayscale(.6)}
+.lb-dmt{display:flex;align-items:center;gap:6px;font-weight:900;color:#ffd96a;font-size:14px;margin-right:4px}
+.lb-dmt .ic,.lb-dmt .gi{width:20px;height:20px}
+.lb-dm button{font:inherit;font-size:14px;font-weight:800;color:#fff;background:#1d3c8c;border:2px solid #6c8cff;border-radius:16px;padding:4px 12px;cursor:pointer}
+.lb-dm button:hover{background:#2a52b8}
+.lb-dm button.sent{background:#3cf06e;color:#002a10}
+/* 金边隐藏线索卡 */
+.modal.center{align-items:center}
+.gold-card{text-align:center;background:linear-gradient(160deg,#3a2a08,#1a1204);border:4px solid #f5c542;border-radius:18px;padding:18px 18px 8px;box-shadow:0 0 0 3px #7a5a10,0 0 40px rgba(245,197,66,.5);animation:fbPop .4s cubic-bezier(.2,1.6,.4,1)}
+.gold-card .gc-tag{display:inline-flex;align-items:center;gap:6px;font-weight:900;color:#2a1a00;background:#f5c542;border-radius:14px;padding:2px 14px}
+.gold-card .gc-ic .gi,.gold-card .gc-ic .ic{width:72px;height:72px;margin:10px 0 4px}
+.gold-card h2{color:#ffd96a;font-size:21px}
+.gold-card p{color:#f7ecd0;font-size:15px;line-height:1.7;text-align:left;margin-top:8px}
+.evd.gold,.ev.gold{border-color:#f5c542!important;box-shadow:0 0 0 2px #7a5a10,0 0 14px rgba(245,197,66,.45)}
+/* 右上角：进制转换器抽屉 */
+#convBtn{font-size:16px;cursor:pointer;padding:2px 8px;border-radius:8px;background:#0a1440;border:2px solid #4b7bff;display:flex;align-items:center;gap:4px;white-space:nowrap}
+#convBtn .gi,#convBtn .ic{width:22px;height:22px}
+#convBox{position:fixed;top:0;right:0;bottom:0;width:min(460px,96vw);z-index:46;background:rgba(10,15,40,.96);backdrop-filter:blur(6px);border-left:4px solid #6cf0ff;padding:14px 14px 30px;overflow:auto;transform:translateX(105%);transition:transform .25s}
+#convBox.open{transform:none}
+/* 正课：数字位格（替代灯泡） */
+.bit .b{border-radius:10px!important;background:#141c44!important;border:3px solid #34407a!important;color:#7f8fc0!important;font-family:Consolas,monospace;box-shadow:none!important}
+.bit .b.on{background:#0f5a6e!important;border-color:#6cf0ff!important;color:#fff!important}
+.tk-acc span.tap{cursor:pointer;color:#ffd96a;text-decoration:underline dashed}
+.tk-acc span.on{color:#ff4d4d;font-weight:900}
+.v6g span.m small{display:block;font-size:11px;color:#9fb6ff;font-family:"Microsoft YaHei"}
+@media (max-width:1100px){.lb-grid{grid-template-columns:1fr 1fr}.lb-news{grid-column:1/-1}}
+@media (max-width:700px){.lb-grid{grid-template-columns:1fr}#convBtn{font-size:0;gap:0}}
+
+/* 登录：座号 + 姓名 */
+.login2{display:flex;gap:10px}
+.login2 #seat{flex:0 0 110px}
+.lerr{min-height:24px;margin-top:10px;color:#ff8a8a;font-weight:800}
+@media (max-width:700px){.lb-dm{max-height:34vh;overflow:auto}.lb-dm button{font-size:12px;padding:3px 8px}#lobby{padding-bottom:150px}}

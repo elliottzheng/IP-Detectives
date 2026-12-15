@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>IP探案社 · 大屏</title>
+<link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/stage_v2.css">
+<link rel="stylesheet" href="css/stage_v7.css">
+<link rel="stylesheet" href="episode/episode.css">
+</head>
+<body>
+<div id="viewport"><div id="shaker" class="layer">
+  <div id="bg" class="layer"></div>
+  <div id="speed" class="layer"><div class="rays"></div></div>
+  <div id="danmaku" class="layer"></div>
+  <div id="charWrap"><img id="char" alt=""><canvas id="clip" class="hide"></canvas></div>
+  <video id="fullvideo" class="hide" playsinline></video>
+  <div id="chapter"></div>
+  <div id="hud"><span id="online"></span><span id="hplabel" class="hide">全班破案进度</span><div id="hp" class="hide"><div id="hpfill"></div><div id="hpgoal"></div><span id="hpnum"></span></div></div>
+  <div id="act"><div class="in"><span id="actIc"></span><b>侦探行动</b><span id="actT"></span></div></div>
+  <div id="offline" class="hide"></div>
+  <div id="ending" class="hide"></div>
+  <div id="testTitle" class="hide"></div>
+  <div id="live" class="hide"><h4>▍全班作答</h4>
+    <div class="row"><span>已作答</span><span><b id="lvA">0</b> / <span id="lvT">0</span></span></div>
+    <div class="bar"><i id="lvBar" style="width:0%"></i></div>
+    <div class="row"><span>正确</span><span id="lvOk">0</span></div>
+    <div class="row"><span>答错 / 未出示</span><span><b id="lvNo">0</b> / <b id="lvNone">0</b></span></div>
+    <div class="state" id="lvState"></div><div class="first" id="lvFirst"></div></div>
+  <div id="cross" class="hide"><div class="cbtn press">追问</div><div class="nav" id="crossNav"></div><div class="cbtn present">出示</div></div>
+  <div id="crossWin" class="hide"></div>
+  <div id="dmNames" class="layer"></div>
+  <div id="panel" class="hide"></div>
+  <div id="wall" class="hide"></div>
+  <div id="evpop"><div id="evtag">获得证物</div><div class="icon" id="evIcon"></div><div><h3 id="evName"></h3><p id="evDesc"></p></div></div>
+  <div id="textbox" class="hide"><div id="nameplate"></div><div id="text"></div><div id="arrow"></div></div>
+  <div id="caption" class="hide"></div>
+  <div id="chapcard"><span></span></div>
+  <div id="banner"><div class="bar"></div><div class="t"></div></div>
+  <div id="title" class="hide"></div>
+  <div id="verdict" class="hide"><span>无</span><span>罪</span></div>
+  <canvas id="confetti" class="hide" width="1920" height="1080"></canvas>
+  <img id="bubble" alt="">
+  <div id="who"></div>
+  <div id="flash" class="layer"></div>
+</div></div>
+<div id="start"><h1>IP探案社</h1><p>点击任意处开始（开启声音）</p></div>
+<script src="js/core/parser.js"></script>
+<script src="js/core/common.js"></script>
+<script src="js/core/registries.js"></script>
+<script src="js/core/teacher-core.js"></script>
+<script src="js/core/stage-audio.js"></script>
+<script src="js/core/stage-clip.js"></script>
+<script src="js/qr.js"></script>
+<script src="episode/client-stage.js"></script>
+<script src="js/stage.js"></script>
+</body>
+</html>

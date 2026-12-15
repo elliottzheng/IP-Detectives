@@ -1,0 +1,30 @@
+{
+  "chars": {
+    "jiang": { "name": "江明辨", "plate": "def", "home": "defense" },
+    "su":    { "name": "苏小网", "plate": "ally", "home": "" },
+    "yan":   { "name": "严定论", "plate": "pros", "home": "prosecution" },
+    "judge": { "name": "审判长", "plate": "judge", "home": "judge" },
+    "zheng": { "name": "郑博士", "plate": "expert", "home": "witness" },
+    "ma":    { "name": "马跑跑", "plate": "wit", "home": "witness" }
+  },
+  "clips": {
+    "v_jiang_objection": { "hold": 0, "h": 1075, "b": -15, "x": -1 },
+    "v_jiang_slam":      { "hold": 0, "h": 1126, "b": -14, "x": 1 },
+    "v_yan_shock":       { "hold": 0, "h": 1159, "b": 0, "x": 1 },
+    "v_zheng_enter":     { "hold": 0, "h": 1097, "b": 0, "x": 8 },
+    "v_judge_gavel":     { "hold": 0, "h": 1161, "b": 0, "x": 0 }
+  },
+  "react": {
+    "ok":     { "who": "jiang", "face": "point", "text": "就是这里！这句证言，和证物{r:根本对不上}！" },
+    "bad":    { "who": "judge", "face": "normal", "text": "辩护人……这个证物和这句证言，有什么关系吗？" },
+    "badTut": { "who": "su", "face": "think", "text": "不对哦～再看看：哪一句和{y:知识法宝}对不上？" },
+    "revive": { "who": "judge", "face": "surprised", "text": "辩护人！你的红心都扣光了！先冷静一下！" }
+  },
+  "dms": [
+    "见习侦探报到！",
+    "第 2 话开庭啦！",
+    "准备寻找矛盾！异议！"
+  ],
+  "evLines": {},
+  "prefetchOrder": ["v_jiang_objection", "v_jiang_slam", "v_judge_gavel"]
+}

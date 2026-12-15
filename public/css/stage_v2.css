@@ -1,0 +1,213 @@
+/* ===== v2：破案进度条 / 行动横幅 / 线下互动 / 新讲解页 / 新任务面板 ===== */
+#hp.reach{box-shadow:0 0 0 3px #000,0 0 26px #ffd84a;animation:hpglow 1.2s infinite}
+@keyframes hpglow{50%{box-shadow:0 0 0 3px #000,0 0 40px #ffd84a}}
+#hpfill{background:linear-gradient(180deg,#ffe48a,#f5a623)!important}
+#hp{background:#1a1f3d!important}
+#hpgoal{position:absolute;top:-4px;bottom:-4px;width:5px;margin-left:-2px;background:#fff;box-shadow:0 0 8px #fff;z-index:2}
+#hpnum{position:absolute;right:10px;top:0;line-height:32px;font-size:24px;font-weight:900;color:#fff;text-shadow:2px 2px 0 #000;z-index:3}
+#hplabel .gi{width:1.1em;height:1.1em}
+
+/* 行动节点横幅 */
+#act{position:absolute;left:0;right:0;top:130px;z-index:56;display:flex;justify-content:center;pointer-events:none;opacity:0}
+#act .in{display:flex;align-items:center;gap:16px;padding:18px 60px;background:linear-gradient(90deg,transparent,#b81d1d 12%,#e8262b 50%,#b81d1d 88%,transparent);color:#fff;font-size:60px;font-weight:900;letter-spacing:6px;text-shadow:4px 4px 0 #400;border-top:4px solid #ffd84a;border-bottom:4px solid #ffd84a}
+#act .in .gi{width:76px;height:76px}
+#act b{color:#ffe48a}
+#act.go{animation:actgo 2.6s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes actgo{0%{opacity:0;transform:scaleX(.2)}12%{opacity:1;transform:scaleX(1.05)}20%{transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+
+/* 线下互动 */
+#offline{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(20,40,110,.88),rgba(2,4,16,.95))}
+#offline .box{width:1400px;text-align:center;color:#fff;animation:panelin .5s cubic-bezier(.2,1.3,.4,1)}
+#offline .hd{display:inline-block;font-size:44px;font-weight:900;letter-spacing:6px;color:#2a1a00;background:var(--gold);padding:10px 40px;border-radius:40px;margin-bottom:40px}
+#offline .hd .gi{width:56px;height:56px;vertical-align:-12px}
+#offline .q{font-size:58px;font-weight:900;line-height:1.55;text-shadow:3px 3px 0 #000}
+#offline .tp{margin-top:36px;font-size:38px;color:#ffe48a}
+#offline .sec{margin-top:40px;font-size:80px;font-weight:900;color:#ff8a8a}
+#offline .sec .gi{width:80px;height:80px;vertical-align:-14px}
+
+/* 侦探证 */
+.badgeS{text-align:center;padding-top:30px}
+.badgeS .bd{display:inline-flex;flex-direction:column;align-items:center;width:420px;padding:30px;border-radius:30px;background:linear-gradient(160deg,#f7ecd0,#d9b56a);color:#3a2a10;border:8px solid #8a6a2a;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:bdin 1s cubic-bezier(.2,1.5,.4,1)}
+@keyframes bdin{from{transform:rotateY(90deg) scale(.5);opacity:0}}
+.badgeS .bd .gi{width:140px;height:140px}
+.badgeS .bd b{font-size:54px;font-weight:900;margin-top:10px}
+.badgeS .bd small{font-size:26px;font-weight:800}
+.badgeS h2{margin-top:40px!important}
+.tips3{display:flex;gap:30px;justify-content:center;margin-top:20px}
+.tips3 div{font-size:32px;background:rgba(255,255,255,.06);border-radius:16px;padding:18px 26px}
+
+/* 1-4 地址对比 */
+.cmp{display:flex;align-items:center;gap:40px;justify-content:center;margin-top:50px}
+.cmp .c{width:640px;border-radius:24px;padding:36px;text-align:center}
+.cmp .c.in{background:#13255e;border:5px solid #6cc8ff}
+.cmp .c.out{background:#0e3a1e;border:5px solid #3cf06e}
+.cmp small{display:block;font-size:32px;color:#bcd0ff}
+.cmp b.mono{display:block;font-size:72px;margin:20px 0;color:#fff}
+.cmp span{font-size:30px}
+.cmp .vs{font-size:110px;font-weight:900;color:var(--gold);font-style:italic;text-shadow:5px 5px 0 #600}
+.cmp-q{text-align:center;font-size:44px;font-weight:900;margin-top:60px}
+
+/* 1-4 学校大门与教室号 */
+.school{display:flex;align-items:center;gap:20px;margin-top:6px;height:430px}
+.campus{width:920px;height:410px;border:6px solid var(--gold);border-radius:22px;position:relative;padding:20px 26px;background:rgba(245,197,66,.06)}
+.cp-h{font-size:32px;font-weight:900;color:var(--gold)}
+.cp-h .gi{width:44px;height:44px;vertical-align:-10px}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;width:640px}
+.rooms .room{margin:0;display:flex;align-items:center;gap:12px;animation:fadeUp .5s both}
+.rooms .room .gi{width:50px;height:50px}
+.rooms .room b{display:inline;font-size:28px}
+.rooms .room small{font-size:22px;color:#bcd0ff;margin-left:auto}
+.gate{position:absolute;right:-40px;top:110px;width:220px;padding:18px 10px;text-align:center;border-radius:16px;background:#13b84a;border:4px solid #9fffb8;font-size:26px;font-weight:900}
+.gate .gi{width:70px;height:70px}
+.gate b,.gate small{display:block}
+.gate small{font-size:22px}
+.road{position:relative;flex:1;height:100%}
+.pk2,.pk3{position:absolute;top:180px;left:0;padding:8px 14px;border-radius:10px;font-size:26px;font-weight:900;white-space:nowrap}
+.pk2{background:#13255e;border:3px solid #6cc8ff;animation:pk2 4.5s ease-in-out infinite}
+.pk3{background:#0e3a1e;border:3px solid #3cf06e;color:#3cf06e;animation:pk3 4.5s ease-in-out infinite}
+@keyframes pk2{0%{left:-260px;opacity:0}15%{opacity:1}40%{left:-60px;opacity:1}48%{opacity:0;left:-60px}100%{opacity:0}}
+@keyframes pk3{0%,45%{opacity:0;left:-40px}55%{opacity:1}90%{left:140px;opacity:1}100%{opacity:0;left:160px}}
+.school .net{width:360px;height:360px;font-size:36px}
+.rules3{display:flex;gap:18px;margin-top:20px}
+.rules3 div{flex:1;font-size:25px;line-height:1.55;background:rgba(255,255,255,.06);border-radius:14px;padding:14px 18px}
+.rules3 small{display:block;color:#ffe48a;font-size:22px;margin-top:4px}
+
+/* 第3章 双路径 */
+.paths{display:flex;flex-direction:column;gap:30px;margin-top:20px}
+.path{border-radius:20px;padding:20px 30px}
+.path.a{background:rgba(255,90,90,.08);border:4px solid #ff6a6a}
+.path.b{background:rgba(60,240,110,.08);border:4px solid #3cf06e}
+.path .pl{font-size:34px;font-weight:900;margin-bottom:12px}
+.path.a .pl b{color:#ff8a8a}.path.b .pl b{color:#7dff9a}
+.path .row{display:flex;align-items:center;gap:10px}
+.path .nd{flex:none;width:250px;text-align:center;background:#13255e;border-radius:14px;padding:10px}
+.path .nd .gi{width:60px;height:60px}
+.path .nd small{display:block;font-size:22px;color:#bcd0ff}
+.path .nd b{font-size:26px}
+.path .nd.rt{background:#2a2200;border:3px solid var(--gold)}
+.path .ar{flex:1;height:8px;background:#fff6;position:relative;border-radius:4px}
+.path .ar::after{content:"";position:absolute;right:-6px;top:-12px;border:16px solid transparent;border-left-color:#fff9}
+.path .ar.long{height:10px;background:#3cf06e}
+.path .ar.long::after{border-left-color:#3cf06e}
+.path .ar span{position:absolute;left:0;right:0;top:-46px;text-align:center;font-size:26px;color:#7dff9a;font-weight:800}
+.path p{font-size:30px;margin-top:12px}
+
+/* 网络号 / 主机号 用蓝 / 橙 */
+.bar32 i.h{background:#d9781d}
+.bar32 i.u{background:#2a3570}
+.lbl32 .h{color:#ff9b3d}
+.cls .row i.gap{margin-right:8px}
+.cls .row i:not(.n):not(.p){background:#d9781d55}
+.cls .nm small{display:block;font-size:22px;color:#bcd0ff;font-weight:700}
+.cls .cap{font-size:26px;padding-left:24px;line-height:1.5;white-space:nowrap}
+.cls .cap b[class^=big]{display:inline-block;margin-right:12px;padding:2px 14px;border-radius:10px;color:#2a1a00}
+.big3{background:#ff8a6b;font-size:32px}.big2{background:#ffc35a;font-size:28px}.big1{background:#9fffb8;font-size:24px}
+
+/* 任务面板通用 */
+.p-stat .pbar{height:18px;background:#141c44;border-radius:9px;overflow:hidden;margin:14px 0 6px}
+.p-stat .pbar i{display:block;height:100%;background:linear-gradient(90deg,#f5a623,#ffe48a);transition:width .5s}
+.p-stat .mini{font-size:22px;color:#dfe6ff;margin-top:8px;line-height:1.6}
+.guide3 div{display:flex;align-items:center;gap:14px;margin:10px 0;font-size:32px}
+.guide3 span{flex:none;display:inline-flex;width:46px;height:46px;border-radius:50%;background:var(--gold);color:#2a1a00;align-items:center;justify-content:center;font-weight:900}
+.guide3 .warn{color:#ff9b9b;font-size:28px}
+.guide3 .ans{display:block;margin-top:20px;padding:16px 20px;border-radius:14px;background:#0e3a1e;border:3px solid #3cf06e;font-size:32px}
+kbd{background:#e8ecff;color:#111;border-radius:8px;padding:0 10px;font-family:Consolas;box-shadow:0 4px 0 #999;font-weight:900}
+.dictTip{font-size:26px;color:#bcd0ff;margin-top:14px}
+#panel .tag .gi{width:1em;height:1em;vertical-align:-.15em}
+.bit .bulb.mk{box-shadow:0 0 0 5px #ff3030,0 0 30px #ff6a4d}
+
+/* 追踪台（大屏） */
+.trk{display:flex;align-items:center;gap:20px;margin-top:24px}
+.trk .slot2{flex:1;min-height:200px;border:5px dashed #4b7bff;border-radius:20px;padding:20px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.trk .slot2 small{font-size:26px;color:#9fb6ff}
+.trk .slot2 i{font-style:normal;font-size:70px;color:#4b5a8a}
+.trk .slot2.ok{border-style:solid;border-color:#3cf06e;background:#0e3a1e88}
+.trk .slot2 b{font-size:50px;border-radius:12px;padding:2px 20px;align-self:center}
+.trk .slot2 b.n{background:#2d63d8}.trk .slot2 b.h{background:#d9781d}
+.trk .slot2 span{font-size:32px;font-weight:900;color:var(--gold)}
+.trk>.ar{flex:none;width:0;height:0;border:24px solid transparent;border-left-color:#fff8}
+.trk .p-stat{width:380px}
+
+/* IPv6 等宽对齐 */
+.v6tbl .vr{display:grid;grid-template-columns:200px repeat(7,1fr) 70px;align-items:center;gap:6px;margin:12px 0;padding:10px 14px;border-radius:14px;background:#141c44;border:3px solid #263a85;font-size:34px;position:relative}
+.v6tbl .vr .nm{font-weight:900}
+.v6tbl .vr i{font-style:normal;text-align:center;border-left:2px dashed #ffffff22;font-weight:800}
+.v6tbl .vr .n{text-align:right;color:#9fb6ff}
+.v6tbl .vr.ok{border-color:#3cf06e;background:#0e3a1e}
+.v6tbl .vr.no{opacity:.75}
+.v6tbl .trap{grid-column:1/-1;font-size:24px;color:#ffb0b0;font-family:"Microsoft YaHei"}
+#tbar button.glow{box-shadow:0 0 0 3px #ffd84a,0 0 18px #ffd84a}
+/* 版式微调（截图巡检后） */
+.rooms .room span{display:flex;flex-direction:column;line-height:1.25}
+.rooms .room small{margin:0;font-size:20px;white-space:nowrap}
+.cls .nm{white-space:nowrap}
+.tips3 div{white-space:nowrap;font-size:28px}
+
+/* 学生端个人质证：舞台上的追问/出示按钮可以直接点 */
+body.viewer.solo #cross{pointer-events:auto}
+body.viewer.solo #cross .cbtn{display:flex;cursor:pointer;transition:transform .12s}
+body.viewer.solo #cross .cbtn:hover{transform:scale(1.06)}
+body.viewer.solo #cross .cbtn:active{transform:scale(.95)}
+#crossNav b{cursor:pointer;color:var(--gold);padding:0 14px;pointer-events:auto}
+body.viewer.solo #textbox{cursor:pointer}
+
+/* ===== 片尾：待机循环画面 ===== */
+#ending{position:absolute;inset:0;z-index:40;background:#050a1c;color:#fff;overflow:hidden}
+.ed-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;animation:edFade 1.2s ease-out both}
+.ed-shade{position:absolute;inset:0;background:radial-gradient(ellipse 30% 30% at 10% 12%,rgba(0,0,0,.45),transparent 70%),linear-gradient(transparent 58%,rgba(2,4,14,.72) 74%,rgba(2,4,14,.94) 100%)}
+@keyframes edFade{from{opacity:0}to{opacity:1}}
+.ed-stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:40px;z-index:3;animation:edStampMove .8s 2.6s cubic-bezier(.5,0,.3,1) forwards}
+.ed-stamp span{font-size:300px;font-weight:900;color:#ff3b30;background:rgba(255,255,255,.08);border:16px solid #ff3b30;border-radius:30px;padding:0 30px;line-height:1.15;text-shadow:0 0 40px rgba(255,60,40,.6);box-shadow:0 0 50px rgba(255,40,30,.35);opacity:0;transform:scale(3) rotate(-12deg);animation:edStamp .35s cubic-bezier(.2,1.5,.4,1) forwards}
+.ed-stamp span:nth-child(1){animation-delay:.5s}.ed-stamp span:nth-child(2){animation-delay:1.2s}
+@keyframes edStamp{to{opacity:1;transform:scale(1) rotate(-8deg)}}
+@keyframes edStampMove{to{left:190px;top:120px;transform:translate(-50%,-50%) scale(.34)}}
+#ending.still .ed-stamp{animation:none;left:190px;top:120px;transform:translate(-50%,-50%) scale(.34)}
+#ending.still .ed-stamp span{animation:none;opacity:1;transform:rotate(-8deg)}
+.ed-bar{position:absolute;left:60px;right:60px;bottom:64px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;z-index:2;opacity:0;animation:edUp .9s 3s forwards}
+#ending.still .ed-bar{animation-delay:.3s}
+@keyframes edUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.ed-t{font:900 110px/1 "Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#fff8d6 0%,#ffd84a 38%,#e08a00 62%,#ffe680 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:3px #4a2400;filter:drop-shadow(0 0 2px #fff) drop-shadow(7px 8px 0 #12204f) drop-shadow(0 0 30px rgba(255,170,0,.5))}
+.ed-ep{margin-top:14px;display:inline-flex;align-items:center;font-size:36px;font-weight:900;letter-spacing:5px;padding:8px 40px 8px 24px;background:linear-gradient(90deg,rgba(180,20,30,.92) 80%,transparent)}
+.ed-ep b{color:var(--gold);margin-right:22px}
+.ed-ep em{font-style:normal;margin-left:22px;color:#fff;border:3px solid #fff;border-radius:8px;padding:0 10px;font-size:30px}
+.ed-top{margin-top:16px;display:flex;align-items:center;gap:14px;font-size:28px;font-weight:800;color:#ffe9a0;text-shadow:2px 2px 0 #000}
+.ed-top .gi{width:40px;height:40px}
+.ed-top i{font-style:normal;background:rgba(5,10,40,.8);border:2px solid var(--gold);border-radius:30px;padding:4px 18px;color:#fff;display:flex;align-items:center;gap:8px}
+.ed-top i small{color:var(--gold);font-size:22px}
+.ed-top i .gi{width:30px;height:30px}
+.ed-park{min-width:640px;padding:20px 44px 18px;text-align:center;background:linear-gradient(180deg,rgba(8,16,48,.92),rgba(4,8,24,.95));border:3px solid var(--gold);border-radius:6px;box-shadow:0 0 0 2px #000,0 0 40px rgba(245,197,66,.35),inset 0 0 30px rgba(75,123,255,.25)}
+.ed-p1{font-size:46px;font-weight:900;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:14px;text-shadow:3px 3px 0 #000}
+.ed-p1 .gi{width:50px;height:50px}
+.ed-p2{font-size:27px;color:#fff;margin-top:8px;letter-spacing:2px}
+.ed-p3{font-size:24px;color:#cfe0ff;margin-top:12px}
+.ed-url{font:900 34px/1.3 Consolas,monospace;color:#6cf0ff;margin-top:4px;text-shadow:0 0 12px rgba(80,200,255,.6)}
+.ed-press{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:24px;letter-spacing:12px;color:#ffe9a0;animation:blink 2s infinite;z-index:2}
+
+kbd.winkey{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;padding:6px 12px}
+kbd.winkey svg{width:1em;height:1em;fill:#1f6fd6}
+.path.qm{border-style:dashed;opacity:.92}.path.qm .nd small,.path.qm .ar span{color:#ffd96a}
+/* 询问按钮挪到右侧，不挡名牌；大屏可直接点 ◀ ▶ 和【追问】 */
+#cross .press{left:auto;right:380px}
+body:not(.viewer) #cross .press{pointer-events:auto;cursor:pointer}
+body:not(.viewer) #cross .present{opacity:.55}
+/* 学生端内嵌画面：选项可以直接点 */
+body.viewer [data-qi]{cursor:pointer;pointer-events:auto;transition:transform .12s,filter .12s}
+body.viewer [data-qi]:hover{transform:translateX(8px);filter:brightness(1.25)}
+body.viewer #panel{pointer-events:auto}
+/* 1-1 课前弹幕服务器日志 */
+.dmlog h2 small{font-size:26px;color:#9fb6ff;margin-left:14px}
+.dl-t{margin-top:20px;font-size:30px;border:3px solid #263a85;border-radius:14px;overflow:hidden;background:#050915}
+.dl-h,.dl-r{display:grid;grid-template-columns:200px 320px 220px 1fr;gap:20px;padding:12px 24px;align-items:center}
+.dl-h{background:#13255e;color:#9fb6ff;font-size:24px;font-family:"Microsoft YaHei",sans-serif}
+.dl-r{border-top:1px dashed #263a85;color:#3cf06e;opacity:0;animation:fadeUp .4s forwards}
+.dl-r b{font-size:34px;text-shadow:0 0 14px rgba(255,210,80,.6)}
+.dl-r span:last-child,.dl-r span:nth-child(3){color:#dfe6ff;font-family:"Microsoft YaHei",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl-tip{margin-top:22px;font-size:30px;color:#dfe6ff}
+/* 封面：课前弹幕 */
+.cover .cv-dm{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.cdm{position:absolute;left:100%;white-space:nowrap;font-size:40px;font-weight:900;color:#fff;text-shadow:0 0 8px #000,3px 3px 0 #000;padding:4px 22px;border-radius:30px;background:rgba(10,20,60,.45);animation:cdmFly 12s linear forwards}
+.cdm b{color:#ffd96a}
+@keyframes cdmFly{to{transform:translateX(calc(-100vw - 100%))}}
+/* 去灯泡：数字位格 */
+.bit .bulb{width:92px;height:92px;border-radius:14px;background:#141c44;border:4px solid #34407a;color:#7f8fc0;font-family:Consolas,monospace}
+.bit .bulb.on{background:#0f5a6e;border-color:#6cf0ff;color:#fff;box-shadow:0 0 18px rgba(108,240,255,.45)}

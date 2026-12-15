@@ -1,0 +1,37 @@
+# ============================================================
+# 第 2 话最小可运行示例剧本（将 _template 复制为 ep02 即可启动）
+# 启动命令：node server.js 8080 ep02
+# ============================================================
+
+@defev id=E1 kind=dict icon=bulb name=《核心知识法宝》 desc=在这里填写本话的第一件知识法宝说明。
+@defev id=E2 icon=clipboard name=现场记录 desc=元旦彩排夜 20:00，投票系统按一次却暴涨 70 票。
+
+@chapter 序章 · 案发
+@title
+@scene bg=office bgm=investigation
+su:surprised 明辨老师！元旦彩排夜出大事了——为什么按一下，票数却暴涨 {r:70}？！
+jiang:confident 见习侦探们，新的案件来了！
+@badge
+
+@chapter 第1章 · 快速热身
+@evidence E1
+@evidence E2
+@task type=quiz id=Q1 q=这是一道内置通用的快问快答示例，选对即可继续？ opts=正确答案示例|干扰项 B|干扰项 C ans=1 act=闪电快问 dict=E1 exp=恭喜！内置的 quiz 和 testimony 无需写任何代码即可直接运行。
+
+@chapter 第2章 · 庭审质证示例
+@scene bg=witness bgm=order_in_court
+@testimony id=T1 who=yan face=normal title=示例证言 answer=2 ev=E1 tutorial=1 act=热身质证
+1 现场投票系统运行正常。
+> jiang:think 真的完全正常吗？
+> yan:smirk 当然。
+2 这件事和{r:核心知识法宝}的规则完全无关！
+> jiang:point 等等，这句话明显有矛盾！
+> su:think （快点出示 E1 拆穿他！）
+@hint su:think 看看第 2 句，出示 E1！
+@end
+@bubble type=objection who=jiang
+@scene bg=defense bgm=objection
+jiang:point 异议！真相只有一个！
+@verdict
+@rank
+@ending

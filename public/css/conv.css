@@ -1,0 +1,56 @@
+/* 进制转换器（数字位格） */
+.conv{display:flex;flex-direction:column;gap:10px}
+.cv-body{display:contents}
+.cv-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cv-btn{font:inherit;font-weight:900;font-size:18px;color:#fff;background:#13255e;border:2px solid #4b7bff;border-radius:12px;padding:6px 14px;cursor:pointer}
+.cv-btn.plus{background:linear-gradient(180deg,#3cf06e,#0f8a3a);color:#002a10;border-color:#fff;font-size:22px;padding:6px 20px}
+.cv-btn:active{transform:translateY(2px)}
+.cv-ctl input[type=range]{flex:1;min-width:120px;accent-color:#f5c542}
+.cv-in{font-size:14px;color:#9fb6ff;display:flex;align-items:center;gap:6px}
+.cv-in input{width:76px;font:900 20px Consolas,monospace;padding:4px 6px;border-radius:8px;border:2px solid #4b7bff;background:#0a0f2a;color:#fff;text-align:center}
+.cv-row{display:flex;align-items:center;gap:10px;background:#0a0f2a;border:2px solid #263a85;border-radius:12px;padding:8px 10px}
+.cv-h{width:86px;flex:none;line-height:1.2}
+.cv-h b{display:block;font-size:16px}
+.cv-h small{font-size:11px;color:#9fb6ff}
+.cv-row.cdec .cv-h b{color:#ffd96a}.cv-row.cbin .cv-h b{color:#6cf0ff}.cv-row.chex .cv-h b{color:#ff9bd2}
+.cv-cells{display:flex;gap:4px;flex:1;justify-content:flex-end}
+.cv-c{flex:0 1 44px;min-width:30px;text-align:center;position:relative}
+.cv-c span{display:block;font:900 26px/40px Consolas,monospace;border-radius:8px;background:#141c44;border:2px solid #34407a;color:#7f8fc0;transition:background .15s,color .15s}
+.cv-c.on span{color:#fff;border-color:#9fb6ff;background:#1d3c8c}
+.cv-row.cbin .cv-c.on span{background:#0f5a6e;border-color:#6cf0ff}
+.cv-c.tap{cursor:pointer}.cv-c.tap:hover span{border-color:#f5c542}
+.cv-c.pre span{box-shadow:0 0 0 3px #ff4d4d}
+.cv-c small{font-size:10px;color:#7f8fc0}
+.cv-c.carry span{animation:cvCarry .5s}
+.cv-c.carry::before{content:"进 1";position:absolute;left:-14px;top:-12px;font-size:11px;font-weight:900;color:#f5c542;animation:cvUp .7s forwards}
+@keyframes cvCarry{30%{background:#f5c542;color:#2a1a00}}
+@keyframes cvUp{from{opacity:1;transform:none}to{opacity:0;transform:translate(-8px,-10px)}}
+.cv-hex{font-size:13px;color:#9fb6ff;display:flex;flex-wrap:wrap;gap:4px 10px}
+.cv-hex b{color:#ff9bd2;font-family:Consolas,monospace}
+.conv.compact .cv-c span{font-size:20px;line-height:32px}
+.conv.compact .cv-h{width:70px}
+@media (max-width:600px){.cv-c span{font-size:18px;line-height:30px}.cv-h{width:64px}.cv-h small{display:none}.cv-c{min-width:24px}}
+
+/* 简洁版进制转换器（课上道具：大输入框 + 8 位二进制 + 静态对照表，无自动变亮） */
+.conv.simple { gap: 12px; }
+.cvs-top { display: flex; justify-content: center; }
+.cvs-in { display: flex; align-items: center; gap: 12px; background: #0a1440; border: 2px solid #4b7bff; border-radius: 14px; padding: 10px 16px; width: 100%; justify-content: space-between; }
+.cvs-in span { font-size: 16px; font-weight: 800; color: #dfe8ff; }
+.cvs-in input { width: 130px; font: 900 28px Consolas, monospace; padding: 6px 10px; border-radius: 10px; border: 3px solid #f5c542; background: #050a1f; color: #ffd96a; text-align: center; outline: none; }
+.cvs-in input.cvs-pulse { animation: smPulse 1.3s ease-in-out infinite; }
+.cvs-grid { display: flex; flex-direction: column; gap: 10px; }
+.cvs-bin { background: #0a0f2a; border: 2px solid #263a85; border-radius: 12px; padding: 10px 12px; }
+.cvs-bh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; color: #9fb6ff; }
+.cvs-bh b { font-size: 20px; color: #6cf0ff; letter-spacing: 2px; }
+.cvs-cells { justify-content: space-between; }
+.cvs-cells .cv-c { flex: 1; }
+.cvs-cells .cv-c span { font-size: 24px; line-height: 40px; }
+.cvs-cells .cv-c.on span { background: #0f5a6e; border-color: #6cf0ff; color: #fff; }
+.cvs-tbl { background: rgba(10, 20, 60, .85); border: 2px solid #3c5cd0; border-radius: 12px; padding: 8px 12px; }
+.cvs-th { font-size: 13px; font-weight: 900; color: #ffd96a; margin-bottom: 6px; }
+.cvs-tr { display: flex; align-items: center; gap: 10px; padding: 5px 4px; border-top: 1px dashed rgba(255, 255, 255, .14); font-size: 14px; color: #dfe8ff; }
+.cvs-tr:first-of-type { border-top: 0; }
+.cvs-tr b { min-width: 78px; color: #6cf0ff; font-size: 15px; }
+.cvs-more { background: rgba(255, 255, 255, .04); border: 1px solid #2c3e80; border-radius: 10px; padding: 6px 10px; }
+.cvs-more summary { cursor: pointer; font-size: 13px; color: #9fb6ff; font-weight: 700; user-select: none; }
+.cvs-extra { margin-top: 10px; }

@@ -1,0 +1,129 @@
+{
+  "id": "ep01",
+  "seriesTitle": "IP探案社",
+  "seriesBadge": "IP",
+  "seriesMain": "探案社",
+  "seriesEn": "INTERNET PROTOCOL · CASE FILES",
+  "epLabel": "第 1 话",
+  "title": "直播夜的假通知",
+  "subtitle": "数字身份辨设备",
+  "courtLabel": "第 3 法庭",
+  "agencyName": "江明辨律师事务所",
+  "reviewTitle": "侦探训练营",
+  "toolbar": ["conv"],
+  "bigTasks": ["ipconfig", "bits", "nat", "sim", "micro", "track", "ipv6", "mask"],
+  "defaultSettings": {
+    "publicIp": "",
+    "ipSim": true,
+    "culpritMode": "random"
+  },
+  "cover": {
+    "video": "cover_idle.mp4",
+    "poster": "bg/cover_idle_poster.jpg",
+    "bgm": "detective_intro",
+    "pv": {
+      "zh": "video/pv_v5.mp4",
+      "jp": "video/pv_jp.mp4"
+    }
+  },
+  "ending": {
+    "video": "ending_idle.mp4",
+    "poster": "bg/ending_idle_poster.jpg",
+    "bgm": "ending_theme",
+    "reviewDesc": "晋级考核 · 侦探工具间 · 知识法宝 · 卷宗回放",
+    "teaserAction": "ep2",
+    "teaserBtnOff": "播放第 2 话震撼预告",
+    "teaserBtnOn": "返回结案画面"
+  },
+  "taskLabels": {
+    "quiz": "闪电快问",
+    "ipconfig": "查本机 IP",
+    "bits": "8 位二进制",
+    "nat": "公私地址与 NAT",
+    "sim": "虚拟演播室仿真",
+    "micro": "鉴定 203 类别",
+    "track": "警用追踪台",
+    "ipv6": "IPv6 锁定真凶",
+    "mask": "15 秒极速打码挑战"
+  },
+  "mobileTipPresets": {
+    "ipconfig": ["注意填 IPv4 地址（10.129.12.xx），不要填成子网掩码 255.255.255.0！"],
+    "ipv6": ["IPv6 简写只去每组最开头的 0，末尾和中间的 0 不能去！"],
+    "track": ["先看第 1 段判断是 A/B/C 哪一类，再拖动网络号进第 1 槽、主机号进第 2 槽！"],
+    "testimony": ["先翻证言、点追问找漏洞，再点「出示证物」，拿不准可以翻右上角证物册！"]
+  },
+  "dynamicEvidence": {
+    "E14": {
+      "descTemplate": "账号「校长本人」12月1日 18:20 注册，来源 IPv6：{{culprit.full}}"
+    }
+  },
+  "culprits": {
+    "qian": {
+      "id": "qian",
+      "name": "钱多多",
+      "ans": 1,
+      "full": "2001:0DB8:0000:0000:0008:0080:200C:417A",
+      "short": "2001:DB8::8:80:200C:417A",
+      "traps": [
+        "",
+        "金一帆的是 <b class='mono'>8:800</b>：展开是 0008:<b class='r'>0800</b> ≠ 0080（末尾多了一个 0！）",
+        "孙小雨的是 <b class='mono'>::800</b>：少了 <b class='r'>0008</b> 这一组，且 0800 ≠ 0080"
+      ]
+    },
+    "jin": {
+      "id": "jin",
+      "name": "金一帆",
+      "ans": 2,
+      "full": "2001:0DB8:0000:0000:0008:0800:200C:417A",
+      "short": "2001:DB8::8:800:200C:417A",
+      "traps": [
+        "钱多多的是 <b class='mono'>8:80</b>：展开是 0008:<b class='r'>0080</b> ≠ 0800（末尾的 0 不能去！）",
+        "",
+        "孙小雨的是 <b class='mono'>::800</b>：少了 <b class='r'>0008</b> 这一组"
+      ]
+    },
+    "sun": {
+      "id": "sun",
+      "name": "孙小雨",
+      "ans": 3,
+      "full": "2001:0DB8:0000:0000:0000:0800:200C:417A",
+      "short": "2001:DB8::800:200C:417A",
+      "traps": [
+        "钱多多的是 <b class='mono'>8:80</b>：多了 <b class='r'>0008</b> 且末尾少了一个 0",
+        "金一帆的是 <b class='mono'>8:800</b>：多了 <b class='r'>0008</b> 这一组（注册记录中间有 3 组连续 0000！）",
+        ""
+      ]
+    }
+  },
+  "extraSettings": [
+    {
+      "key": "publicIp",
+      "label": "学校公网IP",
+      "type": "text",
+      "placeholder": "IP查询网站结果",
+      "scope": "teacher"
+    },
+    {
+      "key": "culpritMode",
+      "label": "本节课的真凶",
+      "shortLabel": "真凶",
+      "type": "select",
+      "scope": "both",
+      "options": [
+        ["random", "每节课随机（默认）"],
+        ["jin", "金一帆"],
+        ["qian", "钱多多"],
+        ["sun", "孙小雨"]
+      ]
+    },
+    {
+      "key": "ipSim",
+      "label": "查 IP 的方式",
+      "shortLabel": "查IP",
+      "type": "boolSelect",
+      "scope": "both",
+      "trueLabel": "仿真命令行（机房禁用了 CMD）",
+      "falseLabel": "真实命令提示符"
+    }
+  ]
+}

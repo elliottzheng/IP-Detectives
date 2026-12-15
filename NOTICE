@@ -1,0 +1,87 @@
+《IP探案社》著作权与第三方素材声明
+====================================
+
+著作权人：郑英林（郑博士）
+Copyright (c) 2026 郑英林
+
+一、许可范围
+
+1. 引擎代码（server.js、core/、public/ 下的程序与页面等）：
+   采用 MIT License，全文见 LICENSE。
+
+2. 第一话内容（episodes/ep01/ 下的剧本、角色设定、美术、配音、视频、
+   音乐与音效等，第三方素材除外）：
+   采用 Creative Commons Attribution 4.0 International（CC BY 4.0），
+   全文见 LICENSE-CONTENT。
+
+3. 项目名称“IP探案社”、角色形象与标识：
+   CC BY 4.0 不包含商标权与官方背书权。转载、改编或再发布时，请勿暗示
+   本项目的作者或官方对你方的衍生作品提供背书。
+
+二、建议署名格式
+
+在作品的显著位置（如 README、片尾、关于页）注明：
+
+    《IP探案社》© 2026 郑英林（郑博士），基于 CC BY 4.0 协议使用
+    https://creativecommons.org/licenses/by/4.0/
+    如对原作进行了修改，请一并注明“已修改”。
+
+三、第三方素材（不适用上述 CC BY 授权，遵循其原始许可）
+
+1. 背景音乐（BGM）：来源 Pixabay，遵循 Pixabay Content License
+   （可免费使用，随作品附带，不可将音频文件单独再分发）。
+   https://pixabay.com/service/license-summary/
+
+   order_in_court             ChestnutMusicStudios
+   objection                  ChestnutMusicStudios
+   caught_in_lie              ChestnutMusicStudios
+   evidence_speaks            ChestnutMusicStudios
+   verdict                    ChestnutMusicStudios
+   final_witness              ChestnutMusicStudios
+   opening_statements         ChestnutMusicStudios
+   conflicting_testimony      ChestnutMusicStudios
+   justice                    ChestnutMusicStudios
+   cross_examination          ChestnutMusicStudios
+   investigation              leberch
+   detective                  SolarFLEX
+   detective_intro            leberch
+   victory_fanfare            AtlasAudio
+   award_short                TheSilentThunder
+
+   原始链接清单：
+   https://cdn.pixabay.com/download/audio/2026/09/25/audio_e8800d6cc2.mp3
+   https://cdn.pixabay.com/download/audio/2026/09/25/audio_4870a703b6.mp3
+   https://cdn.pixabay.com/download/audio/2026/09/25/audio_b79cd5e38d.mp3
+   https://cdn.pixabay.com/download/audio/2026/09/25/audio_af07194292.mp3
+   https://cdn.pixabay.com/download/audio/2026/09/25/audio_163e796600.mp3
+   https://cdn.pixabay.com/download/audio/2026/09/25/audio_201f3fb9c2.mp3
+   https://cdn.pixabay.com/download/audio/2026/07/29/audio_66a01475cb.mp3
+   https://cdn.pixabay.com/download/audio/2026/07/29/audio_72af8c58a0.mp3
+   https://cdn.pixabay.com/download/audio/2026/09/25/audio_edb36b9a33.mp3
+   https://cdn.pixabay.com/download/audio/2026/09/28/audio_74c8ba1224.mp3
+   https://cdn.pixabay.com/download/audio/2026/08/01/audio_6ff7013c3c.mp3
+   https://cdn.pixabay.com/download/audio/2026/08/02/audio_161b8ec15d.mp3
+   https://cdn.pixabay.com/download/audio/2026/11/14/audio_2cba553e2c.mp3
+   https://cdn.pixabay.com/download/audio/2026/10/26/audio_5ee4ad418b.mp3
+   https://pixabay.com/music/orchestral-10-the-cross-examination-610325/
+
+2. 音效：来源 Pixabay（Pixabay Content License）与 Kenney（CC0 1.0）。
+
+   gavel                      Pixabay / intrepidmedia
+   gavel2                     Pixabay / freesound_community
+   crowd                      Pixabay / freesound_community
+   impact                     Pixabay / universfield
+   impact_boom                Pixabay / universfield
+   whoosh                     Pixabay / dragon-studio
+   applause                   Pixabay / driken5482
+   sting                      Pixabay / u_903n3qx7rq
+   suspense_sting             Pixabay / pwlpl
+   glass                      Pixabay / dragon-studio
+   typewriter                 Pixabay / freesound_community
+   impact-sounds / interface-sounds / ui-audio   Kenney (CC0) https://kenney.nl
+
+四、其他说明
+
+第一话的美术、配音与视频由生成式 AI 工具辅助制作，经作者设计角色、设定
+风格、筛选生成结果并反复修改后编排成片。引擎与第一话内容不包含任何学生
+个人信息或课堂照片。

@@ -1,0 +1,35 @@
+{
+  "id": "ep02",
+  "seriesTitle": "IP探案社",
+  "seriesBadge": "IP",
+  "seriesMain": "探案社",
+  "seriesEn": "INTERNET PROTOCOL · CASE FILES",
+  "epLabel": "第 2 话",
+  "title": "元旦彩排夜的投票疑云",
+  "subtitle": "（替换为第 2 话教学主题）",
+  "courtLabel": "第 3 法庭",
+  "agencyName": "江明辨律师事务所",
+  "reviewTitle": "侦探训练营",
+  "toolbar": [],
+  "bigTasks": [],
+  "lobbyDmUnlocked": true,
+  "defaultSettings": {},
+  "cover": {
+    "video": "ep2_idle.mp4",
+    "poster": "bg/ep2_teaser.jpg",
+    "bgm": "detective_intro"
+  },
+  "ending": {
+    "video": "ending_idle.mp4",
+    "poster": "bg/ending_idle_poster.jpg",
+    "bgm": "ending_theme",
+    "reviewDesc": "晋级考核 · 知识法宝 · 卷宗回放"
+  },
+  "taskLabels": {
+    "quiz": "闪电快问"
+  },
+  "mobileTipPresets": {
+    "testimony": ["先翻证言、点追问找漏洞，再点「出示证物」！"]
+  },
+  "extraSettings": []
+}

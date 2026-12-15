@@ -1,0 +1,78 @@
+{
+  "chars": {
+    "jiang": { "name": "江明辨", "plate": "def", "home": "defense" },
+    "su":    { "name": "苏小网", "plate": "ally", "home": "" },
+    "yan":   { "name": "严定论", "plate": "pros", "home": "prosecution" },
+    "judge": { "name": "审判长", "plate": "judge", "home": "judge" },
+    "chen":  { "name": "陈鹿鸣", "plate": "wit", "home": "" },
+    "qian":  { "name": "钱多多", "plate": "wit", "home": "witness" },
+    "ma":    { "name": "马跑跑", "plate": "wit", "home": "witness" },
+    "jin":   { "name": "金一帆", "plate": "wit", "home": "witness" },
+    "sun":   { "name": "孙小雨", "plate": "wit", "home": "witness" },
+    "zheng": { "name": "郑博士", "plate": "expert", "home": "witness" }
+  },
+  "clips": {
+    "v_jiang_objection": { "hold": 0, "h": 1075, "b": -15, "x": -1 },
+    "v_jiang_slam":      { "hold": 0, "h": 1126, "b": -14, "x": 1 },
+    "v_yan_shock":       { "hold": 0, "h": 1159, "b": 0, "x": 1 },
+    "v_qian_break":      { "hold": 0, "h": 1087, "b": 0, "x": -5 },
+    "v_zheng_enter":     { "hold": 0, "h": 1097, "b": 0, "x": 8 },
+    "v_judge_gavel":     { "hold": 0, "h": 1161, "b": 0, "x": 0 },
+    "v_jin_break":       { "hold": 0, "h": 1109, "b": 0, "x": -1 },
+    "v_sun_break":       { "hold": 0, "h": 1173, "b": 0, "x": 0 },
+    "v_chen_happy":      { "hold": 0 }
+  },
+  "react": {
+    "ok":     { "who": "jiang", "face": "point", "text": "就是这里！这句证言，和证物{r:根本对不上}！" },
+    "bad":    { "who": "judge", "face": "normal", "text": "辩护人……这个证物和这句证言，有什么关系吗？" },
+    "badTut": { "who": "su", "face": "think", "text": "不对哦～再看看：哪一句和{y:知识法宝}对不上？" },
+    "revive": { "who": "judge", "face": "surprised", "text": "辩护人！你的红心都扣光了！先冷静一下！" }
+  },
+  "dms": [
+    "见习侦探报到！",
+    "星光直播夜开播啦！",
+    "前排占座！",
+    "陈鹿鸣别怕，我们帮你辩护！",
+    "神秘专家证人到底是谁？",
+    "准备开庭！异议！",
+    "666",
+    "我已经解锁隐藏线索啦"
+  ],
+  "evLines": {
+    "E1": [
+      ["长度结构", "IPv4 地址是 <b>32 位二进制数</b>，分成 <b>4 段</b>，每段 <b>8 位</b>"],
+      ["书写方式", "写成 4 个十进制数并用“.”隔开（<b>点分十进制</b>）"],
+      ["数字范围", "每一段的范围都是 <b class=\"r\">0 ~ 255</b>"]
+    ],
+    "E2": [
+      ["公用地址", "互联网中<b class=\"g\">全网唯一</b>，由专门机构统一分配，可直接用于互联网通信"],
+      ["私有地址", "<b class=\"b\">只能在学校、家庭、单位内部网使用</b>（不能直接上互联网），不同内部网可重复"],
+      ["常见号段", "<b class=\"mono y\">10.x.x.x</b> · <b class=\"mono y\">172.16~31.x.x</b> · <b class=\"mono y\">192.168.x.x</b>"],
+      ["出门转换", "内部电脑上网时，必须经路由器把私有地址<b class=\"r\">转换成公用地址</b>，<b class=\"r\">外网绝对看不到私有地址</b>"]
+    ],
+    "E3": [
+      ["超出上限", "某段改成 <b class=\"r\">260</b> → 提示“<b class=\"r\">地址不合法</b>”"],
+      ["重复使用", "改成同一网络已有地址 → 提示“<b class=\"r\">地址冲突</b>”"],
+      ["核心规律", "同一网络中，IP 地址<b class=\"y\">不可重复</b>"]
+    ],
+    "E8": [
+      ["地址组成", "<b class=\"b\">网络号</b>（锁定哪个网络）＋ <b class=\"y\">主机号</b>（锁定哪台联网设备）"],
+      ["A 类网络", "首位 <b class=\"mono y\">0</b> · 网络号 <b class=\"y\">8 位（第 1 段）</b> · 超大型网（首段 1~126）"],
+      ["B 类网络", "前两位 <b class=\"mono y\">10</b> · 网络号 <b class=\"y\">16 位（前 2 段）</b> · 中型网（首段 128~191）"],
+      ["C 类网络", "前三位 <b class=\"mono y\">110</b> · 网络号 <b class=\"y\">24 位（前 3 段）</b> · 小型网（首段 192~223）"]
+    ]
+  },
+  "prefetchOrder": [
+    "v_opening",
+    "v_zheng_enter",
+    "v_jiang_objection",
+    "v_jiang_slam",
+    "v_jin_break",
+    "v_qian_break",
+    "v_sun_break",
+    "v_judge_gavel",
+    "v_chen_happy",
+    "ending_idle",
+    "ep2_idle"
+  ]
+}

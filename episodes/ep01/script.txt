@@ -1,0 +1,474 @@
+# ============================================================
+# 《IP探案社》第1话 · 直播夜的假通知 —— 可执行剧本（v2 终稿）
+# 语法：
+#   角色:表情 台词            （台词内 {r:红} {b:蓝} {g:绿} {y:金} 着色）
+#   @命令 键=值 ...           （演出指令，见 README）
+#   @note 文字                （只在老师控制台显示的控场提示）
+#   # 开头为注释
+# 角色：jiang su yan judge chen qian ma jin zheng
+# ============================================================
+
+# ---------------- 证物定义（kind=dict 为「知识法宝」，其余为「案件线索」） ----------------
+@defev id=E1 kind=dict icon=ev_E1 name=《IP地址说明书》 desc=IPv4 地址是 32 位二进制数，分成 4 段，每段 8 位；写成 4 个十进制数并用“.”隔开（点分十进制）。每段范围是 0~255。
+@defev id=E2 kind=dict icon=ev_E2 name=《公用地址与私有地址》 desc=公用地址：互联网中全网唯一，由专门机构统一分配，可直接用于互联网通信。私有地址：只能在学校、家庭、单位内部网使用（不能直接上互联网），不同内部网可以重复（常见号段：10.x.x.x、172.16~31.x.x、192.168.x.x）。内部电脑上网时，必须经路由器把私有地址转换成公用地址，外网绝对看不到私有地址。
+@defev id=E3 kind=dict icon=ev_E3 name=《仿真实验记录》 desc=地址某段改成 260 → 提示“地址不合法”；改成同一网络里已在使用的地址 → 提示“地址冲突”。同一网络中，IP 地址不可重复。
+@defev id=E8 kind=dict icon=ev_E8 name=《IP地址分类表》 desc=每个 IP 由网络号（锁定哪个网络）+ 主机号（锁定里面的哪台联网设备：电脑/手机/路由器）组成。按网络规模分三类：A 类（首位 0，网络号 8 位，超大型网）；B 类（前两位 10，网络号 16 位，中型网）；C 类（前三位 110，网络号 24 位，小型网）。（速查：首段 1~126 为 A，128~191 为 B，192~223 为 C）
+@defev id=E4 icon=ev_E4 name=弹幕截图 desc=19:30:05，账号「校长本人」发出：“【紧急通知】明天全校停课！”
+@defev id=E5 icon=ev_E5 name=直播服务器日志 desc=服务器放在学校演播室。19:30:05 的假弹幕，来源 IP：192.168.1.23。
+@defev id=E6 icon=ev_E6 name=搜查报告 desc=被告家中电脑执行 ipconfig，IPv4 地址：192.168.1.23。
+@defev id=E7 icon=ev_E7 name=观众登录记录 desc=账号「陈鹿鸣」19:02–20:58 观看直播，来源 IP：203.0.113.57。
+@defev id=E9 icon=ev_E9 name=网络归属登记表 desc=203.0.113 → 星河区 · 青藤社区宽带；198.51.100 → 云帆区 · 科技园宽带；192.0.2 → 月湾区 · 港口宽带……
+@defev id=E10 icon=ev_E10 name=运营商记录 desc=（依法调取）19:30 时，203.0.113.57 分配给“陈家”宽带路由器。
+@defev id=E11 icon=ev_E11 name=演播室网络分配表 desc=192.168.1.1 路由器；.10 直播服务器；.23 导播电脑；.50~.99 自动分配给访客手机。
+@defev id=E12 icon=ev_E12 name=演播室网络日志 desc=当晚 18:00–22:00，无任何地址冲突警告。
+@defev id=E13 icon=ev_E13 name=直播录像 desc=19:00–21:00 全程无中断。
+@defev id=XA icon=clipboard name=隐藏线索A《演播室后台便签》 desc=【直播部后台便签】12 月 1 日晚值班表：陈鹿鸣发烧请假，由副部长金一帆顶班操作导播电脑；钱多多、孙小雨同在导播间。PS：两周前鹿鸣在群里问电脑故障发过一张截图，大家记得提醒他撤回。
+@defev id=XB icon=mail name=隐藏线索B《马跑跑的加密纸条》 desc=【马跑跑的加密纸条】刚截获一条关键登录记录的开头：十进制 203 = 二进制 11001011（开头三位 110）。这串数字能直接证明被告案发时到底在不在学校——具体怎么看，等神秘专家证人上庭揭晓！
+@defev id=E14 icon=ev_E14 name=假账号注册记录 desc=账号「校长本人」12月1日 18:20 注册，来源 IPv6：2001:0DB8:0000:0000:0008:0800:200C:417A
+@defev id=E15 icon=ev_E15 name=三部手机的IPv6记录 desc=（依法调取，18:20 时）钱多多：2001:DB8::8:80:200C:417A；金一帆：2001:DB8::8:800:200C:417A；孙小雨：2001:DB8::800:200C:417A
+@defev id=E16 icon=ev_E16 name=直播部群聊截图 desc=两周前，陈鹿鸣在群里发了自己电脑的 ipconfig 截图问问题，图中能看到 192.168.1.23。
+
+# ================= 序章 · 案发 =================
+@chapter 序章 · 案发
+@note 课前准备：提醒学生在浏览器【顶部地址栏】（不是百度搜索框）输入老师机 IP 进入课堂并填好姓名；若课前已登录，直接开场。
+@title
+@video src=v_opening sfx=crowd
+@scene bg=studio dark=1
+@caption 12月1日　晚上 7:30　某中学 · 演播室
+@danmaku 好听！|前排！|666|主持人唱得太好了|高三的学长好帅|弹幕刷起来
+@sfx glitch
+@bigdanmaku 【校长本人】【紧急通知】明天全校停课！
+@fx flash shakebig
+@danmaku 真的假的？？|好耶！！！|我已经在收拾书包了|校长亲自发弹幕？|老师我不信|明天不用考试了？？|好耶好耶好耶
+@evidence E4
+@caption ——第二天　江明辨律师事务所
+@scene bg=office bgm=investigation
+su:surprised 明辨老师！出大事了！昨晚的直播节，有人冒充校长发了一条{r:假通知}，今天家长的电话都快把学校打爆了！
+jiang:normal ……我看到新闻了。抓到人了吗？
+su:think 抓是抓了……是直播部的技术员{b:陈鹿鸣}。可他说自己当晚请了病假在家，根本不在学校！
+jiang:think 那为什么抓他？
+su:normal 因为——{r:IP 地址对上了}。
+jiang:sweat IP 地址……？
+chen:cry 律师先生……我真的什么都没做……求求你帮帮我！
+jiang:confident ……放心，这个委托我接了。
+jiang:point 不过，要读懂 IP 地址留下的线索，我还需要一群帮手——
+@fx speed
+@caption 见习侦探们，集合！
+@badge
+
+# ================= 第1章 · 调查 =================
+@chapter 第1章 · 调查：认识数字身份
+@scene bg=office bgm=detective
+su:happy 各位侦探，先问一个问题——你们刚才是怎么进入这个游戏的？
+su:normal 对，你们在浏览器{y:地址栏}里输入了{y:老师电脑的 IP 地址}。
+su:think 网络里有成千上万台设备，要找到其中一台，就得知道它的“数字身份”——{y:IP 地址}。
+su:happy 而且，你们进来的同时，老师的电脑也知道了你们每一个人的 IP 地址哦。
+su:think 不信？看看服务器后台——课前大家发的每一条弹幕、每一次登录，它都悄悄记下来了！
+@dmlog
+su:surprised 时间、内容，还有{y:来源 IP 地址}，一条不落！每台设备上网，都会留下自己的“数字身份”。
+jiang:sweat ……原来每台设备上网，都会留下自己的 IP 地址。
+su:normal 没错，这就是破案的起点。抬头看大屏——全班同学的 IP 地址，都出现在{y:接入墙}上了！
+@wall
+@note 只点出“同机房编号有规律、最后一个号每人不同”，不要说“前三段就是网络号”（第4章 10 开头属于 A 类，会冲突）。大屏先只出问题：让学生对着接入墙举手，再按下一步，由苏小网公布规律。
+@offline wall=1 title=全班举手找规律 q=看看接入墙上大家的 IP：前三段都一样的举手！最后一段是单数的举手！ sec=30
+su:happy 发现了吗？同一个机房里，大家前面都{b:一样}，只有{y:最后那个号}每人都不一样！
+@scene bg=office
+su:normal 现在，请大家亲手用 {g:ipconfig} 查一下自己电脑的 IP 地址，填进侦探手册里！
+@note 下讲台巡视 1 分钟，帮卡住的同学开 CMD；收尾时抓典型：“有几位同学填成了 255.255.255.0，那个是子网掩码，不是你的门牌号哦。”（控制台右侧能看到填成子网掩码的人数）
+@task type=ipconfig act=查出你的数字身份
+@wall attach=1
+su:normal 大家的地址都是 4 个数，用“.”隔开，这种写法叫做{y:点分十进制}。
+@slide type=binary ip=192.168.10.4 attach=1
+su:think 不过电脑只认识 0 和 1。真实的 IP 地址，其实是一串 {y:32 位的二进制数}，每 8 位为一段。
+su:think 那么问题来了：每一段只有 {y:8 位}，它最大能写到几？这就决定了 IP 地址每一段的{r:上限}。
+su:normal 二进制每一位只能是 0 或 1，每一位下面都标着它代表的数：128、64、32……1。哪一位是 1，就把它代表的数{y:加起来}。
+su:happy 想让数字最大，就让{y:每一位都取 1}，一个都不落下！侦探们，动手把 8 位全部切成 1，看看最大是多少！
+@task type=bits target=255 title=8 位二进制最大是多少？把每一位都切成 1 act=8 位二进制 · 找出每段的最大值
+su:happy 128 加 64 加 32 加 16 加 8 加 4 加 2 加 1，等于 {y:255}！8 位全是 1，所有的数都加上了，再也大不了；全是 0，就是最小的 {y:0}。
+su:happy 所以，每一段的范围都是 {r:0~255}。
+@evidence E1
+su:normal 注意看右上角——这些知识已经存进你的{y:证物册 · 知识法宝}了！以后做题和上法庭，随时可以点开当字典查，不用死记硬背！
+@note 本节用老师电脑展示：控制台顶部填好“学校公网IP”（课前用 IP 查询网站查好），大屏会自动显示机房地址与公网地址的对比。
+su:normal 接下来，我用老师的电脑打开 IP 查询网站，看看我们上网时，外面看到的地址是什么。
+@slide type=compare
+jiang:sweat 全班这么多台电脑，出门上网，怎么全变成了{r:同一个地址}？
+su:normal 因为全球的 IP 地址有限，要是每台电脑都发一个互联网门牌，早就发完了！所以国际组织把 IP 分成两种——
+@slide type=nat
+su:normal 先看学校里面：每间教室都有自己的教室号，比如机房电脑的 10.129.12.18。这就是{b:私有地址}，只在内部网里用，别的学校也能用同样的号码。
+su:think 再看学校大门：信要寄出校门，外面只认大门的门牌。这就是{g:公用地址}，由专门机构统一分配，全网独一无二。
+su:happy 所以内部的电脑上网，要先经过大门的{y:路由器}，把私有地址{y:换成}公用地址再出门。外面的网站，只看得到大门门牌！
+@slide type=privates
+su:normal 私有地址一共有三段专门的免费号段。第一种是 {b:10} 开头，比如咱们机房的 10.129.12.x，大单位和学校最常用。
+su:think 第二种是 {b:172.16 到 31} 开头，常见于公司和单位内网——注意第二段只在 16 到 31 之间哦。
+su:happy 第三种是 {b:192.168} 开头，家里路由器一般就是 192.168.1.x！看到这三种开头，就是私有地址；其他的大多是公用地址！
+@evidence E2
+su:normal 这两种地址的规则，已经存进证物册的 {y:E2} 了。下面动手试试——拿不准就翻开 E2 查！
+@task type=nat act=分辨公私 · 亲手送弹幕出门 dict=E2
+su:happy 完美！记住：私有地址一出门，就会被路由器{y:换成公用地址}。
+su:normal 最后做个实验。咱们机房的电脑不能随便改 IP，所以我们进「{y:虚拟演播室仿真机房}」试试！
+@task type=sim act=仿真实验 · 乱改 IP 的后果
+@evidence E3
+jiang:confident 知识法宝都准备好了。——开庭吧！
+
+# ================= 第2章 · 开庭（新手教学关） =================
+@chapter 第2章 · 开庭：弹幕管理员的证言
+@scene bg=court_wide bgm=stop
+@sfx crowd
+@caption 12月2日　上午 10:00　地方法院 · 第 3 法庭
+@scene bg=judge
+@sfx gavel
+judge:normal 现在开始审理「直播夜假通知事件」。
+@scene bg=prosecution bgm=order_in_court
+yan:normal 检方已准备就绪。案件很简单，审判长。几分钟就能结束。
+@scene bg=defense
+jiang:normal 辩方也准备就绪。
+@scene bg=prosecution
+yan:smirk 检方传唤第一位证人——直播部弹幕管理员，{b:钱多多}。
+@scene bg=witness
+qian:normal （吸溜——）……啊！到、到！
+@testimony id=T1 who=qian face=testify title=我看到了发送者 answer=3 ev=E1,E3 tutorial=1 split=1 act=庭审质证 · 新手教学关
+1 我是直播部的弹幕管理员，那天晚上一直盯着弹幕后台！
+> jiang:normal 一直盯着？整整一晚上？
+> qian:testify 当、当然！我可认真了！泡面都没顾上吃！
+> qian:normal ……好吧，吃了一半。还有一个卤蛋。
+> judge:normal 卤蛋的事，本庭就不追究了。
+2 7 点 30 分，那条假通知一弹出来，我马上点开了发送者信息。
+> jiang:think 弹幕后台能看到是谁发的？
+> qian:testify 看不到名字，但能看到{y:发送设备的 IP 地址}！每条弹幕后面都跟着一串数字。
+> su:think （IP 地址，就是设备在网络里的“门牌号”。那串数字，可得仔细看看。）
+3 后台清清楚楚写着：发送者 IP 是 {r:192.168.1.260}！
+> jiang:point 192.168.1.260……你确定没看错？
+> qian:testify 260！我记得特别清楚，因为我生日是 2 月 60 号……
+> judge:surprised 2 月……60 号？
+> qian:normal 口误口误，是 2 月 6 号！反正那个数，我看得清清楚楚！
+> su:think （260？……IP 地址每一段最大能到多少？去证物册找找看！）
+4 后来我听说，被告家电脑的 IP 也是 192.168.1.2 开头……肯定是他！
+> jiang:sweat “听说”？听谁说的？
+> qian:normal 走廊里大家都这么传……
+> yan:normal 证人只是说出了自己听到的。辩方若有意见，请拿出{y:证据}。
+@hint su:think 侦探们，仔细看每一句。哪一句和{y:知识法宝}对不上，就出示那件知识法宝！
+@end
+@scene bg=judge
+judge:normal 辩护人，请开始询问。
+@scene bg=defense
+su:happy 侦探们，轮到你们{y:亲自审问证人}了！看你自己的屏幕！
+su:normal 点 {y:◀ ▶} 翻证言，可疑就点{y:【追问】}；找到矛盾，就点{r:【出示】}！
+su:happy 这一轮是{g:热身教学关}，不扣心，放心试！
+@cross id=T1
+@bubble type=objection who=jiang
+@scene bg=defense bgm=objection
+jiang:point IP 地址每一段的范围是 {r:0 到 255}！我们的仿真实验也证明了，输进 260 只会提示“{r:地址不合法}”！
+jiang:slam 「260」根本不可能出现在任何一台设备的 IP 地址里！后台{r:不可能}显示这样的地址！
+@scene bg=witness
+@anim who=qian clip=v_qian_break
+qian:break 呜哇啊啊啊——！
+qian:normal 对、对不起……其实那时候我在吃泡面，没看后台……是{b:金一帆}学长在群里说“好像是 192.168.1.2 几”，我就……顺手补了一个……
+@scene bg=judge
+judge:surprised 证人！法庭上不能“顺手补”！
+@scene bg=prosecution
+yan:normal ……无妨。证人的记忆不可靠，检方本来也不打算依靠它。
+yan:smirk 检方手上，还有{r:真正的铁证}。
+
+# ================= 第3章 · 检方的铁证（正式开启抢答） =================
+@chapter 第3章 · 检方的铁证
+@scene bg=prosecution bgm=caught_in_lie
+@evidence E5
+@evidence E6
+yan:smirk 这是直播服务器的日志，以及对被告家的搜查报告。
+@testimony id=T2 who=yan face=normal title=地址一模一样 answer=4 ev=E2 split=1 act=庭审质证 · 正式抢答 dict=E2
+1 直播服务器放在学校演播室，所有弹幕都由它接收并记录。
+> jiang:normal 校外的观众，也能发弹幕吗？
+> yan:normal 当然。服务器连着学校内部网，也对互联网开放。校外的人发弹幕，要穿过互联网，从学校大门进来。
+> su:think （从学校“大门”进来……这一点先记下。）
+2 服务器日志显示，假弹幕来自 IP 地址 {r:192.168.1.23}。
+> jiang:think 日志会不会记错？
+> yan:smirk 日志精确到秒，记下的就是发送设备的地址。机器可不会说谎，辩护人。
+> su:think （192.168 开头……这是哪一种地址？）
+3 警方在被告家中的电脑上执行 ipconfig，地址正是 {r:192.168.1.23}！
+> jiang:sweat 鹿鸣，这是真的吗？
+> chen:cry 是、是真的……那是我家路由器自动分给我电脑的地址……
+> yan:smirk 被告自己都承认了。
+> su:think （家里路由器分的，那它是私有地址。被告家里用这个地址，本身没毛病。）
+4 案发时被告在家上网，假弹幕带着 {r:192.168.1.23} 这个地址，一路穿过互联网，送进了学校服务器！
+> jiang:point 一路穿过互联网……地址一点都不变？
+> yan:smirk 不变。从他家出发，原原本本到达学校，日志上一字不差。很简单。
+> su:surprised （原原本本？私有地址出门上网的时候，{y:路由器}会对它做什么？）
+5 被告声称当晚一个人在家看直播，可没有任何人能为他作证！
+> jiang:sweat 这……
+> chen:cry 我爸妈那天加班……家里只有我和我家的猫……
+> judge:normal 猫……恐怕不能出庭作证。
+> su:think （不在场证明先放一边。我们的武器是{y:知识法宝}，要找检方在{y:技术上}说不通的那一句！）
+@hint su:think 从家里发弹幕，要走出家门、穿过互联网。私有地址出门时会发生什么？去证物册找找对应的知识法宝！
+@soft 2 E2 judge:normal 日志记下的确实是 192.168.1.23，这是事实。问题是，这个地址{y:是怎么到学校的}？
+@soft 3 E2 judge:normal 被告家电脑是 192.168.1.23，这一点没问题。问题是，这个地址{y:怎么到了学校}？
+@reason 因为 192.168.1.23 是私有地址，出门会被路由器换成公用地址，外网看不到它|因为 192.168.1.23 每一段超过了 255，是不合法的 IP 地址|因为家里电脑和学校服务器不能在同一个互联网里互相发消息
+@end
+@scene bg=defense
+su:think 192.168.1.23……这一轮{r:正式计分}：点错扣红心、冷静 5 秒。先追问，再出示！
+@offline title=同桌 30 秒合议 q=先别急着瞎点！和同桌用一句话互相说清楚——陈鹿鸣在家发弹幕，学校服务器到底能不能看到 192.168.1.23？ tip=说清楚了再去出示！ sec=30
+@cross id=T2
+@note 进度条达标后：点名“最快一击必杀”的同学起立客串辩护律师说出理由，带全班齐喊一声「异议！」，再按下一步放反转动画。
+@bubble type=objection who=jiang
+@scene bg=defense bgm=objection
+jiang:point 192.168.1.23 是一个{r:私有地址}！
+@slide type=paths only=a
+@anim who=jiang clip=v_jiang_slam
+jiang:slam 被告如果在家上网，私有地址经过路由器会被{g:转换成公用地址}，学校服务器{r:绝对看不到} 192.168.1.23！
+@scene bg=prosecution
+@anim who=yan clip=v_yan_shock
+yan:shock 什……！
+@scene bg=defense
+jiang:confident 而且私有地址由组网的人自己分配，不同的内部网可以重复。全国不知道有多少个家庭里，都有一台 192.168.1.23！
+@scene bg=judge
+judge:surprised 那么……服务器日志里，为什么会出现私有地址？
+@scene bg=defense
+jiang:think （日志里确实是 192.168.1.23……什么情况下，服务器能直接看到私有地址？）
+su:think 侦探们，帮明辨老师推理一下！看看刚才的路线图，再翻翻 {y:E2}！
+@task type=quiz id=Q3R fig=paths_a q=服务器日志里出现了私有地址 192.168.1.23。最合理的解释是？ opts=有人在家发的弹幕，只是路由器忘了转换|发弹幕的设备和服务器在同一个内部网里，不出大门、不用转换|服务器日志写错了，其实应该是公用地址|全国所有的 192.168.1.23 都是同一台设备 ans=2 act=闪电推理 dict=E2 exp=私有地址出门要经过路由器换成公用地址；服务器还能直接看到私有地址，说明发弹幕的设备和服务器在{y:同一个内部网}里，根本没出学校大门。
+@slide type=paths
+jiang:point 答案只有一个。发出假弹幕的设备，和服务器在{y:同一个内部网}里——
+@fx speedred shakebig
+@caption 假弹幕，是从学校内部发出来的！
+@sfx crowd
+@scene bg=judge
+@anim who=judge clip=v_judge_gavel
+judge:verdict 肃静！肃静！
+@scene bg=prosecution
+yan:smirk ……哼。就算如此，也只能说明被告当晚{r:偷偷溜回了学校}。他是直播部的人，熟悉演播室！
+@scene bg=defense
+jiang:sweat 唔……（必须证明，被告当晚确实在家……）
+su:surprised 明辨老师！服务器不光记录弹幕，还记录{g:观众登录}！我刚刚拿到了！
+@evidence E7
+@task type=quiz id=Q4 q=203.0.113.57 是？ opts=公用地址|私有地址 ans=1 act=闪电快问 dict=E2 exp=私有地址只有 10.x.x.x、172.16~31.x.x、192.168.x.x 这几段；203 开头不在其中，是{g:公用地址}，说明被告是从{y:校外}登录的。
+jiang:confident 这是一个{g:公用地址}！说明被告当晚是从{y:校外}登录观看的！
+
+# ================= 第4章 · 追踪 =================
+@chapter 第4章 · 追踪：网络号的秘密
+@scene bg=prosecution bgm=conflicting_testimony
+yan:smirk 天真。账号谁都可以登录，一个公用地址，又能说明什么？
+@testimony id=T3 who=yan face=normal title=这个地址证明不了什么 answer=3 ev=E8 split=1 act=庭审质证 · 正式抢答 dict=E8 needconv=203
+1 辩方说，203.0.113.57 能证明被告当晚在家。
+> jiang:confident 没错！登录记录显示，被告是从校外的公用地址登录的。
+> yan:smirk 一个公用地址而已。你知道这串数字背后，有多少户人家吗？
+2 但单靠 IP 地址里的网络号，只能看出设备在哪个网络——能不能锁到具体人家，还得看范围有多大。
+> jiang:think 你承认，IP 地址能看出设备在{y:哪个网络}？
+> yan:normal 网络号表示网络，这一点，专家证人也会同意。
+> zheng:normal 嗯，这句我同意。先听他说完。
+3 这个地址是 {r:A 类地址}，网络号只有第一段——「203」。
+> jiang:point 你凭什么说它是 A 类？
+> yan:smirk 首段是 203，数字这么大，当然是排第一的 A 类。网络号自然就是 203。很简单的道理。
+> su:think （“数字大就是 A 类”？快打开右上角{y:进制转换器}输入 203 看看二进制开头，再对照 {y:E8}！）
+4 网络号「203」覆盖的范围大得很，几百万户人家都在里面，根本证明不了被告在家！
+> jiang:sweat 几百万户……
+> yan:smirk 范围这么大，你准备挨家挨户去敲门吗？辩护人，先把鞋带系好。
+> su:think （等等，网络号到底有几段，得先把类别判断对……）
+@hint zheng:explain 判断类别，要看第一段的二进制{y:开头几位}。
+@reason 因为 203 的二进制是 11001011，前三位 110 属于 C 类（网络号 24 位），不是 A 类|因为 203 大于 192，首段数字越大就说明它是越大规模的 A 类地址|因为 203.0.113.57 属于私有地址，根本不能在互联网里使用
+@end
+@scene bg=judge
+judge:normal 辩护人？
+@scene bg=defense
+jiang:sweat （网络号……A 类……我得先弄清楚什么是网络号！）
+su:happy 等一下！辩方申请传唤{y:专家证人}——厦门一中的{y:郑博士}！
+@scene bg=witness bgm=evidence_speaks
+@anim who=zheng clip=v_zheng_enter
+@fx speed
+zheng:proud 审判长，各位同学。{y:数据不会说谎。}
+@scene bg=judge
+judge:surprised 哦哦……专家证人。请讲。
+@note 郑博士的讲解已全部配音，老师配合指大屏即可。若学生问机房 10.129.12.x 为何前三段一样：“眼光真毒！10 这个 A 类网络太大了，学校网管又把它细分成了好多小教室（子网），这是高中会学到的进阶知识！”
+@scene bg=witness
+zheng:normal 严检察官说，203 是 {r:A 类地址}，网络号只有一段，覆盖几百万户人家。他说得对不对？先别急，我先讲清楚两样东西：{y:网络号}和{y:主机号}。
+@slide type=netbar ip=192.168.15.10 split=24
+zheng:explain 拿学校机房来打比方。IP 地址分成两部分：前面的{y:网络号}，锁定“是哪个网络”，就像“哪一间机房”；后面的{y:主机号}，锁定“网络里的哪台设备”，就像“机房里的几号电脑”。
+zheng:normal 比如某间机房里的一台电脑是 192.168.15.10：网络号 {y:192.168.15} 就是这间机房，主机号 {y:10}，就是机房里的 10 号电脑。
+@slide type=classes
+zheng:explain 网络有大有小，IPv4 一共 32 位，分成网络号和主机号。我们按网络规模分成 A、B、C 三类——
+zheng:normal A 类首位是 0，网络号占前 8 位也就是第 1 段，比如咱们机房的 10.129.12.18。机房前三段相同是因为学校又细分子网，高中会学到。
+zheng:explain B 类前两位是 10，网络号占前 16 位也就是前 2 段，比如 172.16.5.4，适合中型网络。
+zheng:proud C 类前三位是 110，网络号占前 24 位也就是前 3 段，比如 192.168.15.10，适合小型网络。这张 E8 表格送给辩方，随时翻出来查！
+@evidence E8
+@note 学生在任务区用简洁版进制转换器算出 203 的二进制（11001011），再对照分类规则自己选出类别；按翻页笔公布正确答案后，再按一次翻页笔直接进「异议！」动画。
+su:happy 分类法宝到手了！严检察官说 203 是 A 类，到底对不对？打开进制转换器算出 203 的二进制，自己判断它属于哪一类！
+@task type=micro id=M203 target=203 ip=203.0.113.57 act=鉴定 203 类别 · 拆穿 A 类谎言 dict=E8 exp=203 的二进制是 11001011，前三位是 110，对照 E8 分类表属于{g:C 类地址}（网络号占前 24 位，也就是前三段 203.0.113）！
+@bubble type=objection who=jiang
+@scene bg=defense bgm=objection
+jiang:point 203 写成二进制是 {b:11001011}，开头是 {r:110}——这是 {g:C 类地址}！
+jiang:slam C 类地址的网络号有 {y:24 位}，也就是前三段 {y:203.0.113}，只覆盖一个小社区，而不是几百万户人家！
+@scene bg=prosecution
+yan:shock 唔……！
+@scene bg=witness
+zheng:proud 我说过——数据不会说谎。先看警用两步追踪台演示一遍，怎么查出 203.0.113.57 在哪！
+ma:proud 报告！网警马跑跑，先由我用 203.0.113.57 给大家示范一遍两步追踪！
+@evidence E9
+@slide type=trackdemo ip=203.0.113.57 cut=24 netsrc=E9 hostsrc=E10 nets=203.0.113:星河区 · 青藤社区宽带|198.51.100:云帆区 · 科技园宽带|192.0.2:月湾区 · 港口宽带 hosts=12:李家宽带路由器|57:陈家宽带路由器|88:社区便利店收银机 who=ma face=proud say=看！先用网络号锁片区，再用主机号锁设备，案发时被告确实在家！ say1=先看 203.0.113.57，它是 C 类地址，我们按前 24 位把它一刀切开！ say2=先把网络号 203.0.113 放进第 1 槽——查出它在星河区青藤社区宽带！ say3=再把主机号 57 放进第 2 槽——直接锁定陈家宽带路由器！
+@evidence E10
+@scene bg=judge
+judge:normal ……也就是说，案发时被告确实在家中。
+@scene bg=defense
+jiang:confident 而假弹幕来自学校内部。被告{r:不可能}发出那条弹幕！
+@scene bg=witness
+ma:normal2 另外提醒一句：只有警方{r:依法办案}，才能向运营商调取这些记录。普通人可查不到，也不允许随便“人肉”别人哦！
+@note 轮到学生亲自上手操作警用追踪台：先快速判断 192.168.1.23 是 C 类（前 24 位网络号），再亲手切开并拖/点放入查表槽锁定导播电脑。
+su:think 学会了吗？现在轮到各位侦探亲自上手——把假弹幕的私有地址 {r:192.168.1.23} 放进追踪台，查出校内是哪台电脑干的！
+@evidence E11
+@task type=track id=K2 ip=192.168.1.23 cut=24 pickcls=1 netsrc=E11 hostsrc=E11 nets=192.168.1:演播室内部网|192.168.2:办公室内部网|192.168.3:图书馆内部网 hosts=1:路由器|10:直播服务器|23:导播电脑|50:访客手机 goal=假弹幕来自 192.168.1.23，把它切成「网络号 + 主机号」，先查它在哪个房间（网络），再查是哪台电脑！ conclude=假弹幕就是从演播室里的导播电脑发出的！ act=切开地址 · 亲手锁定真机 dict=E8
+@scene bg=defense
+jiang:point 不管是公用地址还是私有地址，只要拆出网络号和主机号，就能两步定位——主机号 {y:23}，就是演播室的{r:导播电脑}！
+@scene bg=prosecution
+yan:shock ……检方传唤，当晚操作导播电脑的人。直播部副部长——{b:金一帆}。
+
+# ================= 第5章 · 导播的证言 =================
+@chapter 第5章 · 导播的证言
+@scene bg=witness bgm=final_witness
+jin:normal 大家好～直播部副部长金一帆。那天鹿鸣请假，导播是我替他做的。
+@testimony id=T4 who=jin face=normal title=另一台设备 answer=4 ev=E3 split=1 act=庭审质证 · 正式抢答 dict=E3
+1 那天晚上 7 点到 9 点，我一直坐在导播电脑前切换镜头。
+> jiang:normal 有人能证明吗？
+> jin:normal 导播间里还有钱多多和摄像孙小雨，大家都看见我很忙哦～
+> qian:normal 我一直盯着弹幕后台，没太注意他……不过他确实一直坐在那儿。
+2 导播电脑的 IP 是 192.168.1.23，它一直在推流，直播{y:从头到尾都没断过}。
+> jiang:think 一直在推流……一秒都没断？
+> jin:smirk 直播录像可以证明，一秒都没断。我的技术，你放心～
+> @evidence E13
+> su:think （直播录像拿到了！导播电脑整晚都{y:在线}，这个细节可能很重要。）
+3 我全程盯着画面，根本腾不出手发弹幕。
+> jiang:normal 发一条弹幕，只要几秒钟吧？
+> jin:normal 导播很辛苦的，一只手切镜头，一只手调声音，哪有空看弹幕呀。
+> judge:normal 嗯……本庭也常常一边敲法槌一边喝茶。确实很忙。
+4 我猜，是有人把{r:另一台设备}的 IP 也设成了 192.168.1.23，混进演播室网络发的弹幕。
+> jiang:point 另一台设备，和导播电脑{y:同时}用 192.168.1.23？
+> jin:smirk IP 地址可以手动设置呀，想设成多少就设成多少，这一点技术员都知道的。
+> su:think （同一个网络里，两台设备同时用同一个 IP……仿真实验里弹出了什么？）
+5 比如说……鹿鸣以前就在演播室放过一台旧笔记本呢。
+> chen:normal 那台笔记本……上个月就坏了，一直锁在柜子里……
+> jin:smirk 坏了？谁知道呢～
+> yan:normal 证人，请只陈述你看到的事实。
+@hint su:think 两台设备，在同一个网络里，用同一个 IP……侦探们，我们做过这个实验！
+@soft 4 E12 su:think 演播室网络日志确实证明当晚没有地址冲突！但我们得先从【知识法宝】里拿出{y:实验规律}，证明两台设备同 IP 一定会发生冲突！
+@soft 4 E13 su:think 直播没断确实是重要佐证！但我们得先从【知识法宝】里拿出{y:实验规律}，证明两台设备用同一个 IP 会发生什么！
+@reason 因为同一网络中 IP 地址不可重复，两台设备同 IP 会地址冲突，直播不可能全程不断|因为 192.168.1.23 是全网唯一的公用地址，演播室里根本不能手动修改|因为导播电脑用的是 IPv6 地址，和 IPv4 地址完全不兼容
+@end
+@scene bg=witness
+ma:proud 报告！导播间当晚 18 点到 22 点的{y:演播室网络日志}我也依法调到了——整晚没有任何地址冲突警告！
+@evidence E12
+@scene bg=defense
+su:normal 演播室网络日志也拿到手了！金一帆的证言来了，老规矩：{y:先追问，再出示}！
+@cross id=T4
+@bubble type=objection who=jiang
+@scene bg=defense bgm=objection
+jiang:point 同一个网络里，IP 地址{r:不能重复}！如果另一台设备也用了 192.168.1.23，就会发生{r:地址冲突}！
+jiang:normal 而你自己说过——导播电脑{y:一直在推流，直播从头到尾都没断过}。
+su:surprised 加上刚才查到的演播室网络日志——整晚根本没有任何地址冲突警告！
+@anim who=jiang clip=v_jiang_slam
+jiang:slam 当晚的演播室网络里，用 192.168.1.23 的设备{r:只有一台}——就是你面前的那台导播电脑！
+@scene bg=witness
+jin:sweat ……！
+@scene bg=judge
+judge:surprised 也就是说，假弹幕是从导播电脑发出来的！
+@scene bg=witness
+jin:sweat ……哈、哈哈。好吧，就算是导播电脑发的。
+jin:normal 可是当时导播间里有{b:三个人}——我、钱多多、孙小雨。导播电脑谁都能碰。
+jin:smirk 你能证明，是{r:谁}敲的键盘吗？
+
+# ================= 终章 · 决定性证据 =================
+@chapter 终章 · 决定性证据
+@scene bg=defense bgm=stop
+jiang:sweat （导播电脑……谁都能碰……）
+su:surprised 明辨老师！发假弹幕用的账号「校长本人」——它的{y:注册记录}查到了！
+@evidence E14
+su:think 注册时间是 {y:18:20}，直播还没开始。真凶那时还在来学校的路上，是用{y:手机流量}注册的！
+jiang:think 这个注册地址……好长！怎么里面还有字母？
+@scene bg=witness bgm=evidence_speaks
+zheng:explain 这是 {y:IPv6 地址}。现在用手机流量上网，大都用的是它。
+zheng:normal 还记得开头说过 IPv4 地址不够用吗？IPv4 只有 32 位，最多 2 的 32 次方个，大约 {r:43 亿}。可全世界有 80 多亿人，还有手机、手表、冰箱……早就不够用了。
+@slide type=ipv6
+zheng:explain 所以有了 IPv6：{y:128 位}，大约 {y:3.4×10³⁸} 个地址，多到可以给地球上的每一粒沙子都分一个。
+zheng:normal 为了写起来短一点，IPv6 用“{y:冒号十六进制}”表示。十六进制{y:逢 16 进 1}：0~9 用完了，就用字母 {y:A~F} 表示 10~15。一共分成 8 组，用冒号隔开。
+zheng:proud 地址够多，{g:每部手机都能有自己独一无二的地址}，不用像 IPv4 那样一家人共用一个门牌号。查到地址，就能直接对应到一部手机。
+ma:proud 报告！导播间三个人的手机记录，已经依法调到了！
+@evidence E15
+@scene bg=defense
+jiang:sweat 怎么全都比注册记录{r:短了一截}？！
+su:think 因为 IPv6 地址可以{y:简写}：第一，每组{r:开头}的 0 可以去掉，注意末尾的 0 不能去！第二，连续全是 0 的组，可以用“{y:::}”代替。
+@task type=ipv6 full=2001:0DB8:0000:0000:0008:0800:200C:417A opts=钱多多 2001:DB8::8:80:200C:417A|金一帆 2001:DB8::8:800:200C:417A|孙小雨 2001:DB8::800:200C:417A ans=2 time=60 act=终极举证 · 锁定真凶
+@bubble type=takethat who=jiang
+@scene bg=defense bgm=objection
+@if culprit=jin
+jiang:point 把注册地址简写——{y:2001:DB8::8:800:200C:417A}。和它完全一致的，只有一部手机……
+@anim who=jiang clip=v_jiang_slam
+jiang:slam 金一帆！{r:就是你的手机！}
+@scene bg=witness bgm=stop
+@anim who=jin clip=v_jin_break
+@fx flash shakebig speedred
+jin:break 不……不可能……我、我的完美导播……啊啊啊啊啊啊——！！
+@fx flash shakebig
+@endif
+@if culprit=qian
+jiang:point 把注册地址简写——{y:2001:DB8::8:80:200C:417A}。和它完全一致的，只有一部手机……
+@anim who=jiang clip=v_jiang_slam
+jiang:slam 钱多多！{r:就是你的手机！}
+@scene bg=witness bgm=stop
+@anim who=qian clip=v_qian_break
+@fx flash shakebig speedred
+qian:break 呜哇啊啊啊——！不、不可能……怎么连手机地址都能查到啊——！！
+@fx flash shakebig
+@endif
+@if culprit=sun
+jiang:point 把注册地址简写——{y:2001:DB8::800:200C:417A}。和它完全一致的，只有一部手机……
+@anim who=jiang clip=v_jiang_slam
+jiang:slam 孙小雨！{r:就是你的手机！}
+@scene bg=witness bgm=stop
+@anim who=sun clip=v_sun_break
+@fx flash shakebig speedred
+sun:break 什、什么？！我明明以为简写能混过去……怎么还是被拆穿了——！！
+@fx flash shakebig
+@endif
+
+# ================= 尾声 =================
+@chapter 尾声 · 无罪
+@scene bg=witness bgm=justice
+@if culprit=jin
+jin:break ……两周前，鹿鸣在群里发了一张 ipconfig 截图问问题。我一眼就看到，他家电脑的地址是 192.168.1.23……和导播电脑一模一样。
+jin:normal 明明我才是副部长，凭什么总导播让他当……我只是，想让他背个锅……
+@endif
+@if culprit=qian
+qian:break ……听说今天要月考，我想让学校停课躲过去……两周前在群里看到鹿鸣的 ipconfig 截图也是 192.168.1.23，我就顺手嫁祸给他了……
+qian:normal 对不起鹿鸣，我真的不是故意要害你背黑锅的……
+@endif
+@if culprit=sun
+sun:break ……直播节前鹿鸣把我的主摄像位换掉了，我一气之下想恶作剧捣乱，看到他群里的 192.168.1.23 截图就顺手借用了一下……
+sun:normal 没想到闹得这么大……鹿鸣，真的对不起……
+@endif
+@if culprit!=jin
+jin:sweat 那个……刚才我编出“另一台设备”，只是怕替班出事要担责任才那么说的……
+@endif
+@evidence E16
+@scene bg=defense
+su:think 所以啊……{r:别把自己的 IP 截图随手发出去}。
+@scene bg=judge
+@anim who=judge clip=v_judge_gavel
+judge:verdict 本庭宣判——被告陈鹿鸣——
+@verdict
+@scene bg=defense bgm=victory_fanfare
+@anim who=chen clip=v_chen_happy
+chen:happy 谢谢你们……谢谢各位侦探！
+@slide type=mindmap
+su:happy 这次能抓到真凶，多亏了 IPv6！
+@scene bg=witness
+zheng:normal 我国是世界上较早开展 IPv6 试验和应用的国家，{y:已经建成全球最大规模的 IPv6 网络}，在技术研发、网络建设、应用创新上都取得了重要成果。
+zheng:proud 未来，你们家里的每一盏灯、每一台冰箱，都能有自己的 IPv6 地址。——这就是课后委托要研究的内容。
+@note 给 TOP 5 或获奖侦探发一张「金牌见习侦探」小贴纸！
+@rank
+@scene bg=defense bgm=detective
+su:happy 恭喜上榜的见习侦探们！不过结案前，还有最后一道{y:15 秒实战考验}——
+su:think 刚才真凶就是靠群里一张没打码的截图栽赃的。如果现在让你往群里发截图，{r:哪些隐私必须打码}？15 秒倒计时，快在电脑上点出它们！
+@note 顺着颁奖热度来一轮 15 秒极速打码挑战（学生直接在电脑上点击隐藏隐私，不扣分），大屏倒计时结束后自动揭晓打码结果。
+@task type=mask id=M_PRIV time=15 act=15 秒极速打码挑战
+@scene bg=witness
+zheng:normal 最后，郑博士还要提醒大家一句：{r:互联网不是法外之地}。真凶以为躲在网络后面、冒充别人发假消息，就没人能查到——可每一台设备上网，都会留下 IP 地址。
+zheng:proud 网上的每一句话，都要遵守法律、对自己负责。不造谣、不传谣、不冒充他人，做一名{y:守法的网络公民}！
+@slide type=homework
+@scene bg=office bgm=award_short
+jiang:confident 见习侦探们，辛苦了。——下一个案子，再见！
+@ending

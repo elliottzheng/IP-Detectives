@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>侦探训练营</title>
+<link rel="stylesheet" href="css/student.css">
+<link rel="stylesheet" href="css/conv.css">
+<link rel="stylesheet" href="css/review.css">
+<link rel="stylesheet" href="episode/episode.css">
+</head>
+<body>
+<div id="rv">
+  <header>
+    <div class="rv-bar">
+      <div class="rv-brand"><div class="logo">江明辨事务所 · <em>侦探训练营</em></div><div class="sub" id="who"></div></div>
+      <div class="rv-tools"></div>
+    </div>
+  </header>
+  <nav id="tabs">
+    <span data-t="quiz" class="on"><i data-ic="pen"></i> 晋级考核</span>
+    <span data-t="lab"><i data-ic="bulb"></i> 侦探工具间</span>
+    <span data-t="cards"><i data-ic="files"></i> 知识法宝</span>
+    <span data-t="case"><i data-ic="scale"></i> 卷宗回放</span>
+  </nav>
+  <main id="pane"></main>
+  <p class="small" style="text-align:center;margin:20px 0 30px"><a href="/" class="back">回到法庭</a></p>
+</div>
+<div id="rvDrawer" class="rv-drawer hide"><div class="rv-dh"><b id="rvDTitle"></b><button type="button" id="rvDClose"><i data-ic="x"></i></button></div><div id="rvDBody"></div></div>
+<div id="fb" class="hide"></div>
+<script src="js/core/parser.js"></script>
+<script src="js/core/common.js"></script>
+<script src="js/core/registries.js"></script>
+<script src="js/widgets/conv.js"></script>
+<script src="episode/client-review.js"></script>
+<script src="js/review.js"></script>
+</body>
+</html>
