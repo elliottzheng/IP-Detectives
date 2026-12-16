@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IP探案社 · 角色图鉴</title>
+<style>
+  :root{--bg:#070d20;--card:#101a3d;--card2:#152456;--bd:#2c428c;--gold:#f5c542;--blue:#6ea8ff;--text:#eef3ff;--muted:#9fb6ff}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:radial-gradient(1200px 700px at 75% 10%,#1a2f72 0%,var(--bg) 60%);color:var(--text);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;min-height:100vh}
+  a{color:var(--blue)}
+  header{max-width:1180px;margin:0 auto;padding:28px 22px 10px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  header h1{margin:0;font-size:34px;letter-spacing:2px;color:var(--gold)}
+  header p{margin:6px 0 0;color:var(--muted);font-size:14px}
+  header .back{font-size:14px;color:var(--muted);text-decoration:none;border:1px solid var(--bd);padding:6px 12px;border-radius:8px}
+  header .back:hover{color:#fff;border-color:var(--blue)}
+  .wrap{max-width:1180px;margin:0 auto;padding:10px 22px 40px;display:grid;grid-template-columns:250px 1fr;gap:20px}
+  .tabs{display:flex;flex-direction:column;gap:8px}
+  .tab{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:12px;color:var(--text);padding:9px 12px;cursor:pointer;font:inherit;transition:.15s}
+  .tab:hover{border-color:var(--blue);background:var(--card2)}
+  .tab.on{border-color:var(--gold);box-shadow:0 0 0 1px rgba(245,197,66,.35),0 6px 22px rgba(0,0,0,.35);background:var(--card2)}
+  .tab .mini{width:44px;height:54px;object-fit:contain;object-position:bottom;border-radius:8px;background:rgba(6,12,34,.8);flex:none}
+  .tab b{display:block;font-size:17px}
+  .tab small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .stage{background:linear-gradient(180deg,var(--card) 0%,#0d1636 100%);border:1px solid var(--bd);border-radius:16px;padding:22px;display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:24px;box-shadow:0 14px 44px rgba(0,0,0,.35)}
+  .portrait{position:relative;background:linear-gradient(180deg,#0a1230,#16265e);border:1px solid var(--bd);border-radius:14px;overflow:hidden;min-height:420px;display:flex;align-items:flex-end;justify-content:center}
+  .portrait img{max-width:100%;max-height:520px;height:auto;display:block;filter:drop-shadow(0 10px 20px rgba(0,0,0,.45))}
+  .portrait .role-tag{position:absolute;left:12px;top:12px;background:rgba(245,197,66,.16);border:1px solid rgba(245,197,66,.6);color:var(--gold);font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
+  .info h2{margin:0;font-size:32px;color:var(--gold);letter-spacing:1px}
+  .info .sub{color:var(--muted);margin-top:4px;font-size:14px}
+  .info .bio{margin-top:16px;font-size:15px;line-height:1.85;color:#dbe6ff}
+  .metas{margin-top:14px;display:grid;gap:8px;font-size:14px}
+  .metas div{display:flex;gap:10px}
+  .metas b{color:var(--gold);flex:none;width:68px;font-weight:700}
+  .metas span{color:#d6e1ff}
+  .quote{margin-top:16px;padding:10px 14px;border-left:3px solid var(--gold);background:rgba(245,197,66,.07);border-radius:0 10px 10px 0;font-size:15px;color:#ffe9a8}
+  .exprs{margin-top:18px}
+  .exprs .lab{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .ex-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .ex-btns button{background:#0c1534;border:1px solid var(--bd);color:#cfdaff;border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+  .ex-btns button:hover{border-color:var(--blue);color:#fff}
+  .ex-btns button.on{background:rgba(245,197,66,.15);border-color:var(--gold);color:var(--gold);font-weight:700}
+  .hint{margin-top:18px;font-size:12px;color:var(--muted)}
+  footer{max-width:1180px;margin:0 auto;padding:0 22px 30px;color:var(--muted);font-size:13px;line-height:1.8}
+  @media(max-width:880px){
+    .wrap{grid-template-columns:1fr}
+    .tabs{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+    .tab{flex:none;width:auto}
+    .tab .mini{width:34px;height:44px}
+    .stage{grid-template-columns:1fr}
+    .portrait{min-height:300px}
+    .portrait img{max-height:360px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>IP探案社 · 角色图鉴</h1>
+    <p>第 1 话《直播夜的假通知》登场角色 · 立绘表情差分展示</p>
+  </div>
+  <a class="back" href="../README.md">文档索引</a>
+</header>
+<div class="wrap">
+  <nav class="tabs" id="tabs" aria-label="角色列表"></nav>
+  <section class="stage" id="stage">
+    <div class="portrait">
+      <span class="role-tag" id="role"></span>
+      <img id="portrait" src="" alt="">
+    </div>
+    <div class="info">
+      <h2 id="name"></h2>
+      <div class="sub" id="sub"></div>
+      <div class="bio" id="bio"></div>
+      <div class="metas" id="metas"></div>
+      <div class="quote" id="quote"></div>
+      <div class="exprs">
+        <div class="lab">表情 / 立绘差分（点击切换）</div>
+        <div class="ex-btns" id="exprs"></div>
+      </div>
+      <div class="hint">立绘素材位于 episodes/ep01/assets/sprites/，原始文件为透明背景 WebP。</div>
+    </div>
+  </section>
+</div>
+<footer>
+  《IP探案社》第 1 话内容采用 CC BY 4.0 授权，署名：郑英林（郑博士）。
+  引擎代码采用 MIT 授权。详见仓库根目录 LICENSE、LICENSE-CONTENT 与 NOTICE。
+</footer>
+<script>
+const SPR = "../../episodes/ep01/assets/sprites/";
+const CHARS = [
+  {
+    id: "jiang", name: "江明辨", role: "辩护律师 · 主角", sub: "江明辨律师事务所",
+    bio: "见习侦探们的带队人。深绿西装、红黄挑染刺猬头，面对看似铁证如山的指控，总能从细节里找出破绽。",
+    look: "墨绿色西装、黄色领带、律师徽章",
+    trait: "冷静、自信，逻辑缜密",
+    quote: "“异议！真相只有一个。”",
+    ex: [["normal","普通"],["confident","自信"],["point","指人"],["slam","拍桌"],["sweat","冒汗"],["think","思考"]]
+  },
+  {
+    id: "su", name: "苏小网", role: "助手 · 网络工程师", sub: "江明辨律师事务所",
+    bio: "短发、橙色 WiFi 卫衣、总戴着耳麦的少女工程师，负责把网络知识用最直白的话讲给见习侦探听。",
+    look: "橙色 WiFi 连帽衫、耳麦、星形发饰、平板电脑",
+    trait: "活泼直率、反应快",
+    quote: "“明辨老师！出大事了！”",
+    ex: [["normal","普通"],["happy","开心"],["surprised","吃惊"],["think","思考"]]
+  },
+  {
+    id: "yan", name: "严定论", role: "检察官 · 对手", sub: "控方",
+    bio: "冷面强势的检察官，凭“IP 地址一样”就认定被告有罪，在法庭上与辩护席正面交锋。",
+    look: "银白长发、紫黑立领制服",
+    trait: "冷峻、强硬",
+    quote: "“地址一样，就是他。”",
+    ex: [["normal","普通"],["smirk","冷笑"],["shock","受冲击"]]
+  },
+  {
+    id: "judge", name: "审判长", role: "法官", sub: "第 3 法庭",
+    bio: "法庭的主持者。白发白胡、手持木槌，维持庭审秩序，并在最后宣判被告无罪。",
+    look: "白发白胡、黑色法袍、木槌",
+    trait: "庄重、威严",
+    quote: "“肃静。本庭宣判——”",
+    ex: [["normal","普通"],["surprised","吃惊"],["verdict","宣判"]]
+  },
+  {
+    id: "zheng", name: "郑博士", role: "专家证人", sub: "大学网络研究所 · 以授课教师为原型",
+    bio: "平时难得露面的网络专家，在关键节点空降法庭，用全息卡片讲解网络号、主机号与 IPv6。",
+    look: "眉框眼镜、白衬衫卷袖、深灰马甲、浅蓝领带、专家工作牌",
+    trait: "严谨、幽默，口头禅“数据不会说谎”",
+    quote: "“数据不会说谎。”",
+    ex: [["normal","普通"],["normal_b","普通 · 二"],["explain","讲解"],["proud","得意"]]
+  },
+  {
+    id: "chen", name: "陈鹿鸣", role: "被告 · 直播部技术员", sub: "本案被告",
+    bio: "直播部技术员。当晚发烧请假在家，却因为家中电脑的 IP 与学校导播电脑相同而被指控。",
+    look: "黑发、圆框眼镜、蓝白校服运动服",
+    trait: "怯生生、委屈",
+    quote: "“律师先生……我真的什么都没做……”",
+    ex: [["normal","普通"],["cry","哭"],["happy","开心"]]
+  },
+  {
+    id: "qian", name: "钱多多", role: "证人 · 弹幕管理员", sub: "直播部 · 可选真凶之一",
+    bio: "直播部弹幕管理员，作证说自己“看到了发送者”，却说出了一个不存在的 IP 地址 192.168.1.260。",
+    look: "粉色双马尾、发饰、蓝白校服、筷子",
+    trait: "直率、容易慌张",
+    quote: "“我看到了发送者！”",
+    ex: [["normal","普通"],["testify","作证"],["break","崩溃"]]
+  },
+  {
+    id: "ma", name: "马跑跑", role: "网警", sub: "依法调取证据",
+    bio: "憨厚的网警，负责依法调取运营商记录与三部手机的 IPv6 记录，办案讲程序。",
+    look: "警服、歪戴警帽、抱着笔记本电脑",
+    trait: "憨厚、热心",
+    quote: "“依法调取，手续齐全！”",
+    ex: [["normal","普通"],["normal2","普通 · 二"],["proud","得意"]]
+  },
+  {
+    id: "jin", name: "金一帆", role: "证人 · 直播部副部长", sub: "可选真凶之一",
+    bio: "直播部副部长，一丝不苟的背头、习惯转笔。声称“有别的设备也用了 .23”，试图把嫌疑推给其他设备。",
+    look: "黑色立领校服、金色纽扣",
+    trait: "自负、好胜",
+    quote: "“有别的设备也用了 .23。”",
+    ex: [["normal","普通"],["smirk","冷笑"],["sweat","冷汗"],["break","崩溃"]]
+  },
+  {
+    id: "sun", name: "孙小雨", role: "证人 · 直播部成员", sub: "可选真凶之一",
+    bio: "直播部成员，当晚也在导播间，胸前挂着相机，手机 IPv6 记录被依法调取。",
+    look: "黑蓝马尾、红发圈、蓝白校服、相机",
+    trait: "安静、细心",
+    quote: "“我当时在导播间……”",
+    ex: [["normal","普通"],["break","崩溃"]]
+  }
+];
+
+let cur = CHARS[0], curEx = cur.ex[0][0];
+const $ = (id) => document.getElementById(id);
+
+function renderTabs() {
+  $("tabs").innerHTML = CHARS.map((c) =>
+    `<button class="tab ${c.id === cur.id ? "on" : ""}" data-id="${c.id}">` +
+    `<img class="mini" src="${SPR}${c.id}_${c.ex[0][0]}.webp" alt="">` +
+    `<span><b>${c.name}</b><small>${c.role}</small></span></button>`).join("");
+  document.querySelectorAll(".tab").forEach((b) => (b.onclick = () => {
+    cur = CHARS.find((c) => c.id === b.dataset.id); curEx = cur.ex[0][0]; renderAll();
+  }));
+}
+
+function renderAll() {
+  renderTabs();
+  const c = cur;
+  const label = (c.ex.find((x) => x[0] === curEx) || c.ex[0])[1];
+  $("portrait").src = `${SPR}${c.id}_${curEx}.webp`;
+  $("portrait").alt = `${c.name} · ${label}`;
+  $("role").textContent = c.role;
+  $("name").textContent = c.name;
+  $("sub").textContent = c.sub;
+  $("bio").textContent = c.bio;
+  $("metas").innerHTML = `<div><b>形象</b><span>${c.look}</span></div><div><b>性格</b><span>${c.trait}</span></div>`;
+  $("quote").textContent = c.quote;
+  $("exprs").innerHTML = c.ex.map(([k, lab]) =>
+    `<button class="${k === curEx ? "on" : ""}" data-ex="${k}">${lab}</button>`).join("");
+  document.querySelectorAll("#exprs button").forEach((b) => (b.onclick = () => { curEx = b.dataset.ex; renderAll(); }));
+  document.title = `${c.name} · IP探案社 角色图鉴`;
+}
+
+window.addEventListener("keydown", (e) => {
+  const i = CHARS.findIndex((c) => c.id === cur.id);
+  if (e.key === "ArrowRight") { cur = CHARS[(i + 1) % CHARS.length]; curEx = cur.ex[0][0]; renderAll(); }
+  if (e.key === "ArrowLeft") { cur = CHARS[(i - 1 + CHARS.length) % CHARS.length]; curEx = cur.ex[0][0]; renderAll(); }
+});
+
+renderAll();
+</script>
+</body>
+</html>

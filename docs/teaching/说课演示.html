@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《数字身份辨设备》——“IP探案社”说课演示 · 厦门一中 郑英林</title>
+<style>
+:root{
+  --bg:#050814;
+  --navy:#0a1229;
+  --navy2:#111d40;
+  --gold:#f5c542;
+  --gold-bright:#ffe47a;
+  --cyan:#38bdf8;
+  --blue:#3b82f6;
+  --red:#ff4d5a;
+  --green:#34d399;
+  --purple:#a78bfa;
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+  --border:rgba(120,160,255,.26);
+  --font:'Microsoft YaHei','PingFang SC','Segoe UI',system-ui,sans-serif;
+  --mono:'Consolas','Cascadia Mono','JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--font)}
+
+/* Exact 1920x1080 Responsive Stage (immune to Flexbox shrink) */
+#viewport{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 45%,#0d1838 0%,#040712 80%)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:#070d20;
+  box-shadow:0 30px 100px rgba(0,0,0,.85);transform-origin:center center;transform:translate(-50%,-50%) scale(1)}
+
+/* Crisp Hand-Painted Anime Courtroom Game Icons (ZERO generic SVGs / ZERO emojis) */
+.ic{width:24px;height:24px;object-fit:contain;display:inline-block;flex-shrink:0;vertical-align:middle;filter:drop-shadow(0 2px 5px rgba(0,0,0,.48))}
+.ic-sm{width:20px;height:20px}
+.ic-md{width:28px;height:28px}
+.ic-lg{width:40px;height:40px}
+.s2-icon-wrap .ic-lg{width:44px;height:44px}
+.s3-arrow .ic-lg{width:44px;height:44px}
+.nat-gate .ic-lg{width:44px;height:44px}
+.s1-start .ic-md{width:32px;height:32px;filter:drop-shadow(0 1px 3px rgba(8,16,38,.75))}
+.s6-obj-btn .ic-md{width:30px;height:30px}
+.s4-lab-hint .ic,.s5-pre-tag .ic,.s7-cap-tag .ic{filter:drop-shadow(0 0 2px rgba(8,16,38,.95)) drop-shadow(0 2px 4px rgba(0,0,0,.65))}
+.s7-tbtn.on .ic{filter:brightness(1.18) drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.nw{white-space:nowrap}
+
+/* Ambient Cyber Courtroom Backdrop */
+.bg-grid{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(circle at 16% 18%,rgba(59,130,246,.16),transparent 42%),
+    radial-gradient(circle at 86% 84%,rgba(245,197,66,.12),transparent 42%),
+    linear-gradient(rgba(56,189,248,.045) 1px,transparent 1px) 0 0/64px 64px,
+    linear-gradient(90deg,rgba(56,189,248,.045) 1px,transparent 1px) 0 0/64px 64px;
+}
+.bg-vignette{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse at center,transparent 52%,rgba(3,6,18,.72) 100%)}
+
+/* Slides */
+.slide{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;transform:translateX(44px) scale(.985);
+  transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1);
+  padding:44px 76px 86px;display:flex;flex-direction:column}
+.slide.active{opacity:1;pointer-events:auto;transform:none;z-index:5}
+.slide.prev-out{opacity:0;transform:translateX(-44px) scale(.985)}
+.slide.no-pad{padding:0}
+
+/* Top Chrome for Content Slides (2-9) */
+.s-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:16px;border-bottom:2px solid rgba(148,163,184,.18);position:relative;z-index:4;flex-shrink:0}
+.s-head::after{content:'';position:absolute;left:0;bottom:-2px;width:300px;height:3px;background:linear-gradient(90deg,var(--gold),var(--cyan),transparent)}
+.s-kicker{display:inline-flex;align-items:center;gap:12px;margin-bottom:8px}
+.s-num{font-family:var(--mono);font-size:18px;font-weight:900;color:#081026;background:linear-gradient(135deg,var(--gold-bright),var(--gold));padding:4px 14px;border-radius:6px;letter-spacing:1px}
+.s-sec{font-size:19px;font-weight:800;color:var(--cyan);letter-spacing:2px}
+.s-title{font-size:38px;font-weight:900;letter-spacing:.5px;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.5);white-space:nowrap}
+.s-title em{font-style:normal;color:var(--gold-bright)}
+.s-meta-right{font-family:var(--mono);font-size:16.5px;color:var(--muted);letter-spacing:.6px;padding-bottom:5px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.s-body{flex:1;display:flex;flex-direction:column;margin-top:24px;position:relative;z-index:4;min-height:0}
+
+/* Glass Cards */
+.card{background:linear-gradient(160deg,rgba(19,34,78,.88),rgba(9,17,42,.94));border:1.5px solid var(--border);border-radius:18px;box-shadow:0 16px 42px rgba(0,0,0,.38);backdrop-filter:blur(10px);position:relative;overflow:hidden}
+.card-gold{border-color:rgba(245,197,66,.52);box-shadow:0 16px 46px rgba(245,197,66,.12),0 14px 36px rgba(0,0,0,.4)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;font-size:16px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+
+/* Bottom Minimal HUD */
+#hud{position:absolute;left:76px;right:76px;bottom:20px;height:46px;z-index:60;display:flex;align-items:center;justify-content:space-between;transition:opacity .35s}
+#hud.idle{opacity:.22}
+#hud:hover{opacity:1!important}
+.hud-left{display:flex;align-items:center;gap:14px;font-size:16px;color:rgba(203,213,225,.8)}
+.hud-dot-bar{display:flex;align-items:center;gap:10px;background:rgba(9,16,38,.86);border:1px solid rgba(148,163,184,.24);padding:8px 16px;border-radius:999px;backdrop-filter:blur(8px)}
+.hdot{width:10px;height:10px;border-radius:999px;background:rgba(148,163,184,.35);cursor:pointer;transition:all .25s}
+.hdot:hover{background:var(--cyan)}
+.hdot.on{width:34px;background:linear-gradient(90deg,var(--gold),var(--cyan));box-shadow:0 0 12px rgba(245,197,66,.7)}
+.hud-right{display:flex;align-items:center;gap:8px}
+.hbtn{background:rgba(13,24,56,.9);border:1px solid rgba(148,163,184,.28);color:#e2e8f0;font-family:var(--font);font-size:15px;font-weight:700;padding:7px 14px;border-radius:10px;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.hbtn:hover{border-color:var(--gold);color:var(--gold-bright);transform:translateY(-1px)}
+.hbtn.on{background:rgba(245,197,66,.18);border-color:var(--gold);color:var(--gold-bright)}
+
+/* ================= SLIDE 1: FULL-BLEED ANIME KEY-VISUAL TITLE SCREEN ================= */
+.s1-wrap{position:relative;width:100%;height:100%;overflow:hidden;background:#040814}
+.s1-video-full{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;z-index:1}
+.s1-video-full video,.s1-video-full img{width:100%;height:100%;object-fit:cover;object-position:center 16%;display:block;filter:contrast(1.06) saturate(1.08)}
+/* Cinematic top/bottom vignette scrim — keeps ALL 4 character faces 100% clear & vibrant in upper/middle frame */
+.s1-scrim{position:absolute;inset:0;z-index:2;pointer-events:none;background:
+  linear-gradient(180deg,
+    rgba(4,8,22,.68) 0%,
+    rgba(4,8,22,.16) 16%,
+    rgba(4,8,22,0) 36%,
+    rgba(4,8,22,.18) 54%,
+    rgba(5,10,26,.82) 72%,
+    rgba(4,8,22,.97) 90%,
+    #040814 100%),
+  radial-gradient(ellipse at 50% 42%,transparent 48%,rgba(4,8,22,.56) 100%)}
+/* Subtle cyber viewfinder HUD corner brackets & diagonal gold light accent */
+.s1-hud-corner{position:absolute;width:36px;height:36px;z-index:4;pointer-events:none;border-color:rgba(245,197,66,.72);border-style:solid}
+.s1-hc-tl{top:28px;left:34px;border-width:3px 0 0 3px}
+.s1-hc-tr{top:28px;right:34px;border-width:3px 3px 0 0}
+.s1-hc-bl{bottom:78px;left:34px;border-width:0 0 3px 3px}
+.s1-hc-br{bottom:78px;right:34px;border-width:0 3px 3px 0}
+.s1-topbar{position:absolute;top:40px;left:64px;right:64px;z-index:6;display:flex;align-items:center;justify-content:space-between}
+.s1-top-left{display:inline-flex;align-items:center;gap:14px;padding:9px 22px;border-radius:999px;background:rgba(6,13,34,.74);border:1.5px solid rgba(56,189,248,.58);backdrop-filter:blur(10px);color:#e0f2fe;font-size:18px;font-weight:800;letter-spacing:1.2px}
+.s1-top-left .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulseDot 1.6s infinite}
+@keyframes pulseDot{50%{transform:scale(1.45);opacity:.45}}
+.s1-top-right{display:inline-flex;align-items:center;gap:18px;padding:9px 22px;border-radius:999px;background:rgba(6,13,34,.74);border:1.5px solid rgba(245,197,66,.48);backdrop-filter:blur(10px);font-size:17.5px;font-weight:800;color:#e2e8f0}
+.s1-top-right b{color:var(--gold-bright)}
+.s1-top-right .sep{width:1.5px;height:16px;background:rgba(148,163,184,.4)}
+
+/* Dramatic Lower-Third Title Lockup (sits cleanly at y=680..985 below all character faces) */
+.s1-lower{position:absolute;left:72px;right:72px;bottom:86px;z-index:7;display:flex;align-items:flex-end;justify-content:space-between;gap:48px}
+.s1-title-block{max-width:1160px}
+.s1-kicker-ribbon{display:inline-flex;align-items:center;gap:12px;margin-bottom:14px}
+.s1-slant-tag{background:linear-gradient(135deg,#dc2626,#991b1b);border:1.5px solid var(--gold);color:#fff;font-size:18px;font-weight:900;letter-spacing:1.5px;padding:6px 20px;transform:skewX(-12deg);box-shadow:0 6px 22px rgba(220,38,38,.5)}
+.s1-slant-tag span{display:inline-block;transform:skewX(12deg)}
+.s1-sub-kicker{font-size:24px;font-weight:900;color:var(--gold-bright);letter-spacing:1.5px;text-shadow:0 3px 16px rgba(0,0,0,.9)}
+.s1-h1{font-size:94px;font-weight:900;line-height:1.02;letter-spacing:4px;
+  background:linear-gradient(180deg,#ffffff 18%,#f8fafc 58%,#bae6fd 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 6px 22px rgba(0,0,0,.92)) drop-shadow(0 0 28px rgba(56,189,248,.28))}
+.s1-gold-bar{width:620px;height:4px;margin:16px 0 16px;background:linear-gradient(90deg,var(--gold-bright),var(--gold) 45%,var(--cyan) 80%,transparent);box-shadow:0 0 18px rgba(245,197,66,.65)}
+.s1-tagline{font-size:22px;line-height:1.5;color:#e2e8f0;text-shadow:0 2px 12px rgba(0,0,0,.9);white-space:nowrap}
+.s1-tagline b{color:var(--gold-bright)}
+.s1-tagline .hl{color:#7dd3fc;font-weight:800}
+
+.s1-right-cta{display:flex;flex-direction:column;align-items:flex-end;gap:16px;flex-shrink:0}
+.s1-start{border:none;cursor:pointer;font-family:var(--font);font-size:23px;font-weight:900;color:#0a1128;padding:19px 38px;border-radius:14px;
+  background:linear-gradient(135deg,#fff0a8 0%,#f5c542 45%,#d97706 100%);
+  box-shadow:0 14px 38px rgba(245,158,11,.5),0 0 0 2px rgba(255,244,180,.75),inset 0 2px 0 rgba(255,255,255,.75);
+  transition:transform .2s,box-shadow .2s;display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+.s1-start:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 46px rgba(245,158,11,.72),0 0 0 2px #fff}
+.s1-meta-pills{display:flex;align-items:center;gap:10px}
+.s1-mp{padding:8px 15px;border-radius:10px;background:rgba(8,16,40,.82);border:1px solid rgba(56,189,248,.42);color:#bae6fd;font-size:15.5px;font-weight:800;display:inline-flex;align-items:center;gap:7px;backdrop-filter:blur(8px);white-space:nowrap}
+
+/* ================= SLIDE 2: 01 设计理念 ================= */
+.s2-grid{display:grid;grid-template-columns:680px 1fr;gap:32px;flex:1;min-height:0}
+.s2-hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:30px 32px;overflow:hidden;
+  background:linear-gradient(165deg,rgba(12,24,62,.92),rgba(7,13,34,.96))}
+.s2-hero-bg{position:absolute;inset:0;background:url('../../episodes/ep01/assets/bg/court_defense.jpg') center/cover no-repeat;opacity:.22;filter:saturate(1.15)}
+.s2-jiang{position:absolute;right:-26px;bottom:-16px;height:445px;filter:drop-shadow(0 16px 32px rgba(0,0,0,.72));pointer-events:none;opacity:.96}
+.s2-hero>*:not(.s2-hero-bg):not(.s2-jiang){position:relative;z-index:3}
+.s2-qbox{background:rgba(8,15,38,.92);border:2px solid var(--gold);border-radius:16px;padding:22px 24px;max-width:440px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.s2-qbox .qt{font-size:16px;font-weight:900;color:var(--gold);letter-spacing:1.2px;margin-bottom:8px}
+.s2-qbox .qq{font-size:25px;font-weight:900;line-height:1.42;color:#fff}
+.s2-story{max-width:356px;background:rgba(10,20,52,.94);border-left:5px solid var(--cyan);border-radius:0 14px 14px 0;padding:20px 22px;font-size:19px;line-height:1.62;color:#dbeafe;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.s2-story b{color:var(--gold-bright)}
+
+/* Balanced non-hollow 2x2 concept cards with classroom landing strip */
+.s2-cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:24px;min-height:0}
+.s2-card{padding:26px 28px 22px;display:flex;flex-direction:column;justify-content:flex-start;gap:14px;transition:transform .22s,border-color .22s}
+.s2-card:hover{transform:translateY(-4px);border-color:rgba(245,197,66,.6)}
+.s2-c-top{display:flex;align-items:center;justify-content:space-between}
+.s2-icon-wrap{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.82);border:1.5px solid rgba(148,163,184,.3)}
+.s2-c-num{font-family:var(--mono);font-size:44px;font-weight:900;opacity:.22;line-height:1}
+.s2-c-title{font-size:27px;font-weight:900;color:#fff;white-space:nowrap}
+.s2-c-desc{font-size:20px;line-height:1.62;color:#cbd5e1;flex:1}
+.s2-c-foot{padding-top:12px;border-top:1px dashed rgba(148,163,184,.25);font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.s2-c-bar{position:absolute;left:0;top:0;right:0;height:5px}
+
+/* ================= SLIDE 3: 02 教材重构与学情 ================= */
+.s3-sec-lbl{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:900;color:var(--gold-bright);margin-bottom:14px}
+.s3-sec-lbl span{width:10px;height:22px;border-radius:4px;background:var(--gold);display:inline-block}
+.s3-chain{display:grid;grid-template-columns:1fr 56px 1fr 56px 1fr;align-items:center;margin-bottom:28px}
+.s3-node{padding:22px 26px;height:186px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.s3-node-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.s3-node-tag{font-family:var(--mono);font-size:15.5px;font-weight:800;padding:5px 14px;border-radius:8px;white-space:nowrap}
+.s3-node-role{font-size:24px;font-weight:900;color:#fff;white-space:nowrap;display:inline-flex;align-items:center;gap:9px}
+.s3-node-desc{font-size:19.5px;line-height:1.55;color:#cbd5e1}
+.s3-arrow{display:flex;align-items:center;justify-content:center;color:var(--gold);filter:drop-shadow(0 0 12px rgba(245,197,66,.6))}
+
+.s3-vs-list{display:flex;flex-direction:column;gap:18px;flex:1;min-height:0}
+.s3-vs-row{display:grid;grid-template-columns:170px 1fr 76px 1fr;align-items:center;padding:18px 24px;gap:16px;flex:1}
+.s3-dim{text-align:center;font-size:20px;font-weight:900;padding:13px 10px;border-radius:12px;white-space:nowrap}
+.s3-pain{font-size:19.5px;line-height:1.48;color:#fecaca;background:rgba(127,29,29,.26);border:1px solid rgba(248,113,113,.32);border-radius:12px;padding:16px 20px}
+.s3-vs-badge{width:52px;height:52px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:18px;font-weight:900;color:#081026;background:linear-gradient(135deg,var(--gold-bright),#f59e0b);box-shadow:0 0 20px rgba(245,197,66,.5)}
+.s3-fix{font-size:19.5px;font-weight:800;line-height:1.48;color:#d1fae5;background:rgba(6,78,59,.32);border:1px solid rgba(52,211,153,.38);border-radius:12px;padding:16px 20px}
+
+/* ================= SLIDE 4: 03 目标与重难点（LIVE INTERACTIVE LAB!） ================= */
+.s4-goals{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
+.s4-goal{padding:15px 16px;display:flex;flex-direction:column;gap:8px;border-top-width:4px}
+.s4-goal-hd{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:900;white-space:nowrap}
+.s4-goal-txt{font-size:16px;line-height:1.46;color:#cbd5e1}
+
+.s4-lab-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.s4-lab-hint{font-size:16px;font-weight:800;color:#081026;background:linear-gradient(90deg,var(--gold-bright),#fbbf24);padding:6px 18px;border-radius:999px;box-shadow:0 0 18px rgba(245,197,66,.4);display:inline-flex;align-items:center;gap:8px}
+.s4-labs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1;min-height:0}
+.s4-pod{padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.s4-pod-top{display:flex;align-items:center;justify-content:space-between}
+.s4-pod-tag{font-size:15px;font-weight:900;padding:4px 12px;border-radius:8px;color:#fff;white-space:nowrap}
+.s4-pod-title{font-size:23px;font-weight:900;color:#fff;margin-top:2px}
+.s4-pod-strat{font-size:16.5px;line-height:1.45;color:#93c5fd}
+
+/* Lab 1: Binary 8-bit widget */
+.bin-box{background:rgba(5,10,28,.88);border:1.5px solid rgba(56,189,248,.35);border-radius:14px;padding:18px 16px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.bin-bits{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+.bbit{cursor:pointer;background:#111f48;border:1.5px solid #2b458f;border-radius:10px;padding:13px 2px;text-align:center;transition:all .16s}
+.bbit:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.bbit .bw{font-family:var(--mono);font-size:13px;color:#64748b;display:block;margin-bottom:5px}
+.bbit .bv{font-family:var(--mono);font-size:27px;font-weight:900;color:#475569}
+.bbit.on{background:linear-gradient(180deg,#1d4ed8,#1e3a8a);border-color:#60a5fa;box-shadow:0 0 16px rgba(59,130,246,.55)}
+.bbit.on .bw{color:#bfdbfe}
+.bbit.on .bv{color:#fde047}
+.bin-readout{display:flex;align-items:baseline;gap:12px;padding:12px 16px;background:rgba(15,23,42,.86);border:1px solid rgba(56,189,248,.22);border-radius:10px}
+.bin-sum{font-family:var(--mono);font-size:34px;font-weight:900;color:var(--gold-bright);line-height:1}
+.bin-tip{font-size:15.5px;color:#cbd5e1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bin-actions{display:flex;justify-content:flex-end;gap:10px}
+.mini-btn{cursor:pointer;border:1.5px solid rgba(245,197,66,.65);background:rgba(245,197,66,.16);color:var(--gold-bright);font-family:var(--font);font-size:15px;font-weight:800;padding:8px 16px;border-radius:10px;transition:all .18s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.mini-btn:hover{background:var(--gold);color:#091026}
+
+/* Lab 2: NAT Packet Morphing widget */
+.nat-box{background:rgba(5,10,28,.88);border:1.5px solid rgba(248,113,113,.38);border-radius:14px;padding:18px 16px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative;overflow:hidden}
+.nat-stage{display:grid;grid-template-columns:1fr 96px 1fr;align-items:center;gap:10px;position:relative;padding:8px 0}
+.nat-node{background:#111d42;border:1.5px solid rgba(148,163,184,.3);border-radius:12px;padding:16px 8px;text-align:center}
+.nat-node .nl{font-size:14px;color:#94a3b8;margin-bottom:6px;font-weight:700;white-space:nowrap}
+.nat-node .nip{font-family:var(--mono);font-size:16.5px;font-weight:900;white-space:nowrap}
+.nat-gate{background:linear-gradient(180deg,#b45309,#78350f);border:2px solid var(--gold);border-radius:12px;padding:12px 8px;text-align:center;box-shadow:0 0 22px rgba(245,197,66,.35);display:flex;flex-direction:column;align-items:center;gap:6px;color:#fef3c7}
+.nat-gate div{font-size:13px;font-weight:900;white-space:nowrap}
+.nat-pkt{position:absolute;top:50%;left:20px;transform:translateY(-50%);padding:6px 12px;border-radius:999px;font-family:var(--mono);font-size:15px;font-weight:900;background:#ef4444;color:#fff;box-shadow:0 0 18px rgba(239,68,68,.85);opacity:0;pointer-events:none;z-index:5}
+.nat-pkt.fly{animation:natFly 2.1s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes natFly{
+  0%{left:22px;opacity:1;background:#ef4444;transform:translateY(-50%) scale(.95)}
+  44%{left:192px;opacity:1;background:#ef4444;transform:translateY(-50%) scale(1.08)}
+  52%{left:212px;opacity:1;background:#f59e0b;transform:translateY(-50%) scale(1.2)}
+  88%{left:336px;opacity:1;background:#10b981;transform:translateY(-50%) scale(1.04)}
+  100%{left:336px;opacity:0;background:#10b981;transform:translateY(-50%) scale(.9)}
+}
+.nat-status{font-size:15.5px;color:#e2e8f0;background:rgba(30,41,59,.78);border-radius:10px;padding:11px 14px;min-height:52px;display:flex;align-items:center;line-height:1.42}
+
+/* Lab 3: IPv6 Slash-Zero widget — symmetrical 4x2 grid with TRUE trailing-0 trap! */
+.v6-box{background:rgba(5,10,28,.88);border:1.5px solid rgba(52,211,153,.38);border-radius:14px;padding:16px 16px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.v6-rule{font-size:14.2px;color:#6ee7b7;background:rgba(6,78,59,.35);border:1px solid rgba(52,211,153,.35);border-radius:8px;padding:8px 11px;font-weight:700;line-height:1.38}
+.v6-segs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:2px 0}
+.v6-seg{font-family:var(--mono);font-size:21px;font-weight:900;background:#102247;border:1.5px solid #2b4e8f;border-radius:8px;padding:8px 4px;text-align:center;color:#e2e8f0;transition:all .2s;display:flex;justify-content:center;align-items:center;gap:1px}
+.v6-seg.zero-grp{cursor:pointer}
+.v6-seg.zero-grp:hover{border-color:var(--green)}
+.v6-seg.zero-grp.done{background:rgba(16,185,129,.2);border-color:var(--green);color:#6ee7b7}
+.v6-ch{display:inline-block;padding:0 1.5px;border-radius:4px;transition:all .16s}
+.v6-ch.z0{cursor:pointer;color:#fde68a}
+.v6-ch.z0:hover{background:rgba(56,189,248,.28);color:#fff}
+.v6-ch.cut{text-decoration:line-through;color:#6ee7b7;opacity:.34}
+.v6-seg.err{border-color:#ef4444;background:rgba(153,27,27,.45);animation:v6Shake .36s ease}
+@keyframes v6Shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.v6-res{font-family:var(--mono);font-size:15.5px;font-weight:900;color:var(--gold-bright);text-align:center;background:rgba(15,23,42,.88);border:1px solid rgba(56,189,248,.2);border-radius:10px;padding:10px 8px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .2s}
+.v6-res.warn{color:#fecaca;background:rgba(127,29,29,.65);border-color:#f87171;font-family:var(--font);font-size:14.5px}
+
+/* ================= SLIDE 5: 04 40分钟流程轨道 ================= */
+.s5-pre{display:flex;align-items:center;gap:20px;padding:16px 24px;margin-bottom:22px;
+  background:linear-gradient(90deg,rgba(146,64,14,.42),rgba(17,29,64,.88));border:1.5px solid rgba(245,197,66,.55);border-radius:14px}
+.s5-pre-tag{background:linear-gradient(135deg,#fbbf24,#d97706);color:#091026;font-size:17.5px;font-weight:900;padding:8px 18px;border-radius:10px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.s5-pre-txt{font-size:19.5px;color:#fef3c7;line-height:1.45}
+.s5-pre-txt b{color:#7dd3fc}
+
+.s5-rail{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;flex:1;min-height:0}
+.s5-stage{display:flex;flex-direction:column;overflow:hidden;transition:transform .22s}
+.s5-stage:hover{transform:translateY(-5px)}
+.s5-st-hd{position:relative;height:186px;padding:20px 18px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;flex-shrink:0}
+.s5-st-hd::after{content:'';position:absolute;inset:0;background:linear-gradient(95deg,rgba(5,10,28,.78) 0%,rgba(5,10,28,.44) 56%,transparent 86%);z-index:1;pointer-events:none}
+.s5-st-hd img{position:absolute;right:-8px;bottom:-12px;height:166px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));opacity:.96;pointer-events:none;z-index:0}
+.s5-time{font-family:var(--mono);font-size:15.5px;font-weight:900;color:#fff;background:rgba(5,10,28,.75);border:1px solid rgba(255,255,255,.24);width:fit-content;padding:5px 12px;border-radius:8px;position:relative;z-index:2;white-space:nowrap}
+.s5-st-title{font-size:26px;font-weight:900;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.78);position:relative;z-index:2;max-width:190px;line-height:1.18;white-space:nowrap}
+.s5-st-body{flex:1;padding:22px 22px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.s5-ul{list-style:none;display:flex;flex-direction:column;gap:18px}
+.s5-ul li{font-size:19.5px;line-height:1.45;color:#e2e8f0;padding-left:20px;position:relative}
+.s5-ul li::before{content:'';position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+.s5-cue{padding:11px 14px;border-radius:10px;background:rgba(7,14,34,.75);border:1px solid rgba(148,163,184,.22);font-size:15.5px;color:#93c5fd;line-height:1.4}
+.s5-cue b{color:var(--gold-bright);display:block;font-size:14px;margin-bottom:3px}
+.s5-goal{text-align:center;font-size:17px;font-weight:900;padding:10px 12px;border-radius:10px;border:1.5px solid}
+
+.s5-foot{margin-top:20px;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:36px;background:rgba(15,28,68,.84);border:1.5px solid rgba(56,189,248,.35);border-radius:14px;font-size:18.5px;color:#cbd5e1}
+.s5-foot>div{display:flex;align-items:center;gap:9px}
+.s5-foot b{color:var(--cyan);white-space:nowrap}
+
+/* ================= SLIDE 6: 05 四场质证互动实战 ================= */
+.s6-wrap{display:grid;grid-template-columns:516px 1fr;gap:28px;flex:1;min-height:0}
+.s6-left{display:flex;flex-direction:column;gap:15px;min-height:0}
+.s6-tab{cursor:pointer;padding:20px 22px;border-radius:15px;background:rgba(13,23,54,.86);border:1.5px solid rgba(148,163,184,.24);transition:all .2s;display:flex;align-items:center;gap:16px}
+.s6-tab:hover{border-color:var(--gold);transform:translateX(4px)}
+.s6-tab.active{background:linear-gradient(120deg,rgba(185,28,28,.38),rgba(19,35,82,.94));border-color:var(--gold);box-shadow:0 8px 26px rgba(245,197,66,.2)}
+.s6-tab-idx{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:20px;font-weight:900;color:#fff;flex-shrink:0}
+.s6-tab-t{font-size:21px;font-weight:900;color:#fff;margin-bottom:4px;white-space:nowrap}
+.s6-tab-s{font-size:16px;color:#94a3b8;white-space:nowrap}
+.s6-tab.active .s6-tab-s{color:#fde68a}
+
+.s6-offbox{flex:1;padding:20px 22px;background:rgba(10,18,44,.92);border:1.5px solid rgba(245,197,66,.44);border-radius:15px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.s6-offbox h4{font-size:18px;color:var(--gold-bright);letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.s6-off-list{display:flex;flex-direction:column;gap:10px}
+.s6-off-item{font-size:16.5px;color:#dbeafe;background:rgba(20,34,74,.75);border-left:3px solid var(--cyan);padding:9px 14px;border-radius:0 9px 9px 0}
+.s6-off-item b{color:var(--gold-bright)}
+
+/* Interactive Court Stage */
+.s6-stage{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;min-height:0}
+.s6-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.34;transition:background-image .35s}
+.s6-bg-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,11,28,.7) 0%,rgba(6,11,28,.34) 44%,rgba(6,11,28,.92) 100%)}
+.s6-witness{position:absolute;right:24px;bottom:146px;height:458px;filter:drop-shadow(0 16px 34px rgba(0,0,0,.78));transition:all .28s;z-index:3;pointer-events:none}
+.s6-witness.shock{animation:witShake .45s ease}
+@keyframes witShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-18px) rotate(-3deg)}45%{transform:translateX(16px) rotate(3deg)}70%{transform:translateX(-10px)}}
+.s6-top-row{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between}
+.s6-case-pill{font-size:18px;font-weight:900;padding:8px 20px;border-radius:999px;background:rgba(220,38,38,.9);color:#fff;box-shadow:0 0 22px rgba(239,68,68,.5)}
+.s6-time-pill{font-family:var(--mono);font-size:18px;font-weight:800;color:var(--gold-bright);background:rgba(8,14,34,.84);padding:8px 16px;border-radius:10px;border:1px solid rgba(245,197,66,.45)}
+.s6-claim-box{position:relative;z-index:4;max-width:675px;background:rgba(15,10,26,.9);border:2px solid rgba(248,113,113,.75);border-radius:18px;padding:24px 28px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.s6-claim-lbl{font-size:16px;font-weight:900;color:#fca5a5;letter-spacing:1.2px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.s6-claim-txt{font-size:28px;font-weight:900;line-height:1.4;color:#fff}
+.s6-claim-txt span{color:#fde047}
+
+.s6-bottom-dock{position:relative;z-index:5;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;background:rgba(8,15,38,.95);border:2px solid rgba(56,189,248,.48);border-radius:18px;padding:18px 24px}
+.s6-ev-info{display:flex;align-items:center;gap:18px;min-width:0}
+.s6-ev-icon{width:74px;height:74px;border-radius:16px;background:rgba(30,58,138,.45);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.s6-ev-icon img{width:52px;height:52px;object-fit:contain}
+.s6-ev-t{font-size:21px;font-weight:900;color:var(--gold-bright);margin-bottom:5px}
+.s6-ev-d{font-size:17.5px;color:#cbd5e1;line-height:1.45}
+.s6-obj-btn{cursor:pointer;border:none;font-family:var(--font);font-size:21px;font-weight:900;color:#fff;padding:16px 26px;border-radius:14px;
+  background:linear-gradient(135deg,#ef4444,#b91c1c);border:2px solid #fde047;box-shadow:0 10px 28px rgba(239,68,68,.55);
+  transition:transform .16s,box-shadow .16s;white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
+.s6-obj-btn:hover{transform:scale(1.04);box-shadow:0 12px 36px rgba(239,68,68,.8)}
+
+/* Live Objection Burst Overlay */
+.s6-burst{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle,rgba(185,28,28,.58),rgba(5,9,24,.82) 72%);opacity:0;pointer-events:none;transition:opacity .25s}
+.s6-burst.show{opacity:1;pointer-events:auto}
+.s6-burst img{width:440px;filter:drop-shadow(0 16px 40px rgba(0,0,0,.85));transform:scale(2.0);transition:transform .28s cubic-bezier(.18,1.28,.32,1)}
+.s6-burst.show img{transform:scale(1)}
+.s6-burst-card{margin-top:10px;max-width:860px;text-align:center;background:rgba(7,14,36,.95);border:2.5px solid var(--gold);border-radius:18px;padding:20px 34px;box-shadow:0 18px 46px rgba(0,0,0,.7)}
+.s6-burst-card h3{font-size:24px;color:var(--gold-bright);margin-bottom:8px;white-space:nowrap}
+.s6-burst-card p{font-size:19.5px;color:#e2e8f0;line-height:1.52}
+.s6-burst-close{margin-top:14px;cursor:pointer;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff;font-family:var(--font);font-size:15px;font-weight:700;padding:7px 22px;border-radius:999px}
+
+/* ================= SLIDE 7: 06 自研三端系统与师戏融合 ================= */
+.s7-grid{display:grid;grid-template-columns:760px 1fr;gap:30px;flex:1;min-height:0}
+.s7-left{display:flex;flex-direction:column;gap:20px;min-height:0}
+.s7-stage-card{position:relative;height:460px;flex-shrink:0;overflow:hidden;border:2px solid rgba(245,197,66,.55)}
+.s7-stage-bg{position:absolute;inset:0;background:url('../../episodes/ep01/assets/bg/court_wide.jpg') center 38%/cover no-repeat}
+.s7-stage-ov{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 22% 86%,rgba(5,10,28,.95) 0%,rgba(5,10,28,.78) 46%,transparent 75%),
+  linear-gradient(180deg,rgba(6,12,32,.18) 0%,rgba(6,12,32,.16) 50%,rgba(6,12,32,.92) 100%)}
+.s7-zheng{position:absolute;right:12px;bottom:0;height:438px;filter:drop-shadow(0 12px 28px rgba(0,0,0,.75));z-index:2}
+.s7-cap{position:absolute;left:28px;bottom:26px;max-width:390px;z-index:4}
+.s7-cap-tag{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#091026;font-size:15px;font-weight:900;padding:5px 14px;border-radius:8px;margin-bottom:10px}
+.s7-cap h3{font-size:27px;font-weight:900;color:#fff;line-height:1.3;text-shadow:0 4px 16px rgba(0,0,0,.85)}
+.s7-cap p{margin-top:8px;font-size:17.5px;color:#dbeafe;line-height:1.48}
+
+.s7-dock{padding:20px 26px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:0}
+.s7-dock-hd{display:flex;align-items:center;justify-content:space-between;font-size:18.5px;font-weight:900;color:var(--gold-bright)}
+.s7-dock-hd>span:first-child{display:inline-flex;align-items:center;gap:9px}
+.s7-icons{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.s7-ic{background:rgba(15,28,68,.88);border:1.5px solid rgba(120,160,255,.32);border-radius:14px;padding:12px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.s7-ic img{width:46px;height:46px;object-fit:contain}
+.s7-ic span{display:block;font-size:14px;font-weight:800;color:#cbd5e1;white-space:nowrap}
+
+/* Zero hollow void inside right tab panel: 2x2 grid fills panel generously! */
+.s7-right{display:flex;flex-direction:column;gap:18px;min-height:0}
+.s7-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex-shrink:0}
+.s7-tbtn{cursor:pointer;padding:13px 10px;border-radius:12px;border:1.5px solid rgba(148,163,184,.28);background:rgba(13,23,56,.84);color:#cbd5e1;font-family:var(--font);font-size:17.5px;font-weight:800;transition:all .18s;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.s7-tbtn.on{background:linear-gradient(135deg,rgba(37,99,235,.55),rgba(15,28,68,.95));border-color:var(--cyan);color:#fff;box-shadow:0 0 22px rgba(56,189,248,.28)}
+.s7-preview{padding:26px 28px;flex:1;display:flex;flex-direction:column;gap:20px;border-color:rgba(56,189,248,.45);min-height:0}
+.s7-pv-title{font-size:28px;font-weight:900;color:#fff;display:flex;align-items:center;gap:14px}
+.s7-pv-title span{font-family:var(--mono);font-size:15px;color:#081026;background:var(--cyan);padding:4px 12px;border-radius:8px}
+.s7-pv-desc{font-size:19.5px;line-height:1.55;color:#cbd5e1;margin-top:8px}
+.s7-pv-points{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px;flex:1;min-height:0}
+.s7-pt{background:rgba(7,14,34,.82);border:1.5px solid rgba(148,163,184,.24);border-left:4px solid var(--cyan);border-radius:14px;padding:22px 22px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.s7-pt-num{font-family:var(--mono);font-size:13.5px;font-weight:900;color:var(--cyan);letter-spacing:1px}
+.s7-pt b{color:var(--gold-bright);font-size:21px}
+.s7-pt p{font-size:18px;color:#dbeafe;line-height:1.52}
+.s7-zero-bar{padding:16px 24px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(90deg,rgba(6,78,59,.45),rgba(15,28,68,.88));border:1.5px solid rgba(52,211,153,.45);border-radius:14px}
+.s7-zero-bar strong{font-size:19px;color:#6ee7b7;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.s7-zero-bar span{font-size:17.5px;color:#e2e8f0}
+
+/* ================= SLIDE 8: 07 证据链板书 × 四维评价 ================= */
+.s8-grid{display:grid;grid-template-columns:920px 1fr;gap:28px;flex:1;min-height:0}
+.s8-board{padding:24px 30px;display:flex;flex-direction:column;justify-content:space-between;min-height:0;overflow:hidden;
+  background:radial-gradient(circle at 50% 0%,rgba(30,58,138,.36),rgba(9,16,38,.96) 72%);border:2px solid rgba(245,197,66,.5)}
+.s8-b-hd{text-align:center;padding-bottom:12px;border-bottom:1.5px solid rgba(245,197,66,.35)}
+.s8-b-hd h3{font-size:25px;font-weight:900;color:var(--gold-bright);letter-spacing:1.2px;display:inline-flex;align-items:center;gap:10px}
+.s8-b-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;margin:18px 0;position:relative;min-height:0}
+.s8-b-cols::before{content:'';position:absolute;left:50%;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(180deg,rgba(148,163,184,.35) 0 8px,transparent 8px 16px)}
+.s8-col{display:flex;flex-direction:column;gap:14px;min-height:0}
+.s8-col-tag{font-size:17.5px;font-weight:900;padding:5px 15px;border-radius:8px;width:fit-content}
+.s8-ev-card{background:rgba(6,12,30,.84);border:1.5px solid rgba(148,163,184,.26);border-radius:14px;padding:15px 18px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.s8-ev-card h4{font-size:19.5px;font-weight:900;color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.s8-ev-card h4 code{font-family:var(--mono);font-size:15px;padding:2px 9px;border-radius:6px;background:rgba(59,130,246,.28);color:#93c5fd}
+.s8-ev-card p{font-size:16.8px;color:#cbd5e1;line-height:1.5}
+.s8-ev-card .arrow-res{margin-top:6px;font-size:17px;font-weight:800;color:#fdba74}
+.s8-motto{text-align:center;padding:13px 20px;border-radius:12px;background:linear-gradient(90deg,rgba(180,83,9,.32),rgba(245,197,66,.22),rgba(180,83,9,.32));border:1.5px solid var(--gold);font-size:21px;font-weight:900;color:var(--gold-bright);letter-spacing:2px}
+
+.s8-evals{display:flex;flex-direction:column;gap:14px;min-height:0;overflow:hidden}
+.s8-ev{padding:16px 22px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;border-left-width:5px;min-height:0}
+.s8-ev-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.s8-ev-title{font-size:21px;font-weight:900;color:#fff;display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.s8-ev-txt{font-size:17.5px;color:#cbd5e1;line-height:1.48}
+.mini-prog{width:196px;height:18px;background:#0a122c;border:1.5px solid #3b82f6;border-radius:999px;position:relative;overflow:hidden;flex-shrink:0}
+.mini-prog i{position:absolute;left:0;top:0;bottom:0;width:78%;background:linear-gradient(90deg,#34d399,#f5c542)}
+.mini-prog em{position:absolute;left:60%;top:0;bottom:0;width:3px;background:#ff4d5a}
+.mini-hearts{display:inline-flex;align-items:center;gap:5px}
+.mini-cool{font-family:var(--mono);font-size:13.5px;font-weight:900;color:#fde68a;background:rgba(180,83,9,.45);border:1px solid var(--gold);padding:3px 10px;border-radius:999px;margin-left:8px;white-space:nowrap}
+
+/* ================= SLIDE 9: 08 特色、预案与结案致谢 ================= */
+.s9-top{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:24px}
+.s9-feat{padding:26px 28px 24px;position:relative;overflow:hidden}
+.s9-feat-num{font-family:var(--mono);font-size:15.5px;font-weight:900;letter-spacing:1.5px;margin-bottom:8px}
+.s9-feat h3{font-size:27px;font-weight:900;color:#fff;margin-bottom:10px}
+.s9-feat p{font-size:19px;line-height:1.58;color:#cbd5e1}
+
+.s9-bottom{display:grid;grid-template-columns:760px 1fr;gap:28px;flex:1;min-height:0}
+.s9-risks{padding:24px 28px;display:flex;flex-direction:column;gap:16px;min-height:0}
+.s9-risks h3{font-size:22px;font-weight:900;color:var(--gold-bright);display:inline-flex;align-items:center;gap:10px;flex-shrink:0}
+.s9-r-list{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0}
+.s9-r-item{flex:1;display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:12px;background:rgba(8,15,38,.82);border:1px solid rgba(148,163,184,.24);border-left:4px solid var(--cyan)}
+.s9-r-tag{font-size:17px;font-weight:900;color:#7dd3fc;background:rgba(30,58,138,.55);border:1px solid rgba(56,189,248,.45);padding:7px 14px;border-radius:10px;white-space:nowrap}
+.s9-r-txt{font-size:19px;color:#e2e8f0;line-height:1.48}
+
+.s9-finale{position:relative;overflow:hidden;border:2px solid var(--gold);display:flex;align-items:flex-end;padding:26px 32px;min-height:0}
+.s9-finale video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.9) contrast(1.06)}
+.s9-f-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,11,28,.1) 0%,rgba(6,11,28,.22) 45%,rgba(6,11,28,.94) 100%)}
+.s9-ep2-btn{position:absolute;top:16px;right:18px;z-index:6;cursor:pointer;border:1.5px solid rgba(245,197,66,.75);background:rgba(6,13,34,.82);color:var(--gold-bright);font-family:var(--font);font-size:14.5px;font-weight:800;padding:7px 15px;border-radius:999px;backdrop-filter:blur(8px);display:inline-flex;align-items:center;gap:7px;transition:all .18s}
+.s9-ep2-btn:hover{background:var(--gold);color:#081026;transform:translateY(-1px)}
+.s9-ep2-btn.on{background:rgba(220,38,38,.88);border-color:#fde047;color:#fff}
+.s9-f-content{position:relative;z-index:4;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.s9-f-thanks h2{font-size:46px;font-weight:900;color:var(--gold-bright);text-shadow:0 4px 20px rgba(0,0,0,.85);line-height:1.12;white-space:nowrap}
+.s9-f-thanks p{font-size:21px;color:#e2e8f0;margin-top:8px;font-weight:700;white-space:nowrap}
+.s9-f-stamp{padding:12px 24px;border-radius:12px;background:rgba(10,18,44,.88);border:1.5px solid var(--gold);text-align:right;white-space:nowrap}
+.s9-f-stamp strong{display:block;font-size:22px;color:#fff}
+.s9-f-stamp span{font-size:16px;color:#93c5fd}
+
+/* Speaker Notes & Overview Grid Modals */
+#notesDrawer{position:absolute;left:76px;right:76px;bottom:80px;z-index:80;background:rgba(6,12,30,.96);border:2px solid var(--gold);border-radius:16px;padding:20px 28px;box-shadow:0 20px 60px rgba(0,0,0,.85);display:none}
+#notesDrawer.open{display:block}
+#notesDrawer h4{font-size:17px;color:var(--gold);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+#notesText{font-size:20px;line-height:1.65;color:#f1f5f9}
+
+#gridModal{position:absolute;inset:0;z-index:90;background:rgba(4,8,22,.96);backdrop-filter:blur(12px);padding:56px 86px;display:none;flex-direction:column}
+#gridModal.open{display:flex}
+.gm-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.gm-hd h2{font-size:32px;color:var(--gold-bright);display:inline-flex;align-items:center;gap:12px}
+.gm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1}
+.gm-item{cursor:pointer;background:rgba(15,27,64,.86);border:2px solid rgba(148,163,184,.28);border-radius:16px;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;transition:all .18s}
+.gm-item:hover,.gm-item.cur{border-color:var(--gold);background:rgba(30,58,138,.45);transform:translateY(-3px)}
+.gm-item .gn{font-family:var(--mono);font-size:18px;font-weight:900;color:var(--cyan)}
+.gm-item .gt{font-size:25px;font-weight:900;color:#fff;margin-top:8px}
+.gm-item .gs{font-size:17px;color:#94a3b8;margin-top:8px;line-height:1.45}
+</style>
+</head>
+<body>
+
+<div id="viewport">
+<div id="stage">
+  <div class="bg-grid"></div>
+  <div class="bg-vignette"></div>
+
+  <!-- ==================== SLIDE 1: COVER ==================== -->
+  <section class="slide no-pad active" data-title="封面 · IP探案社" data-sub="直播夜的假通知 · 说课开庭"
+    data-note="各位评委、老师大家好！今天我说课的课题是七年级信息科技第 6 课《数字身份辨设备》。我把本课重构为一节原创法庭推理游戏课《IP探案社·直播夜的假通知》，背景展示的就是本课真实的 1080p 动态待机封面。下面我将从设计理念、教材学情、难点微实验、40 分钟流程、四轮庭审破局、自研多端系统与评价反思等方面做精炼汇报。">
+    <div class="s1-wrap">
+      <!-- 100% Full-Bleed 1080p Anime Key-Visual Live Cover -->
+      <div class="s1-video-full">
+        <video autoplay loop muted playsinline poster="../../episodes/ep01/assets/bg/cover_idle_poster.jpg">
+          <source src="../../episodes/ep01/assets/video/cover_idle.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="s1-scrim"></div>
+      <div class="s1-hud-corner s1-hc-tl"></div>
+      <div class="s1-hud-corner s1-hc-tr"></div>
+      <div class="s1-hud-corner s1-hc-bl"></div>
+      <div class="s1-hud-corner s1-hc-br"></div>
+
+      <!-- Minimal Floating Top Bar -->
+      <div class="s1-topbar">
+        <div class="s1-top-left"><span class="dot"></span> 七年级信息科技 · 第二单元 第 6 课</div>
+        <div class="s1-top-right">
+          <span>主讲：<b>郑英林</b>（厦门一中）</span>
+          <span class="sep"></span>
+          <span>新授课 · 1 课时（40 分钟）</span>
+        </div>
+      </div>
+
+      <!-- Dramatic Lower-Third Title Lockup -->
+      <div class="s1-lower">
+        <div class="s1-title-block">
+          <div class="s1-kicker-ribbon">
+            <div class="s1-slant-tag"><span>说课汇报 · CASE 06</span></div>
+            <div class="s1-sub-kicker">“IP探案社 · 直播夜的假通知” 游戏化推理课</div>
+          </div>
+          <h1 class="s1-h1">数字身份辨设备</h1>
+          <div class="s1-gold-bar"></div>
+          <p class="s1-tagline">
+            学生化身 <b>见习侦探</b>，把 IP 地址原理化作破案证据——<span class="hl">揭穿伪证 · 两步追踪 · 锁定真凶</span>
+          </p>
+        </div>
+
+        <div class="s1-right-cta">
+          <button class="s1-start" onclick="playSfx('gavel'); goTo(1)">
+            <img class="ic ic-md" src="../../episodes/ep01/assets/icons/gavel.png" alt="">
+            敲响法槌 · 开启说课
+          </button>
+          <div class="s1-meta-pills">
+            <span class="s1-mp"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/search.png" alt=""> 知识即证据</span>
+            <span class="s1-mp"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/bolt.png" alt=""> 现场可交互</span>
+            <span class="s1-mp"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/laptop.png" alt=""> 零依赖多端</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: 01 设计理念 ==================== -->
+  <section class="slide" data-title="01 设计理念" data-sub="知识即证据 · 冲突引建构 · 真实数据入课"
+    data-note="本课依据 2022 版课标第四学段“互联网应用与创新”模块，紧扣教材中“警方如何通过 IP 追查犯罪嫌疑人”的真实问题，改编为校园直播夜的假通知案。全课坚持四条支点：知识即证据、先冲突再建构、大操作台配手机扫码巡堂让每个人被看见，以及不剧透支架减负和真实机房数据进课堂。">
+    <div class="s-head">
+      <div>
+        <div class="s-kicker"><span class="s-num">01</span><span class="s-sec">设计理念 · CORE CONCEPT</span></div>
+        <h2 class="s-title">把抽象的 IP 协议，重构为一桩<em>环环相扣的法庭推理案</em></h2>
+      </div>
+      <div class="s-meta-right">课标第四学段 · 互联网应用与创新</div>
+    </div>
+
+    <div class="s-body">
+      <div class="s2-grid">
+        <div class="card card-gold s2-hero">
+          <div class="s2-hero-bg"></div>
+          <img class="s2-jiang" src="../../episodes/ep01/assets/sprites/jiang_point.webp" alt="江明辨">
+          <div class="pill" style="background:rgba(245,197,66,.2);border:1.5px solid var(--gold);color:var(--gold-bright);width:fit-content">
+            <img class="ic ic-sm" src="../../episodes/ep01/assets/icons/scale.png" alt=""> 真实问题驱动主线
+          </div>
+          <div class="s2-qbox">
+            <div class="qt">教材核心追问</div>
+            <div class="qq">“警方是怎么通过 IP 地址<br>追查犯罪嫌疑人的？”</div>
+          </div>
+          <div class="s2-story">
+            直播节出现冒充校长的假停课弹幕，技术员因“IP 对上了”被控。<br>
+            全班化身 <b>见习侦探</b>，以 IP 原理揭穿伪证、洗清冤屈、锁定真凶。
+          </div>
+        </div>
+
+        <div class="s2-cards">
+          <div class="card s2-card">
+            <div class="s2-c-bar" style="background:linear-gradient(90deg,#3b82f6,#38bdf8)"></div>
+            <div class="s2-c-top">
+              <div class="s2-icon-wrap" style="color:#38bdf8;border-color:rgba(56,189,248,.4)"><img class="ic ic-lg" src="../../episodes/ep01/assets/icons/search.png" alt=""></div>
+              <div class="s2-c-num" style="color:#38bdf8">01</div>
+            </div>
+            <div class="s2-c-title">知识即证据</div>
+            <p class="s2-c-desc">每学一条原理即存入“证物册”，庭审时凭知识指出证言矛盾，将死记硬背转化为实证批判推理。</p>
+            <div class="s2-c-foot" style="color:#7dd3fc"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/check.png" alt=""> 课堂落地：4 轮庭审破局即学即证</div>
+          </div>
+
+          <div class="card s2-card">
+            <div class="s2-c-bar" style="background:linear-gradient(90deg,#ef4444,#f97316)"></div>
+            <div class="s2-c-top">
+              <div class="s2-icon-wrap" style="color:#fb7185;border-color:rgba(251,113,133,.4)"><img class="ic ic-lg" src="../../episodes/ep01/assets/icons/gavel.png" alt=""></div>
+              <div class="s2-c-num" style="color:#fb7185">02</div>
+            </div>
+            <div class="s2-c-title">先冲突，再建构</div>
+            <p class="s2-c-desc">先抛“IP 相同 = 同一设备”“数字大就是 A 类”等似是而非的伪证，制造认知冲突后再建构新知。</p>
+            <div class="s2-c-foot" style="color:#fca5a5"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/check.png" alt=""> 课堂落地：先作证设疑，再精讲验证</div>
+          </div>
+
+          <div class="card s2-card">
+            <div class="s2-c-bar" style="background:linear-gradient(90deg,#f59e0b,#fde047)"></div>
+            <div class="s2-c-top">
+              <div class="s2-icon-wrap" style="color:var(--gold-bright);border-color:rgba(245,197,66,.45)"><img class="ic ic-lg" src="../../episodes/ep01/assets/icons/users.png" alt=""></div>
+              <div class="s2-c-num" style="color:#fbbf24">03</div>
+            </div>
+            <div class="s2-c-title">人人动手 · 人人被看见</div>
+            <p class="s2-c-desc">大操作台独立审案；大屏默认隐进度隐排名减焦虑，电脑/手机扫码巡堂抓错因，教师化身“郑博士”精讲。</p>
+            <div class="s2-c-foot" style="color:var(--gold-bright)"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/check.png" alt=""> 课堂落地：大操作台 + 手机巡堂 + 郑博士出庭</div>
+          </div>
+
+          <div class="card s2-card">
+            <div class="s2-c-bar" style="background:linear-gradient(90deg,#10b981,#34d399)"></div>
+            <div class="s2-c-top">
+              <div class="s2-icon-wrap" style="color:#34d399;border-color:rgba(52,211,153,.4)"><img class="ic ic-lg" src="../../episodes/ep01/assets/icons/signal.png" alt=""></div>
+              <div class="s2-c-num" style="color:#34d399">04</div>
+            </div>
+            <div class="s2-c-title">支架减负 · 真实数据入课</div>
+            <p class="s2-c-desc">证物册与简洁版转换器降负不代劳；读取真实机房 IP 与弹幕作滚动日志与接入墙，直观感知数字足迹。</p>
+            <div class="s2-c-foot" style="color:#6ee7b7"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/check.png" alt=""> 课堂落地：可滚动弹幕统计 + 真实接入墙</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: 02 教材重构与学情 ================= -->
+  <section class="slide" data-title="02 教材与学情" data-sub="证据链串联三节教材 · 直击七年级三大痛点"
+    data-note="教材第 6 课分为 IP 地址、编码意义和我国 IPv6 建设三部分。我没有平铺直叙讲概念，而是把三个学习活动重组成一条破案证据链：先调查取证、再两步追踪、最后用 IPv6 锁定真凶。下方针对七年级学生最突出的前概念误区、操作门槛和心理特点，给出了一一对应的课堂破局手段。">
+    <div class="s-head">
+      <div>
+        <div class="s-kicker"><span class="s-num">02</span><span class="s-sec">教材与学情 · CURRICULUM &amp; LEARNERS</span></div>
+        <h2 class="s-title">一条<em>“破案证据链”</em>串联教材三节，直击七年级三大痛点</h2>
+      </div>
+      <div class="s-meta-right">教材 P39–42 重构</div>
+    </div>
+
+    <div class="s-body">
+      <div class="s3-sec-lbl"><span></span> 教材三段内容重构：从零散知识点 → 递进破案链</div>
+      <div class="s3-chain">
+        <div class="card s3-node" style="border-top:4px solid #38bdf8">
+          <div class="s3-node-hd">
+            <span class="s3-node-tag" style="background:rgba(56,189,248,.18);color:#7dd3fc">6.1 + 活动 1 / 3</span>
+            <span class="s3-node-role" style="color:#7dd3fc"><img class="ic ic-md" src="../../episodes/ep01/assets/icons/search.png" alt=""> <span style="color:#fff">调查取证</span></span>
+          </div>
+          <p class="s3-node-desc">点分十进制、32 位二进制（<span class="nw">0–255</span>）、公私地址区分，以及虚拟仿真改址冲突实验。</p>
+        </div>
+        <div class="s3-arrow">
+          <img class="ic ic-lg" src="../../episodes/ep01/assets/icons/arrow.png" alt="">
+        </div>
+        <div class="card s3-node" style="border-top:4px solid var(--gold)">
+          <div class="s3-node-hd">
+            <span class="s3-node-tag" style="background:rgba(245,197,66,.2);color:var(--gold-bright)">6.2 + 活动 2</span>
+            <span class="s3-node-role" style="color:var(--gold-bright)"><img class="ic ic-md" src="../../episodes/ep01/assets/icons/globe.png" alt=""> <span style="color:#fff">两步追踪</span></span>
+          </div>
+          <p class="s3-node-desc">拆解网络号与主机号、根据首段二进制判 A/B/C 类，先锁区域再定位具体设备。</p>
+        </div>
+        <div class="s3-arrow">
+          <img class="ic ic-lg" src="../../episodes/ep01/assets/icons/arrow.png" alt="">
+        </div>
+        <div class="card s3-node" style="border-top:4px solid var(--green)">
+          <div class="s3-node-hd">
+            <span class="s3-node-tag" style="background:rgba(52,211,153,.18);color:#6ee7b7">6.3 IPv6 建设</span>
+            <span class="s3-node-role" style="color:#6ee7b7"><img class="ic ic-md" src="../../episodes/ep01/assets/icons/gavel.png" alt=""> <span style="color:#fff">锁定真凶</span></span>
+          </div>
+          <p class="s3-node-desc">IPv4 地址枯竭引出 128 位一机一址，凭冒号十六进制简写比对拿下决定性证据。</p>
+        </div>
+      </div>
+
+      <div class="s3-sec-lbl"><span></span> 七年级学情诊断 VS 本课破局利器</div>
+      <div class="s3-vs-list">
+        <div class="card s3-vs-row">
+          <div class="s3-dim" style="background:rgba(239,68,68,.2);border:1px solid rgba(248,113,113,.45);color:#fca5a5">前概念误区</div>
+          <div class="s3-pain">误信“IP 一样 = 同一设备”“家中地址外网可见”“首段数字大就是 A 类”</div>
+          <div class="s3-vs-badge">VS</div>
+          <div class="s3-fix">直接改编为证人伪证，让学生在法庭质证中亲手推翻旧观念</div>
+        </div>
+        <div class="card s3-vs-row">
+          <div class="s3-dim" style="background:rgba(245,197,66,.2);border:1px solid rgba(245,197,66,.45);color:var(--gold-bright)">操作门槛</div>
+          <div class="s3-pain">不熟 CMD、常把子网掩码 255.255.255.0 当本机 IP；机房禁改真实 IP</div>
+          <div class="s3-vs-badge">VS</div>
+          <div class="s3-fix">课前热身四步图解前置 ipconfig；虚拟演播室直入仿真改址（省机械抄录）</div>
+        </div>
+        <div class="card s3-vs-row">
+          <div class="s3-dim" style="background:rgba(56,189,248,.2);border:1px solid rgba(56,189,248,.45);color:#7dd3fc">学习心理</div>
+          <div class="s3-pain">喜爱动漫推理，但二进制生疏；抢答时易盲点、偷看同桌或产生排名焦虑</div>
+          <div class="s3-vs-badge">VS</div>
+          <div class="s3-fix">简洁版转换器免手算不泄答案；先追问再出示 + 附理由统一公布 + 左右选项按座号乱序</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: 03 目标与重难点（现场可交互！） ==================== -->
+  <section class="slide" data-title="03 目标与难点突破" data-sub="四大素养 + 现场可玩三大可视化支架"
+    data-note="上方凝练了四大核心素养目标，下方是我为三大教学难点设计的可视化支架——这三个控件都可以现场直接点击演示：学生亲手把 8 个二进制位全点成 1 体会为什么上限是 255，并用简洁版转换器自查 203；亲手送弹幕出门看见私有地址经过路由器变身；右侧 IPv6 更是去掉了闪烁提示，现场点击 0800 末尾的 0 就会立刻亮红纠错，直击真实易错点！">
+    <div class="s-head">
+      <div>
+        <div class="s-kicker"><span class="s-num">03</span><span class="s-sec">目标与重难点 · INTERACTIVE SCAFFOLDS</span></div>
+        <h2 class="s-title">紧扣四大核心素养，用<em>可视化互动支架</em>精准突破难点</h2>
+      </div>
+      <div class="s-meta-right">重点：表示法 · 公私区分 · 两步追踪</div>
+    </div>
+
+    <div class="s-body">
+      <div class="s4-goals">
+        <div class="card s4-goal" style="border-top-color:#38bdf8">
+          <div class="s4-goal-hd" style="color:#7dd3fc"><img class="ic" src="../../episodes/ep01/assets/icons/signal.png" alt=""> 信息意识</div>
+          <div class="s4-goal-txt">借日志与接入墙感知数字身份，会查并辨别地址。</div>
+        </div>
+        <div class="card s4-goal" style="border-top-color:#a78bfa">
+          <div class="s4-goal-hd" style="color:#c4b5fd"><img class="ic" src="../../episodes/ep01/assets/icons/bulb.png" alt=""> 计算思维</div>
+          <div class="s4-goal-txt">理解 <span class="nw">0–255</span>、A/B/C 分类、两步定位及 IPv6。</div>
+        </div>
+        <div class="card s4-goal" style="border-top-color:var(--gold)">
+          <div class="s4-goal-hd" style="color:var(--gold-bright)"><img class="ic" src="../../episodes/ep01/assets/icons/calc.png" alt=""> 数字化学习</div>
+          <div class="s4-goal-txt">借仿真机房归纳规律，善用转换器与证物册破案。</div>
+        </div>
+        <div class="card s4-goal" style="border-top-color:var(--green)">
+          <div class="s4-goal-hd" style="color:#6ee7b7"><img class="ic" src="../../episodes/ep01/assets/icons/shield.png" alt=""> 信息社会责任</div>
+          <div class="s4-goal-txt">明晰依法追查与截图打码，了解我国 IPv6 建设。</div>
+        </div>
+      </div>
+
+      <div class="s4-lab-hd">
+        <div class="s3-sec-lbl" style="margin:0"><span></span> 三大核心支架 · 现场可点击体验（同步课堂学生端机制）</div>
+        <div class="s4-lab-hint"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/bolt.png" alt=""> 评委可现场点击下方控件体验</div>
+      </div>
+
+      <div class="s4-labs">
+        <!-- Pod 1: 8-Bit Binary Interactive -->
+        <div class="card s4-pod">
+          <div>
+            <div class="s4-pod-top">
+              <span class="s4-pod-tag" style="background:#2563eb">支架 1 · 8 位与分类</span>
+              <span style="font-family:var(--mono);font-size:15px;color:#7dd3fc">破“260”与 A/B/C</span>
+            </div>
+            <div class="s4-pod-title">每段为何最大 255？</div>
+            <p class="s4-pod-strat">点亮 8 位位权见 255 封顶；简洁版转换器只算二进制，对照表自判 A/B/C。</p>
+          </div>
+          <div class="bin-box">
+            <div class="bin-bits" id="binBits"></div>
+            <div class="bin-readout">
+              <span class="bin-sum" id="binSum">255</span>
+              <span class="bin-tip" id="binTip">8 位全 1 封顶，260 绝不可能</span>
+            </div>
+            <div class="bin-actions">
+              <button class="mini-btn" onclick="setBits(255)">一键全 1</button>
+              <button class="mini-btn" onclick="setBits(203)">查 203</button>
+              <button class="mini-btn" onclick="setBits(0)">清零</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pod 2: NAT Packet Interactive -->
+        <div class="card s4-pod">
+          <div>
+            <div class="s4-pod-top">
+              <span class="s4-pod-tag" style="background:#dc2626">支架 2 · 地址转换</span>
+              <span style="font-family:var(--mono);font-size:15px;color:#fca5a5">推“内鬼在校内”</span>
+            </div>
+            <div class="s4-pod-title">私有地址出门会变身</div>
+            <p class="s4-pod-strat">“多私有→1 公网”对比 + 三段私有号段 + 查 E2 送弹幕出门。</p>
+          </div>
+          <div class="nat-box">
+            <div class="nat-stage">
+              <div class="nat-node">
+                <div class="nl">家中电脑（私有）</div>
+                <div class="nip" style="color:#fca5a5">192.168.1.23</div>
+              </div>
+              <div class="nat-gate">
+                <img class="ic ic-lg" src="../../episodes/ep01/assets/icons/router.png" alt="">
+                <div>路由器转换</div>
+              </div>
+              <div class="nat-node">
+                <div class="nl">外网所见（公用）</div>
+                <div class="nip" style="color:#6ee7b7">203.0.113.57</div>
+              </div>
+              <div class="nat-pkt" id="natPkt">192.168.1.23</div>
+            </div>
+            <div class="nat-status" id="natStatus">点击下方按钮，直观演示私有地址经过路由器“变身”过程。</div>
+            <div style="display:flex;justify-content:flex-end">
+              <button class="mini-btn" onclick="runNatDemo()">
+                <img class="ic ic-sm" src="../../episodes/ep01/assets/icons/play.png" alt="">
+                亲手送弹幕出门
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pod 3: IPv6 Slash-Zero Interactive -->
+        <div class="card s4-pod">
+          <div>
+            <div class="s4-pod-top">
+              <span class="s4-pod-tag" style="background:#059669">支架 3 · IPv6 简写</span>
+              <span style="font-family:var(--mono);font-size:15px;color:#6ee7b7">终局锁真凶</span>
+            </div>
+            <div class="s4-pod-title">真·手动判 0 陷阱</div>
+            <p class="s4-pod-strat">去闪烁提示，点 0800 末尾 0 立刻亮红纠错；每课真凶随机防剧透。</p>
+          </div>
+          <div class="v6-box">
+            <div class="v6-rule">点任意 0 试试：① 去开头 0（末尾 0 保留！） ② 连续 0000 写 ::</div>
+            <div class="v6-segs" id="v6Segs"></div>
+            <div class="v6-res" id="v6Res">2001:0DB8:0000:0000:0008:0800:200C:417A</div>
+            <div style="display:flex;justify-content:flex-end;gap:10px">
+              <button class="mini-btn" onclick="toggleV6All(true)">
+                <img class="ic ic-sm" src="../../episodes/ep01/assets/icons/check.png" alt=""> 一键演示简写
+              </button>
+              <button class="mini-btn" onclick="toggleV6All(false)">还原</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: 04 40分钟流程总览 ==================== -->
+  <section class="slide" data-title="04 教学流程" data-sub="课前前置降槛 · 40 分钟五阶层层破案"
+    data-note="为保证 40 分钟正课不卡顿，我把最费时的 ipconfig 操作前置到课前热身大厅，同时后台随机错峰预载 1080p 高清视频并悄悄记录学生弹幕 IP。正课按五阶推进：先示范再实操两步追踪，终章真手动判 0 锁定随机真凶，并以 15 秒统一开赛极速打码与第 2 话 1080p 动态彩蛋收束。">
+    <div class="s-head">
+      <div>
+        <div class="s-kicker"><span class="s-num">04</span><span class="s-sec">整体流程 · 40-MINUTE PACING</span></div>
+        <h2 class="s-title">课前热身前置降槛，40 分钟<em>五阶递进</em>完整破案</h2>
+      </div>
+      <div class="s-meta-right">全课 1 课时 · 含弹性压缩预案</div>
+    </div>
+
+    <div class="s-body">
+      <div class="s5-pre">
+        <div class="s5-pre-tag"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/bolt.png" alt=""> 课前热身 · 3–5′ 选做</div>
+        <div class="s5-pre-txt">
+          “入职大厅”四步图解前置化解 <b>CMD / ipconfig</b> 门槛，配中/日双语预告与<b>错峰预载高清视频</b>；发弹幕自动记真实 IP，埋下第 1 章<b>可滚动日志与“弹幕王”</b>伏笔。
+        </div>
+      </div>
+
+      <div class="s5-rail">
+        <div class="card s5-stage">
+          <div class="s5-st-hd" style="background:linear-gradient(135deg,#1e3a8a,#0f172a)">
+            <img src="../../episodes/ep01/assets/sprites/su_happy.webp" alt="">
+            <div class="s5-time">0′–3′ · 3 分钟</div>
+            <div class="s5-st-title">序章 · 案发</div>
+          </div>
+          <div class="s5-st-body">
+            <ul class="s5-ul">
+              <li>直播节假停课通知案发</li>
+              <li>技术员因“IP 对上”被控</li>
+              <li>全班激活“见习侦探证”</li>
+            </ul>
+            <div class="s5-cue"><b>关键产物</b>明确任务身份与驱动问题</div>
+            <div class="s5-goal" style="color:#93c5fd;border-color:rgba(59,130,246,.55);background:rgba(30,58,138,.3)">抛驱动性问题</div>
+          </div>
+        </div>
+
+        <div class="card s5-stage">
+          <div class="s5-st-hd" style="background:linear-gradient(135deg,#0284c7,#0f294a)">
+            <img src="../../episodes/ep01/assets/sprites/jiang_confident.webp" alt="">
+            <div class="s5-time">3′–12′ · 9 分钟</div>
+            <div class="s5-st-title">调查取证</div>
+          </div>
+          <div class="s5-st-body">
+            <ul class="s5-ul">
+              <li>滚动弹幕日志 + 接入墙同屏</li>
+              <li>8 位拼 255 + 多私有→1 公网</li>
+              <li>三段私有号段 + 一键查 E2</li>
+            </ul>
+            <div class="s5-cue"><b>存入证物</b>E1 / E2 / E3 三件知识法宝</div>
+            <div class="s5-goal" style="color:#7dd3fc;border-color:rgba(56,189,248,.55);background:rgba(14,116,144,.28)">夯实 6.1 基础</div>
+          </div>
+        </div>
+
+        <div class="card s5-stage">
+          <div class="s5-st-hd" style="background:linear-gradient(135deg,#b91c1c,#450a0a)">
+            <img src="../../episodes/ep01/assets/sprites/qian_testify.webp" alt="">
+            <div class="s5-time">12′–22′ · 10 分钟</div>
+            <div class="s5-st-title">两轮质证</div>
+          </div>
+          <div class="s5-st-body">
+            <ul class="s5-ul">
+              <li>新手关追问直达出示破“260”</li>
+              <li>同桌合议 + 选定公布附理由</li>
+              <li>左右同步乱序闪电逆推内鬼</li>
+            </ul>
+            <div class="s5-cue"><b>思维跃迁</b>先追问再出示，据分布图说理</div>
+            <div class="s5-goal" style="color:#fca5a5;border-color:rgba(248,113,113,.55);background:rgba(153,27,27,.28)">突破公私转换</div>
+          </div>
+        </div>
+
+        <div class="card s5-stage">
+          <div class="s5-st-hd" style="background:linear-gradient(135deg,#b45309,#451a03)">
+            <img src="../../episodes/ep01/assets/sprites/ma_proud.webp" alt="">
+            <div class="s5-time">22′–34′ · 12 分钟</div>
+            <div class="s5-st-title">追踪与对决</div>
+          </div>
+          <div class="s5-st-body">
+            <ul class="s5-ul">
+              <li>郑博士 4 拍动画 + 查 203 判类</li>
+              <li>先演示 203，再实操 192.168</li>
+              <li>先获日志 E12 + 导播质证</li>
+            </ul>
+            <div class="s5-cue"><b>先示范后实战</b>配音演示 → 拖拽/单击双模式</div>
+            <div class="s5-goal" style="color:var(--gold-bright);border-color:rgba(245,197,66,.55);background:rgba(146,64,14,.28)">落实 6.2 追踪</div>
+          </div>
+        </div>
+
+        <div class="card s5-stage">
+          <div class="s5-st-hd" style="background:linear-gradient(135deg,#047857,#064e3b)">
+            <img src="../../episodes/ep01/assets/sprites/judge_verdict.webp" alt="">
+            <div class="s5-time">34′–40′ · 6 分钟</div>
+            <div class="s5-st-title">终章与升华</div>
+          </div>
+          <div class="s5-st-body">
+            <ul class="s5-ul">
+              <li>IPv6 去 0 踩坑锁随机真凶</li>
+              <li>导图 + 15 秒统一开赛打码</li>
+              <li>法治寄语 + 第 2 话动态彩蛋</li>
+            </ul>
+            <div class="s5-cue"><b>素养落地</b>一拍打码护隐私 · 依法可追查</div>
+            <div class="s5-goal" style="color:#6ee7b7;border-color:rgba(52,211,153,.55);background:rgba(6,78,59,.3)">落地 6.3 素养</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s5-foot">
+        <div><img class="ic" src="../../episodes/ep01/assets/icons/timer.png" alt=""> <b>弹性压缩预案：</b>首次追踪（203）已是 15 秒配音演示，时间紧可一键跳过，实操留给 192.168.1.23。</div>
+        <div class="nw"><img class="ic" src="../../episodes/ep01/assets/icons/star.png" alt=""> <b>课后延伸：</b>开放“侦探训练营”（三层 10 关 + 6 短案）+ 自由游玩</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: 05 四轮庭审破局（可点触发异议！） ==================== -->
+  <section class="slide" data-title="05 亮点 · 四轮庭审破局" data-sub="3 场质证 + 1 场查表破局 · 现场体验“异议！”"
+    data-note="这是本课最精彩的核心主轴——四轮递进式庭审破局（3 场法庭质证 + 1 场转换器自判 203 破局）。第 3 轮刻意去掉重复质证，学生用简洁版转换器算出 203 二进制并自选 C 类，公布即破局进入异议！正式质证默认采用选定后统一公布+附理由三选一，并去掉证物剧透标，搭配三次深度互动把“点对”升华到“说清”。">
+    <div class="s-head">
+      <div>
+        <div class="s-kicker"><span class="s-num">05</span><span class="s-sec">核心亮点① · FOUR COURTROOM BREAKTHROUGHS</span></div>
+        <h2 class="s-title">四轮庭审破局层层升级，每条知识<em>“即学、即证、即用”</em></h2>
+      </div>
+      <div class="s-meta-right" style="color:var(--gold-bright)"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/bolt.png" alt=""> 点击左侧切换 · 点击按钮触发“异议！”</div>
+    </div>
+
+    <div class="s-body">
+      <div class="s6-wrap">
+        <div class="s6-left">
+          <div class="s6-tab active" onclick="selectTrial(0)">
+            <div class="s6-tab-idx" style="background:#2563eb">01</div>
+            <div>
+              <div class="s6-tab-t">新手教学关 · 破“260”</div>
+              <div class="s6-tab-s">12′–16′ · 钱多多 · 追问直达出示，零扣分上手</div>
+            </div>
+          </div>
+          <div class="s6-tab" onclick="selectTrial(1)">
+            <div class="s6-tab-idx" style="background:#dc2626">02</div>
+            <div>
+              <div class="s6-tab-t">检方铁证 · 私有地址穿网</div>
+              <div class="s6-tab-s">16′–22′ · 严定论 · 选定公布附理由，逆推在校内</div>
+            </div>
+          </div>
+          <div class="s6-tab" onclick="selectTrial(2)">
+            <div class="s6-tab-idx" style="background:#d97706">03</div>
+            <div>
+              <div class="s6-tab-t">查表破局 · 鉴定“203”类别</div>
+              <div class="s6-tab-s">22′–29′ · 严定论 · 算 203 自选 C 类，公布即破局</div>
+            </div>
+          </div>
+          <div class="s6-tab" onclick="selectTrial(3)">
+            <div class="s6-tab-idx" style="background:#059669">04</div>
+            <div>
+              <div class="s6-tab-t">导播对决 · 同网重复 IP</div>
+              <div class="s6-tab-s">29′–34′ · 金一帆 · 先获日志 E12，质证引出 IPv6</div>
+            </div>
+          </div>
+
+          <div class="s6-offbox">
+            <h4><img class="ic" src="../../episodes/ep01/assets/icons/users.png" alt=""> 线上审案 × 3 次全班深度互动</h4>
+            <div class="s6-off-list">
+              <div class="s6-off-item"><b>① 接入墙找规律</b> — 先观察归纳，再同屏揭晓点分十进制</div>
+              <div class="s6-off-item"><b>② 同桌 30 秒合议 + 分布图说理</b> — 选定公布后抓错因深究</div>
+              <div class="s6-off-item"><b>③ 15 秒极速打码挑战 + 点评</b> — 统一开赛一拍打码护隐私</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-gold s6-stage" id="trialStage">
+          <div class="s6-bg" id="tBg"></div>
+          <div class="s6-bg-ov"></div>
+          <img class="s6-witness" id="tSprite" src="" alt="">
+
+          <div class="s6-top-row">
+            <div class="s6-case-pill" id="tBadge">质证 01 · 证人钱多多</div>
+            <div class="s6-time-pill" id="tTime">12′–16′</div>
+          </div>
+
+          <div class="s6-claim-box">
+            <div class="s6-claim-lbl"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/warn.png" alt=""> 证人伪证（存在原理矛盾）</div>
+            <div class="s6-claim-txt" id="tClaim"></div>
+          </div>
+
+          <div class="s6-bottom-dock">
+            <div class="s6-ev-info">
+              <div class="s6-ev-icon"><img id="tEvImg" src="" alt=""></div>
+              <div>
+                <div class="s6-ev-t" id="tEvTitle"></div>
+                <div class="s6-ev-d" id="tEvDesc"></div>
+              </div>
+            </div>
+            <button class="s6-obj-btn" onclick="triggerObjection()">
+              <img class="ic ic-md" src="../../episodes/ep01/assets/icons/bolt.png" alt=""> 出示破案！
+            </button>
+          </div>
+
+          <div class="s6-burst" id="tBurst" onclick="closeBurst()">
+            <img src="../../episodes/ep01/assets/ui/objection.png" alt="异议！">
+            <div class="s6-burst-card" onclick="event.stopPropagation()">
+              <h3 id="tBurstHead"></h3>
+              <p id="tBurstBody"></p>
+              <button class="s6-burst-close" onclick="closeBurst()">点击返回继续查看</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: 06 自研多端系统与师戏融合 ==================== -->
+  <section class="slide" data-title="06 亮点 · 自研多端系统" data-sub="大操作台 · 手机扫码巡堂 · 侦探训练营"
+    data-note="为了在不增加机房运维负担的前提下撑起整节游戏化推理课，我自研了一套零依赖本地多端系统：教师机双击即启，学生输入教师机 IP 即登录；走下讲台可用手机扫码进入极简巡堂控制台，一眼看清谁没做、谁做错、具体错因，并能单手翻页和向大屏推送提示横幅；本人化身剧中“郑博士”4 拍动画精讲，课后开放三层 10 关“侦探训练营”。">
+    <div class="s-head">
+      <div>
+        <div class="s-kicker"><span class="s-num">06</span><span class="s-sec">核心亮点② · CUSTOM MULTI-END SYSTEM</span></div>
+        <h2 class="s-title">零依赖自研多端系统，让技术<em>无痕托举教学</em></h2>
+      </div>
+      <div class="s-meta-right">原创立绘 · 全台词配音 · 电脑/手机双控</div>
+    </div>
+
+    <div class="s-body">
+      <div class="s7-grid">
+        <div class="s7-left">
+          <div class="card s7-stage-card">
+            <div class="s7-stage-bg"></div>
+            <div class="s7-stage-ov"></div>
+            <img class="s7-zheng" src="../../episodes/ep01/assets/sprites/zheng_explain.webp" alt="专家证人郑博士">
+            <div class="s7-cap">
+              <div class="s7-cap-tag"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/star.png" alt=""> 师戏融合 · 破壁出庭</div>
+              <h3>教师化身剧中“郑博士”<br>4 拍动画精讲网络号与分类</h3>
+              <p>左人物、右讲解图、下字幕同屏协同，既保剧情沉浸，又牢牢把握教师主导权。</p>
+            </div>
+          </div>
+
+          <div class="card s7-dock">
+            <div class="s7-dock-hd">
+              <span><img class="ic" src="../../episodes/ep01/assets/icons/files.png" alt=""> 学生端大操作台 × 常驻支架（无剧透 · 一键直查）</span>
+              <span style="font-size:15px;color:#93c5fd">真实证物图标</span>
+            </div>
+            <div class="s7-icons">
+              <div class="s7-ic"><img src="../../episodes/ep01/assets/icons/ev_E1.png" alt=""><span>E1 说明书</span></div>
+              <div class="s7-ic"><img src="../../episodes/ep01/assets/icons/ev_E2.png" alt=""><span>E2 公与私</span></div>
+              <div class="s7-ic"><img src="../../episodes/ep01/assets/icons/ev_E3.png" alt=""><span>E3 仿真录</span></div>
+              <div class="s7-ic"><img src="../../episodes/ep01/assets/icons/ev_E8.png" alt=""><span>E8 分类表</span></div>
+              <div class="s7-ic"><img src="../../episodes/ep01/assets/icons/calc.png" alt=""><span>简洁转换</span></div>
+              <div class="s7-ic"><img src="../../episodes/ep01/assets/icons/radar.png" alt=""><span>两步追踪</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s7-right">
+          <div class="s7-tabs">
+            <button class="s7-tbtn on" onclick="selectEnd(0)"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/tv.png" alt=""> 大屏投影端</button>
+            <button class="s7-tbtn" onclick="selectEnd(1)"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/laptop.png" alt=""> 学生浏览器端</button>
+            <button class="s7-tbtn" onclick="selectEnd(2)"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/sliders.png" alt=""> 电脑/手机控台</button>
+            <button class="s7-tbtn" onclick="selectEnd(3)"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/trophy.png" alt=""> 侦探训练营</button>
+          </div>
+
+          <div class="card s7-preview" id="endPreview"></div>
+
+          <div class="s7-zero-bar">
+            <strong><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/bolt.png" alt=""> 极简部署 · 稳如磐石</strong>
+            <span>内置运行环境双击即启 · 输教师机 IP 登录即首件素材 · 手机扫码巡堂 · 断线重连</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: 07 证据链板书 × 四维评价 ==================== -->
+  <section class="slide" data-title="07 板书与评价" data-sub="左右双栏证据链板书 · 四维数据化评价"
+    data-note="左侧板书按剧中证物册编号组织：左栏是识别真伪的武器，右栏是定位追查的武器，与课尾大屏思维导图一一对应，最终收束于依法追查、截图打码、互联网不是法外之地。右侧展示四维评价体系：大屏默认隐进度隐排名，正式质证用选定公布+附理由促深思，电脑与手机控制台留存过程数据并可导出 CSV，课后由三层 10 关侦探训练营精准补救。">
+    <div class="s-head">
+      <div>
+        <div class="s-kicker"><span class="s-num">07</span><span class="s-sec">板书与评价 · EVIDENCE BOARD &amp; ASSESSMENT</span></div>
+        <h2 class="s-title"><em>“证据链”</em>结构化板书，配四维数据化评价闭环</h2>
+      </div>
+      <div class="s-meta-right">知识与破案用途一一对应</div>
+    </div>
+
+    <div class="s-body">
+      <div class="s8-grid">
+        <div class="card s8-board">
+          <div class="s8-b-hd">
+            <h3><img class="ic ic-md" src="../../episodes/ep01/assets/icons/scale.png" alt=""> 数字身份辨设备 —— 直播夜的假通知（板书设计）</h3>
+          </div>
+          <div class="s8-b-cols">
+            <div class="s8-col">
+              <div class="s8-col-tag" style="background:rgba(56,189,248,.2);color:#7dd3fc;border:1px solid rgba(56,189,248,.45)">左栏 · 识别真伪</div>
+              <div class="s8-ev-card">
+                <h4><code>E1</code> IP 地址是什么</h4>
+                <p>32 位二进制（4 段 × 8 位）<br>点分十进制，每段 <b>0–255</b></p>
+                <div class="arrow-res">→ 识破伪证 “192.168.1.260”</div>
+              </div>
+              <div class="s8-ev-card">
+                <h4><code>E2</code> 公用 / 私有地址</h4>
+                <p>私有仅内部网用（不可直上外网），公用全网唯一<br>出门上网：路由器 <b>私有 → 公用</b></p>
+                <div class="arrow-res">→ 服务器见私有地址 ⇒ 设备在校内</div>
+              </div>
+            </div>
+
+            <div class="s8-col">
+              <div class="s8-col-tag" style="background:rgba(52,211,153,.2);color:#6ee7b7;border:1px solid rgba(52,211,153,.45)">右栏 · 定位追查</div>
+              <div class="s8-ev-card">
+                <h4><code>E8</code> 网络号 + 主机号</h4>
+                <p><span class="nw">A：0…(8位)</span> &nbsp;<span class="nw">B：10…(16位)</span> &nbsp;<span class="nw">C：110…(24位)</span></p>
+                <div class="arrow-res">→ 两步追踪：先锁区域 → 再锁设备</div>
+              </div>
+              <div class="s8-ev-card">
+                <h4><code>E3</code> 同网 IP 不可重复 · <code>IPv6</code> 128 位</h4>
+                <p>同网重复必冲突；IPv6 冒号十六进制，去开头 0、连续全 0 写 ::</p>
+                <div class="arrow-res" style="color:#6ee7b7">→ 一机一址，精准锁定真凶</div>
+              </div>
+            </div>
+          </div>
+          <div class="s8-motto">依法追查 · 截图打码 · 互联网不是法外之地</div>
+        </div>
+
+        <div class="s8-evals">
+          <div class="card s8-ev" style="border-left-color:#38bdf8">
+            <div class="s8-ev-top">
+              <div class="s8-ev-title"><img class="ic" src="../../episodes/ep01/assets/icons/chart.png" alt=""> 过程性数据评价</div>
+              <span class="pill" style="background:rgba(56,189,248,.18);color:#7dd3fc;font-size:14px">隐进度 · 手机巡堂 · CSV</span>
+            </div>
+            <div class="s8-ev-txt">大屏默认隐进度（按 P 亮 5 秒），电脑/手机控台秒看错因与分布；自动持久化归档并支持导出 Excel。</div>
+          </div>
+
+          <div class="card s8-ev" style="border-left-color:var(--red)">
+            <div class="s8-ev-top">
+              <div class="s8-ev-title"><img class="ic" src="../../episodes/ep01/assets/icons/heart.png" alt=""> 低焦虑游戏化积分</div>
+              <span class="pill" style="background:rgba(244,63,94,.2);color:#fda4af;font-size:14px">统一公布 + 附理由</span>
+            </div>
+            <div class="s8-ev-txt">正式质证默认选定公布（完美推理 +25 / 找矛盾 +15，公布前可改）；课中隐排名，结案多元荣誉 + TOP 5。</div>
+          </div>
+
+          <div class="card s8-ev" style="border-left-color:var(--gold)">
+            <div class="s8-ev-top">
+              <div class="s8-ev-title"><img class="ic" src="../../episodes/ep01/assets/icons/mic.png" alt=""> 线下表现性评价</div>
+              <span class="pill" style="background:rgba(245,197,66,.18);color:var(--gold-bright);font-size:14px">思维外显</span>
+            </div>
+            <div class="s8-ev-txt">关注同桌合议表达、据全班分布图起立说理的证据链条，以及 15 秒打码挑战后的隐私迁移点评。</div>
+          </div>
+
+          <div class="card s8-ev" style="border-left-color:var(--green)">
+            <div class="s8-ev-top">
+              <div class="s8-ev-title"><img class="ic" src="../../episodes/ep01/assets/icons/trophy.png" alt=""> 课后分层诊断检测</div>
+              <span class="pill" style="background:rgba(52,211,153,.18);color:#6ee7b7;font-size:14px">三层 10 关 · 6 短案</span>
+            </div>
+            <div class="s8-ev-txt">“侦探训练营”含 6 个生活变体短质证与查法宝/两级提示/分步解析，成绩回传控台精准补救。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: 08 特色、预案与结案致谢 ==================== -->
+  <section class="slide" data-title="08 特色与致谢" data-sub="以推理承载知识 · 以真实浸润素养"
+    data-note="最后总结本课三大特色：真情境真数据、低门槛高思维、护自尊全员见，同时提前做好防乱点抄袭、防设备卡顿、防概念超纲三项预案。右下角播放课尾 1080p 全员庆祝结案动画，点右上角按钮还可以现场切换播放本课全新制作的第 2 话《彩排夜的怪数字》1080p 动态待机预告彩蛋！感谢各位专家、同仁聆听！">
+    <div class="s-head">
+      <div>
+        <div class="s-kicker"><span class="s-num">08</span><span class="s-sec">特色与致谢 · CONCLUSION</span></div>
+        <h2 class="s-title">以推理承载知识，以真实<em>浸润核心素养</em></h2>
+      </div>
+      <div class="s-meta-right">CASE CLOSED // 结案总结</div>
+    </div>
+
+    <div class="s-body">
+      <div class="s9-top">
+        <div class="card s9-feat" style="border-top:4px solid #38bdf8">
+          <div class="s9-feat-num" style="color:#7dd3fc">FEATURE 01</div>
+          <h3>真情境 · 真数据</h3>
+          <p>全原创剧情配真实机房 IP、可滚动弹幕日志与“多私有→1 公网”对比，知识在<span class="nw">“学—用—再用”</span>中闭环。</p>
+        </div>
+        <div class="card s9-feat" style="border-top:4px solid var(--gold)">
+          <div class="s9-feat-num" style="color:var(--gold-bright)">FEATURE 02</div>
+          <h3>低门槛 · 高思维</h3>
+          <p>大操作台、先示范后实战与不剧透支架卸下机械记忆负担，把 40 分钟聚焦于实证推理与清晰说理。</p>
+        </div>
+        <div class="card s9-feat" style="border-top:4px solid var(--green)">
+          <div class="s9-feat-num" style="color:#6ee7b7">FEATURE 03</div>
+          <h3>护自尊 · 全员见</h3>
+          <p>大屏默认隐进度隐排名，手机巡堂精准扶弱，结案多元荣誉 + 全班滚屏致谢，并埋下第 2 话动态彩蛋。</p>
+        </div>
+      </div>
+
+      <div class="s9-bottom">
+        <div class="card s9-risks">
+          <h3><img class="ic ic-md" src="../../episodes/ep01/assets/icons/shield.png" alt=""> 课堂问题预设与应对预案</h3>
+          <div class="s9-r-list">
+            <div class="s9-r-item">
+              <span class="s9-r-tag">防乱点抄袭</span>
+              <span class="s9-r-txt">先追问再出示 + 附理由统一公布 + 左右选项按座号乱序 + 每课真凶随机，彻底杜绝盲点抄袭。</span>
+            </div>
+            <div class="s9-r-item">
+              <span class="s9-r-tag">防设备卡顿</span>
+              <span class="s9-r-txt">课前错峰静默预载高清视频（可一键切流畅），断线自动重连同步，个别故障可同桌共用。</span>
+            </div>
+            <div class="s9-r-item">
+              <span class="s9-r-tag">防概念超纲</span>
+              <span class="s9-r-txt">追问 10.x 前三段为何相同，点出“子网细分”留高中延伸；时间紧可跳过首轮追踪演示。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card s9-finale">
+          <video id="s9Vid" autoplay loop muted playsinline poster="../../episodes/ep01/assets/bg/ending_idle_poster.jpg">
+            <source src="../../episodes/ep01/assets/video/ending_idle.mp4" type="video/mp4">
+          </video>
+          <div class="s9-f-scrim"></div>
+          <button class="s9-ep2-btn" id="s9Ep2Btn" onclick="toggleEp2Preview()" title="现场切换第 2 话 1080p 动态待机预告">
+            <img class="ic ic-sm" src="../../episodes/ep01/assets/icons/play.png" alt="">
+            <span id="s9Ep2Lbl">切至：第 2 话 1080p 预告</span>
+          </button>
+          <div class="s9-f-content">
+            <div class="s9-f-thanks">
+              <h2>感谢聆听！</h2>
+              <p>敬请各位专家同仁批评指正</p>
+            </div>
+            <div class="s9-f-stamp">
+              <strong>郑英林</strong>
+              <span>厦门一中 · 信息科技</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRESENTER NOTES DRAWER ==================== -->
+  <div id="notesDrawer">
+    <h4><span style="display:inline-flex;align-items:center;gap:8px"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/note.png" alt=""> 演讲者备注（按 N 键收起）</span><span id="notesIdx"></span></h4>
+    <div id="notesText"></div>
+  </div>
+
+  <!-- ==================== SLIDE OVERVIEW GRID ==================== -->
+  <div id="gridModal">
+    <div class="gm-hd">
+      <h2><img class="ic ic-lg" src="../../episodes/ep01/assets/icons/files.png" alt=""> 说课目录总览（点击跳转 · 按 G 或 ESC 返回）</h2>
+      <button class="hbtn" onclick="toggleGrid(false)"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/x.png" alt=""> 关闭</button>
+    </div>
+    <div class="gm-grid" id="gmGrid"></div>
+  </div>
+
+  <!-- ==================== BOTTOM HUD ==================== -->
+  <div id="hud">
+    <div class="hud-left">
+      <strong style="color:var(--gold-bright)">《数字身份辨设备》</strong>
+      <span>厦门一中 · 郑英林</span>
+      <span id="hudPage" style="font-family:var(--mono);color:#7dd3fc;font-weight:800">01 / 09</span>
+    </div>
+    <div class="hud-dot-bar" id="dotBar"></div>
+    <div class="hud-right">
+      <button class="hbtn" onclick="prevSlide()" title="上一页 (←)"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/prev.png" alt=""></button>
+      <button class="hbtn" onclick="nextSlide()" title="下一页 (→ / 空格)"><img class="ic ic-sm" src="../../episodes/ep01/assets/icons/next.png" alt=""></button>
+      <button class="hbtn on" id="btnSound" onclick="toggleSound()" title="切换交互音效 (M)">
+        <img class="ic ic-sm" id="soundIcon" src="../../episodes/ep01/assets/icons/volume.png" alt=""> <span id="soundLbl">音效</span>
+      </button>
+      <button class="hbtn" id="btnNotes" onclick="toggleNotes()" title="演讲者备注 (N)">
+        <img class="ic ic-sm" src="../../episodes/ep01/assets/icons/note.png" alt=""> 备注
+      </button>
+      <button class="hbtn" onclick="toggleGrid()" title="目录总览 (G)">
+        <img class="ic ic-sm" src="../../episodes/ep01/assets/icons/grid.png" alt=""> 目录
+      </button>
+      <button class="hbtn" onclick="toggleFS()" title="全屏演示 (F)">
+        <img class="ic ic-sm" src="../../episodes/ep01/assets/icons/fs.png" alt=""> 全屏
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+let cur = 0;
+let soundOn = true;
+let idleTimer = null;
+
+// Sound FX pool
+const SFX = {
+  gavel: new Audio('../../episodes/ep01/assets/sfx/gavel.mp3'),
+  click: new Audio('../../episodes/ep01/assets/sfx/click.ogg'),
+  slam: new Audio('../../episodes/ep01/assets/sfx/desk_slam.ogg'),
+  boom: new Audio('../../episodes/ep01/assets/sfx/impact_boom.mp3'),
+  ev: new Audio('../../episodes/ep01/assets/sfx/evidence_get.ogg'),
+};
+Object.values(SFX).forEach(a => { a.volume = 0.45; });
+function playSfx(key){
+  if(!soundOn || !SFX[key]) return;
+  try{ SFX[key].currentTime = 0; SFX[key].play().catch(()=>{}); }catch(e){}
+}
+
+// Responsive 1920x1080 scaling
+function fitStage(){
+  const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  document.getElementById('stage').style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+window.addEventListener('resize', fitStage);
+fitStage();
+
+// Build Dots & Overview Grid
+const dotBar = document.getElementById('dotBar');
+const gmGrid = document.getElementById('gmGrid');
+slides.forEach((sl, i) => {
+  const d = document.createElement('div');
+  d.className = 'hdot' + (i === 0 ? ' on' : '');
+  d.title = `${String(i+1).padStart(2,'0')} ${sl.dataset.title || ''}`;
+  d.onclick = () => goTo(i);
+  dotBar.appendChild(d);
+
+  const g = document.createElement('div');
+  g.className = 'gm-item' + (i === 0 ? ' cur' : '');
+  g.innerHTML = `<div><div class="gn">SLIDE ${String(i+1).padStart(2,'0')}</div><div class="gt">${sl.dataset.title}</div></div><div class="gs">${sl.dataset.sub || ''}</div>`;
+  g.onclick = () => { goTo(i); toggleGrid(false); };
+  gmGrid.appendChild(g);
+});
+
+function updateHUD(){
+  document.getElementById('hudPage').textContent = `${String(cur+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
+  Array.from(dotBar.children).forEach((d,i)=>d.classList.toggle('on', i===cur));
+  Array.from(gmGrid.children).forEach((g,i)=>g.classList.toggle('cur', i===cur));
+  document.getElementById('notesIdx').textContent = `第 ${cur+1} 页 · ${slides[cur].dataset.title}`;
+  document.getElementById('notesText').textContent = slides[cur].dataset.note || '';
+}
+
+function goTo(idx){
+  if(idx < 0 || idx >= slides.length || idx === cur) return;
+  const prev = slides[cur];
+  const next = slides[idx];
+  prev.classList.remove('active');
+  if(idx > cur) prev.classList.add('prev-out');
+  setTimeout(()=>prev.classList.remove('prev-out'), 480);
+  cur = idx;
+  next.classList.add('active');
+  closeBurst();
+  updateHUD();
+  next.querySelectorAll('video').forEach(v => v.play().catch(()=>{}));
+}
+function nextSlide(){ goTo(cur + 1); }
+function prevSlide(){ goTo(cur - 1); }
+
+function toggleNotes(force){
+  const el = document.getElementById('notesDrawer');
+  const open = force !== undefined ? force : !el.classList.contains('open');
+  el.classList.toggle('open', open);
+  document.getElementById('btnNotes').classList.toggle('on', open);
+}
+function toggleGrid(force){
+  const el = document.getElementById('gridModal');
+  const open = force !== undefined ? force : !el.classList.contains('open');
+  el.classList.toggle('open', open);
+}
+function toggleSound(){
+  soundOn = !soundOn;
+  const btn = document.getElementById('btnSound');
+  document.getElementById('soundIcon').src = soundOn ? '../../episodes/ep01/assets/icons/volume.png' : '../../episodes/ep01/assets/icons/mute.png';
+  document.getElementById('soundLbl').textContent = soundOn ? '音效' : '静音';
+  btn.classList.toggle('on', soundOn);
+}
+function toggleFS(){
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+
+function wakeHUD(){
+  const hud = document.getElementById('hud');
+  hud.classList.remove('idle');
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(()=>hud.classList.add('idle'), 3000);
+}
+document.addEventListener('mousemove', wakeHUD);
+wakeHUD();
+
+// Keyboard & Remote Clicker Support
+document.addEventListener('keydown', e => {
+  if(e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' '){
+    e.preventDefault();
+    if(document.getElementById('gridModal').classList.contains('open')) return;
+    nextSlide();
+  } else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp'){
+    e.preventDefault();
+    if(document.getElementById('gridModal').classList.contains('open')) return;
+    prevSlide();
+  } else if(e.key === 'n' || e.key === 'N'){ toggleNotes(); }
+  else if(e.key === 'g' || e.key === 'G'){ toggleGrid(); }
+  else if(e.key === 'm' || e.key === 'M'){ toggleSound(); }
+  else if(e.key === 'f' || e.key === 'F'){ toggleFS(); }
+  else if(e.key === 'Escape'){ toggleGrid(false); toggleNotes(false); closeBurst(); }
+  else if(e.key >= '1' && e.key <= '9'){ goTo(Number(e.key) - 1); }
+});
+
+const urlParams = new URLSearchParams(location.search);
+if(urlParams.has('slide')){
+  const n = parseInt(urlParams.get('slide'), 10);
+  if(n >= 1 && n <= slides.length){
+    slides[0].classList.remove('active');
+    cur = n - 1;
+    slides[cur].classList.add('active');
+  }
+}
+if(urlParams.get('hud') === '0'){
+  document.getElementById('hud').style.display = 'none';
+  const epBtn = document.getElementById('s9Ep2Btn');
+  if(epBtn) epBtn.style.display = 'none';
+}
+
+/* ============== SLIDE 4 LAB 1: 8-BIT BINARY ============== */
+const weights = [128, 64, 32, 16, 8, 4, 2, 1];
+let bitState = [1, 1, 1, 1, 1, 1, 1, 1];
+function renderBits(){
+  const wrap = document.getElementById('binBits');
+  wrap.innerHTML = '';
+  let sum = 0;
+  bitState.forEach((v, i) => {
+    if(v) sum += weights[i];
+    const el = document.createElement('div');
+    el.className = 'bbit' + (v ? ' on' : '');
+    el.innerHTML = `<span class="bw">${weights[i]}</span><span class="bv">${v}</span>`;
+    el.onclick = () => { bitState[i] = bitState[i] ? 0 : 1; playSfx('click'); renderBits(); };
+    wrap.appendChild(el);
+  });
+  document.getElementById('binSum').textContent = sum;
+  const tip = sum === 255 ? '8 位全 1 封顶，260 绝不可能'
+            : sum === 203 ? '11001011 → 开头 110，对照表自判 C 类'
+            : sum === 0 ? '全 0 为最小值 0'
+            : `当前二进制：${bitState.join('')}`;
+  document.getElementById('binTip').textContent = tip;
+}
+function setBits(num){
+  playSfx('click');
+  bitState = num.toString(2).padStart(8, '0').split('').map(Number);
+  renderBits();
+}
+renderBits();
+
+/* ============== SLIDE 4 LAB 2: NAT PACKET DEMO ============== */
+let natTimer = null;
+function runNatDemo(){
+  playSfx('ev');
+  const pkt = document.getElementById('natPkt');
+  const st = document.getElementById('natStatus');
+  pkt.classList.remove('fly');
+  void pkt.offsetWidth;
+  pkt.textContent = '192.168.1.23';
+  st.innerHTML = '私有地址 <b style="color:#fca5a5;margin:0 4px">192.168.1.23</b> 离开电脑，抵达路由器大门…';
+  pkt.classList.add('fly');
+  clearTimeout(natTimer);
+  natTimer = setTimeout(()=>{
+    pkt.textContent = '203.0.113.57';
+    st.innerHTML = '已转为公用地址 <b style="color:#6ee7b7;margin:0 4px">203.0.113.57</b> → 反推：日志见私有地址即设备在校内！';
+  }, 1000);
+}
+
+/* ============== SLIDE 4 LAB 3: IPV6 REAL TRAILING-ZERO TRAP ============== */
+const v6Groups = ['2001','0DB8','0000','0000','0008','0800','200C','417A'];
+let v6Cut = v6Groups.map(() => [false, false, false, false]);
+let v6Merged = false;
+let v6WarnTimer = null;
+
+function isLeadingZero(str, idx){
+  if(str[idx] !== '0' || str === '0000') return false;
+  for(let k = 0; k < idx; k++){
+    if(str[k] !== '0') return false;
+  }
+  return true;
+}
+
+function getV6Output(){
+  const parts = [];
+  let inMerged = false;
+  for(let i = 0; i < v6Groups.length; i++){
+    if(v6Merged && (i === 2 || i === 3)){
+      if(!inMerged){ parts.push(''); inMerged = true; }
+      continue;
+    }
+    const g = v6Groups[i];
+    let s = '';
+    for(let j = 0; j < 4; j++){
+      if(!v6Cut[i][j]) s += g[j];
+    }
+    parts.push(s || '0');
+  }
+  return parts.join(':').replace(':::', '::');
+}
+
+function isV6Complete(){
+  if(!v6Merged) return false;
+  for(let i = 0; i < v6Groups.length; i++){
+    const g = v6Groups[i];
+    if(g === '0000') continue;
+    for(let j = 0; j < 4; j++){
+      if(isLeadingZero(g, j) && !v6Cut[i][j]) return false;
+    }
+  }
+  return true;
+}
+
+function flashV6Warn(segEl, msg){
+  playSfx('slam');
+  segEl.classList.remove('err');
+  void segEl.offsetWidth;
+  segEl.classList.add('err');
+  const res = document.getElementById('v6Res');
+  res.classList.add('warn');
+  res.textContent = msg;
+  clearTimeout(v6WarnTimer);
+  v6WarnTimer = setTimeout(()=>{
+    res.classList.remove('warn');
+    updateV6Res();
+  }, 2200);
+}
+
+function updateV6Res(){
+  const res = document.getElementById('v6Res');
+  if(res.classList.contains('warn')) return;
+  const out = getV6Output();
+  res.textContent = isV6Complete()
+    ? `简写完成：${out}（锁真凶）`
+    : out;
+}
+
+function renderV6(){
+  const wrap = document.getElementById('v6Segs');
+  wrap.innerHTML = '';
+  v6Groups.forEach((g, i) => {
+    const seg = document.createElement('div');
+    const isZeroGrp = (g === '0000');
+    seg.className = 'v6-seg' + (isZeroGrp ? ' zero-grp' : '') + (isZeroGrp && v6Merged ? ' done' : '');
+    if(isZeroGrp){
+      seg.textContent = v6Merged ? (i === 2 ? '::' : '已合并') : '0000';
+      seg.onclick = () => {
+        v6Merged = !v6Merged;
+        playSfx(v6Merged ? 'ev' : 'click');
+        renderV6();
+      };
+    } else {
+      for(let j = 0; j < 4; j++){
+        const ch = g[j];
+        const sp = document.createElement('span');
+        sp.className = 'v6-ch' + (ch === '0' ? ' z0' : '') + (v6Cut[i][j] ? ' cut' : '');
+        sp.textContent = ch;
+        if(ch === '0'){
+          sp.onclick = (e) => {
+            e.stopPropagation();
+            if(isLeadingZero(g, j)){
+              v6Cut[i][j] = !v6Cut[i][j];
+              playSfx('click');
+              renderV6();
+            } else {
+              const tip = g === '0800'
+                ? '末尾的 0 不能去掉！否则 0800 就变成 80 了！'
+                : `${g} 中间的 0 不能去掉！只能去每组开头的 0`;
+              flashV6Warn(seg, tip);
+            }
+          };
+        }
+        seg.appendChild(sp);
+      }
+    }
+    wrap.appendChild(seg);
+  });
+  updateV6Res();
+}
+
+function toggleV6All(val){
+  clearTimeout(v6WarnTimer);
+  document.getElementById('v6Res').classList.remove('warn');
+  playSfx(val ? 'ev' : 'click');
+  v6Merged = val;
+  v6Cut = v6Groups.map(g => [0,1,2,3].map(j => val && isLeadingZero(g, j)));
+  renderV6();
+}
+renderV6();
+
+/* ============== SLIDE 6: 4 INTERACTIVE COURTROOM BREAKTHROUGHS ============== */
+const TRIALS = [
+  {
+    badge: '第 1 轮 · 新手教学关（钱多多）', time: '12′–16′',
+    bg: '../../episodes/ep01/assets/bg/court_witness.jpg',
+    sprite: '../../episodes/ep01/assets/sprites/qian_testify.webp',
+    breakSprite: '../../episodes/ep01/assets/sprites/qian_break.webp',
+    claim: '“我亲眼看到直播后台清清楚楚写着：发送者 IP 是 <span>192.168.1.260</span>！”',
+    evImg: '../../episodes/ep01/assets/icons/ev_E1.png',
+    evTitle: '破局法宝：E1《IP 地址说明书》 / E3《仿真实验记录》',
+    evDesc: 'IPv4 每段仅 8 位二进制，最大值 255；追问末可一键点「去出示证物」直达无剧透大证物册。',
+    burstHead: '异议成立！260 超出 8 位二进制上限',
+    burstBody: '新手关保留即时反馈、零扣分上手，学生第一次把 0–255 规律当破案武器用，体会“学了就能用”！',
+  },
+  {
+    badge: '第 2 轮 · 检方铁证（严定论）', time: '16′–22′',
+    bg: '../../episodes/ep01/assets/bg/court_prosecution.jpg',
+    sprite: '../../episodes/ep01/assets/sprites/yan_smirk.webp',
+    breakSprite: '../../episodes/ep01/assets/sprites/yan_shock.webp',
+    claim: '“被告家里电脑是 <span>192.168.1.23</span>，一路穿过互联网发进学校，一字不差！”',
+    evImg: '../../episodes/ep01/assets/icons/ev_E2.png',
+    evTitle: '破局法宝：E2《公用地址与私有地址》（选定公布 + 附理由）',
+    evDesc: '私有地址只在内部网使用，出门上网会被路由器转换成公用地址，外网绝对看不到私有地址。',
+    burstHead: '异议成立！逆向推出“设备就在校内”',
+    burstBody: '先同桌 30 秒合议，再先追问再出示并选理由；统一公布展示全班选择分布图，顺势切入左右同步乱序闪电推理！',
+  },
+  {
+    badge: '第 3 轮 · 查表判类破局（严定论）', time: '22′–29′',
+    bg: '../../episodes/ep01/assets/bg/court_prosecution.jpg',
+    sprite: '../../episodes/ep01/assets/sprites/yan_smirk.webp',
+    breakSprite: '../../episodes/ep01/assets/sprites/yan_shock.webp',
+    claim: '“被告登录 IP <span>203.0.113.57</span> 首段很大，是 A 类地址，网络号覆盖几百万户！”',
+    evImg: '../../episodes/ep01/assets/icons/ev_E8.png',
+    evTitle: '破局方式：简洁版转换器算 203 + 对照 E8 自选类别（取消冗余质证）',
+    evDesc: '先在转换器算出 203 = 11001011（不自动判类），对照 E8 自主选出 C 类，教师公布即破局进“异议！”',
+    burstHead: '异议成立！先演示 203，再实操 192.168.1.23',
+    burstBody: '省去走过场的重复质证；随后马跑跑 4 拍配音示范追踪 203，再由学生亲手切开并追踪导播电脑！',
+  },
+  {
+    badge: '第 4 轮 · 导播对决（金一帆）', time: '29′–34′',
+    bg: '../../episodes/ep01/assets/bg/court_witness.jpg',
+    sprite: '../../episodes/ep01/assets/sprites/jin_smirk.webp',
+    breakSprite: '../../episodes/ep01/assets/sprites/jin_break.webp',
+    claim: '“导播电脑整晚推流没断！一定是有人把<span>另一台设备也设成了 192.168.1.23</span>！”',
+    evImg: '../../episodes/ep01/assets/icons/ev_E3.png',
+    evTitle: '破局法宝：E3《仿真实验记录》（质证前已先获 E12 演播室网络日志）',
+    evDesc: '同网 IP 不可重复否则必冲突；若学生出示 E12/E13 事实证物，温和引导其调用 E3 科学原理。',
+    burstHead: '异议成立！实验规律闭环，引出终局 IPv6',
+    burstBody: '先递交 E12 日志让推理链严丝合缝；金一帆反问“导播间三人谁敲的键盘”，顺势切入终章 IPv6！',
+  },
+];
+let curTrial = 0;
+function selectTrial(idx){
+  curTrial = idx;
+  playSfx('click');
+  closeBurst();
+  document.querySelectorAll('.s6-tab').forEach((t,i)=>t.classList.toggle('active', i===idx));
+  const tr = TRIALS[idx];
+  document.getElementById('tBg').style.backgroundImage = `url('${tr.bg}')`;
+  document.getElementById('tSprite').src = tr.sprite;
+  document.getElementById('tBadge').textContent = tr.badge;
+  document.getElementById('tTime').textContent = tr.time;
+  document.getElementById('tClaim').innerHTML = tr.claim;
+  document.getElementById('tEvImg').src = tr.evImg;
+  document.getElementById('tEvTitle').textContent = tr.evTitle;
+  document.getElementById('tEvDesc').textContent = tr.evDesc;
+}
+function triggerObjection(){
+  const tr = TRIALS[curTrial];
+  playSfx('boom');
+  const sp = document.getElementById('tSprite');
+  sp.src = tr.breakSprite;
+  sp.classList.remove('shock');
+  void sp.offsetWidth;
+  sp.classList.add('shock');
+  document.getElementById('tBurstHead').textContent = tr.burstHead;
+  document.getElementById('tBurstBody').textContent = tr.burstBody;
+  document.getElementById('tBurst').classList.add('show');
+}
+function closeBurst(){
+  const b = document.getElementById('tBurst');
+  if(b) b.classList.remove('show');
+}
+selectTrial(0);
+
+/* ============== SLIDE 7: MULTI-END + TRAINING CAMP SWITCHER ============== */
+const ENDS = [
+  {
+    title: '大屏投影端', code: '/stage',
+    desc: '全班共享的法庭剧场：中/日双语待机预告、可滚动弹幕统计、接入墙同屏讲解与全班选择分布图。',
+    pts: [
+      ['默认隐进度护自尊', '大屏默认隐藏作答进度与排名，需查看时按 P 键临时亮 5 秒，告别催促焦虑。'],
+      ['公布分布图抓错因', '质证与选择题统一公布时呈现全班分布图，把典型误解转化为精准讲评素材。'],
+      ['单笔控场 + 动画示范', '翻页笔直推全流程；内置 4 拍分类动画与马跑跑 4 拍配音追踪示范。'],
+      ['全员致谢 + 第 2 话彩蛋', '滚屏致谢全班姓名，工具栏一键向大屏与学生端同步切换第 2 话 1080p 悬疑预告。'],
+    ]
+  },
+  {
+    title: '学生浏览器端', code: '/student',
+    desc: '一人一机独立审案：动手类任务自动铺满「大操作台」，左剧情（默认静音带字幕）右任务无缝切换。',
+    pts: [
+      ['防抄防剧透双保障', '左右画面选择题按座号同步乱序，证物按钮乱序，彻底去掉“本关有用”剧透标。'],
+      ['支架顺手不代劳', '任务内置「一键查 E2/E8」快捷按钮；简洁版转换器只算二进制，不泄分类答案。'],
+      ['追问直达 + 选定公布', '正式质证须先追问再出示，追问末一键直达证物册并附理由三选一，公布前可改。'],
+      ['高清视频错峰预载', '课前大厅随机错峰静默预载 1080p 动画（支持一键切流畅），正课 0 延迟秒播。'],
+    ]
+  },
+  {
+    title: '电脑 / 手机巡堂控制台', code: '/teacher · /m',
+    desc: '电脑数据驾驶舱 + 独立「手机扫码巡堂专版 /m」：走下讲台单手控场，一秒看清谁没做、谁做错。',
+    pts: [
+      ['手机巡堂一眼定位', '离线二维码扫码直达：<span style="color:#fb7185">●</span>做错（座号+错因）置顶、<span style="color:#cbd5e1">●</span>未做紧随、<span style="color:#34d399">●</span>已对折叠。'],
+      ['单手翻页 + 推送提示', '底部拇指区随时推进剧情，一键把快捷或自定义提醒横幅推送到大屏与学生屏。'],
+      ['防跨班剧透 + 7963 号', '支持每节课随机/指定真凶（3 选 1）；听课老师 7963 无痕体验，不进班级统计。'],
+      ['本地归档 + 导出表格', '课堂答题与训练营成绩持久化存盘，换班自动归档，支持回查与一键导出 CSV。'],
+    ]
+  },
+  {
+    title: '课后侦探训练营', code: '/review.html',
+    desc: '下课自动解锁「江明辨事务所 · 侦探训练营」：以三层 10 关与生活变体短案替代机械刷题。',
+    pts: [
+      ['三层 10 关晋级考核', '① 认得出 4 题 → ② 用得上 4 题 → ③ 推得动 2 案，层层进阶检验真实掌握。'],
+      ['6 个生活变体短质证', '网吧 256、邻居 Wi-Fi、外省 10.x、消失的 0 等生活短案，强化规则迁移。'],
+      ['全套支架不卡死', '内置「查法宝」、两级阶梯提示、简洁版转换器与分步解析，答错知其所以然。'],
+      ['侦探工具间 + 回传', '含 IP 鉴定器、IPv6 练习、卷宗回放与自由重玩，成绩自动回传控制台助补救。'],
+    ]
+  },
+];
+
+/* ============== SLIDE 9: OPTIONAL EP2 1080P PREVIEW TOGGLE ============== */
+let s9Ep2On = false;
+function toggleEp2Preview(){
+  s9Ep2On = !s9Ep2On;
+  playSfx(s9Ep2On ? 'ev' : 'click');
+  const v = document.getElementById('s9Vid');
+  const btn = document.getElementById('s9Ep2Btn');
+  const lbl = document.getElementById('s9Ep2Lbl');
+  v.poster = s9Ep2On ? '../../episodes/ep01/assets/bg/ep2_teaser.jpg' : '../../episodes/ep01/assets/bg/ending_idle_poster.jpg';
+  v.src = s9Ep2On ? '../../episodes/ep01/assets/video/ep2_idle.mp4' : '../../episodes/ep01/assets/video/ending_idle.mp4';
+  v.load();
+  v.play().catch(()=>{});
+  btn.classList.toggle('on', s9Ep2On);
+  lbl.textContent = s9Ep2On ? '返回：第 1 话全员结案' : '切至：第 2 话 1080p 预告';
+}
+function selectEnd(idx){
+  playSfx('click');
+  document.querySelectorAll('.s7-tbtn').forEach((b,i)=>b.classList.toggle('on', i===idx));
+  const e = ENDS[idx];
+  document.getElementById('endPreview').innerHTML = `
+    <div>
+      <div class="s7-pv-title">${e.title} <span>${e.code}</span></div>
+      <p class="s7-pv-desc">${e.desc}</p>
+    </div>
+    <div class="s7-pv-points">
+      ${e.pts.map(([h,b], k)=>`<div class="s7-pt"><div class="s7-pt-num">MODULE 0${k+1}</div><b>${h}</b><p>${b}</p></div>`).join('')}
+    </div>
+  `;
+}
+selectEnd(0);
+updateHUD();
+</script>
+</body>
+</html>
