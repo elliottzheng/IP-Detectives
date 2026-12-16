@@ -11,8 +11,8 @@
 
 ## 下载即玩（Release）
 
-到 Releases 页面下载 `IP探案社-v1.0.0-win.zip`，解压到任意目录，
-双击 **`启动游戏.bat`**，浏览器会自动打开游戏。压缩包已内置 Windows 版
+到 Releases 页面下载 `Source code (zip)`，解压到任意目录，双击
+**`启动游戏.bat`**，浏览器会自动打开游戏。包内已内置 Windows 版
 `runtime/node.exe`，**不需要安装 Node.js**，也无需联网。
 
 - 单机游玩：`启动游戏.bat`，直接进入第 1 话，进度自动保存在解压目录的 `data/solo/`。
@@ -22,9 +22,8 @@
 
 ## 从源码运行
 
-从仓库直接运行需要 Node.js 18 或更高版本；Windows 也可以自行把
-`node.exe` 放到 `runtime/node.exe`（启动脚本会优先使用它，该目录不提交到
-仓库，只随 Release 发布）。
+Windows 版运行时已随仓库提供（`runtime/node.exe`，Node.js 22，MIT 许可），
+启动脚本会优先使用它。其他系统或命令行直接运行需要 Node.js 18 或更高版本。
 
 单机游玩（一个人当普通游戏玩）：
 
@@ -130,7 +129,6 @@ git push -u origin main
 git tag v1.0.0 && git push origin v1.0.0
 ```
 
-仓库本身不包含 `runtime/`。制作 Release 压缩包时，复制一份工作区，把
-Windows 版 `node.exe` 放到副本的 `runtime/node.exe`，压缩为顶层目录为
-`IP探案社/` 的 `IP探案社-v1.0.0-win.zip`，在托管平台创建 Release、上传
-该压缩包即可。单文件均小于 100MB，可直接用普通 git 托管，无需 Git LFS。
+仓库已包含 Windows 运行时 `runtime/node.exe`，Release 页面自动生成的
+`Source code (zip)` 解压后即可一键启动，不需要另外上传压缩包。
+仓库内单文件均小于 100MB，可直接用普通 git 托管，无需 Git LFS。

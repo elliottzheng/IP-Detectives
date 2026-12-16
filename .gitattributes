@@ -13,3 +13,5 @@
 *.webp binary
 *.png binary
 *.jpg binary
+
+*.exe binary

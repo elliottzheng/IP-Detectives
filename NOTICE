@@ -80,6 +80,10 @@ Copyright (c) 2026 郑英林
    typewriter                 Pixabay / freesound_community
    impact-sounds / interface-sounds / ui-audio   Kenney (CC0) https://kenney.nl
 
+3. Windows 运行时：Node.js v22.22.3（MIT License），随附于
+   runtime/node.exe，许可全文见 runtime/LICENSE-node.txt。
+   https://nodejs.org/
+
 四、其他说明
 
 第一话的美术、配音与视频由生成式 AI 工具辅助制作，经作者设计角色、设定

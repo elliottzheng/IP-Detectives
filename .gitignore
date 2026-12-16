@@ -3,7 +3,6 @@
 /学生快捷方式_*.url
 
 # 本地运行环境
-/runtime/
 node_modules/
 
 # 日志与临时文件
