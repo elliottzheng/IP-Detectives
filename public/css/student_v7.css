@@ -552,3 +552,14 @@ body.solo #game, body.solo #arena { height: 100vh; }
 #soloHint { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 150; padding: 7px 18px; border-radius: 999px; background: rgba(8,14,34,.62); border: 1px solid rgba(160,190,255,.35); color: #dbe6ff; font-size: 14px; letter-spacing: .5px; white-space: nowrap; pointer-events: none; backdrop-filter: blur(6px); transition: opacity .6s ease; opacity: 1; }
 #soloHint.fade { opacity: 0; }
 @media (max-width: 600px) { #soloHint { font-size: 12px; bottom: 16px; padding: 6px 12px; } }
+
+/* ===== 单机沉浸模式：证物册 / 进制转换器常驻右上角 ===== */
+#soloDock { position: fixed; top: 14px; right: 14px; z-index: 180; display: none; flex-direction: column; align-items: flex-end; gap: 10px; }
+body.solo #soloDock { display: flex; }
+#soloDock > * { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px !important; border-radius: 12px !important; background: rgba(8,14,34,.72) !important; border: 1.5px solid rgba(150,185,255,.45) !important; color: #eef3ff !important; font: 800 15px/1 inherit !important; cursor: pointer; backdrop-filter: blur(8px); box-shadow: 0 6px 20px rgba(0,0,0,.35); transition: .15s; white-space: nowrap; }
+#soloDock > *:hover { border-color: #f5c542 !important; background: rgba(18,32,82,.88) !important; }
+#soloDock > .hide { display: none !important; }
+#soloDock .gi, #soloDock .ic, #soloDock i[data-ic] svg { width: 20px; height: 20px; }
+#soloDock #recBtn b { background: #f5c542; color: #2a1a00; border-radius: 10px; padding: 0 6px; font-size: 12px; display: inline-block; min-width: 18px; text-align: center; }
+body.solo #soloDock #convBtn { font-size: 15px !important; gap: 6px !important; }
+body.solo #book, body.solo #convBox { top: 0 !important; height: 100vh !important; }

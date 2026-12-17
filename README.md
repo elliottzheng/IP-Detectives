@@ -10,11 +10,11 @@
 
 [![Code License](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Content License](https://img.shields.io/badge/content-CC%20BY%204.0-gold.svg)](LICENSE-CONTENT)
-[![Release](https://img.shields.io/badge/release-v1.0.0-green.svg)](https://github.com/elliottzheng/IP-Detectives/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/badge/release-v1.0.1-green.svg)](https://github.com/elliottzheng/IP-Detectives/releases/tag/v1.0.1)
 
 ## 下载即玩（Release）
 
-到 [Releases](https://github.com/elliottzheng/IP-Detectives/releases/tag/v1.0.0)
+到 [Releases](https://github.com/elliottzheng/IP-Detectives/releases/tag/v1.0.1)
 页面下载 `Source code (zip)`，解压到任意目录，双击 **`启动游戏.bat`**，
 浏览器会自动打开游戏。包内已内置 Windows 版 `runtime/node.exe`，
 **不需要安装 Node.js**，也无需联网。
@@ -38,9 +38,10 @@ node server.js --solo
 
 Windows 下双击 `启动游戏.bat`。浏览器会打开 `http://localhost:8080/`，
 跳过登录和老师控制台，直接以个人模式从头游玩。画面保持沉浸式全屏演出：
-顶栏默认隐藏，鼠标移到屏幕顶部才滑出（上一步 / 下一步 / 目录 / 证物册 /
-进制转换器 / 全屏），点击画面或按空格、回车、方向键推进，底部有轻量操作
-提示；质证自动判定，想不出来可以用“看答案”。进度自动保存在 `data/solo/`。
+顶栏默认隐藏，鼠标移到屏幕顶部才滑出（上一步 / 下一步 / 全屏）；证物册与
+进制转换器常驻右上角，随时可以打开；单机模式不提供章节目录跳转。点击画面
+或按空格、回车、方向键推进，底部有轻量操作提示；质证自动判定，想不出来
+可以用“看答案”。进度自动保存在 `data/solo/`。
 
 课堂模式：
 

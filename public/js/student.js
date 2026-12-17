@@ -157,7 +157,7 @@ function soloHintForStep(st) {
   if (!SOLO) return;
   if (!st) return soloHideHint();
   if (isWatch(st)) soloShowHint("点击画面 / 空格 继续 · 鼠标移到顶部打开菜单");
-  else soloShowHint("鼠标移到顶部打开证物册与工具");
+  else soloShowHint("右上角可随时打开证物册与进制转换器");
 }
 
 /* ---------- 单机游玩：跳过登录，直接进入自由游玩房间 ---------- */
@@ -172,6 +172,11 @@ async function soloStart(w) {
   SS.setItem(G.lsKey("sid"), r.sid || ""); touch();
   const out = $("tbOut"); if (out) out.classList.add("hide");
   const tag = document.querySelector("#freeCtl .fr-tag"); if (tag) tag.textContent = "单人游玩";
+  // 单机模式不提供章节目录跳转；证物册与进制转换器常驻右上角
+  const tocBtn = document.querySelector('#freeCtl [data-f="toc"]'); if (tocBtn) tocBtn.remove();
+  const dock = document.createElement("div"); dock.id = "soloDock";
+  document.body.appendChild(dock);
+  ["recBtn", "convBtn"].forEach((id) => { const el = $(id); if (el) dock.appendChild(el); });
   initSoloUI();
   start();
 }
