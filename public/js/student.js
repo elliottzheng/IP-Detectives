@@ -115,6 +115,51 @@ function logout() {
 }
 if ($("tbOut")) $("tbOut").onclick = logout;
 
+/* ---------- 单机沉浸模式：顶栏自动隐藏 + 底部操作提示 ---------- */
+let soloBarTimer = 0, soloHintTimer = 0;
+function initSoloUI() {
+  if (!SOLO) return;
+  const top = $("top");
+  if (!top) return;
+  const show = () => { top.classList.add("show"); clearTimeout(soloBarTimer); };
+  const hideSoon = (ms) => {
+    clearTimeout(soloBarTimer);
+    soloBarTimer = setTimeout(() => {
+      if (!top.matches(":hover") && !top.contains(document.activeElement)) top.classList.remove("show");
+    }, ms == null ? 2400 : ms);
+  };
+  document.addEventListener("mousemove", (e) => {
+    if (e.clientY <= 88) show();
+    else if (top.classList.contains("show") && !top.matches(":hover")) hideSoon(1400);
+  });
+  document.addEventListener("touchstart", (e) => {
+    if (e.touches && e.touches[0] && e.touches[0].clientY <= 90) show();
+  }, { passive: true });
+  top.addEventListener("mouseenter", show);
+  top.addEventListener("mouseleave", () => hideSoon(900));
+  top.addEventListener("focusin", show);
+  top.addEventListener("focusout", () => hideSoon(1200));
+}
+function soloHideHint() {
+  const el = $("soloHint");
+  if (el) el.classList.add("fade");
+}
+function soloShowHint(text) {
+  if (!SOLO) return;
+  let el = $("soloHint");
+  if (!el) { el = document.createElement("div"); el.id = "soloHint"; document.body.appendChild(el); }
+  el.textContent = text;
+  el.classList.remove("fade");
+  clearTimeout(soloHintTimer);
+  soloHintTimer = setTimeout(() => el.classList.add("fade"), 2800);
+}
+function soloHintForStep(st) {
+  if (!SOLO) return;
+  if (!st) return soloHideHint();
+  if (isWatch(st)) soloShowHint("点击画面 / 空格 继续 · 鼠标移到顶部打开菜单");
+  else soloShowHint("鼠标移到顶部打开证物册与工具");
+}
+
 /* ---------- 单机游玩：跳过登录，直接进入自由游玩房间 ---------- */
 async function soloStart(w) {
   document.body.classList.add("solo");
@@ -127,6 +172,7 @@ async function soloStart(w) {
   SS.setItem(G.lsKey("sid"), r.sid || ""); touch();
   const out = $("tbOut"); if (out) out.classList.add("hide");
   const tag = document.querySelector("#freeCtl .fr-tag"); if (tag) tag.textContent = "单人游玩";
+  initSoloUI();
   start();
 }
 
@@ -201,6 +247,7 @@ function onState(s) {
     const newStep = !viewKey.startsWith(s.pos + "|");
     if (newStep) { L = {}; const fb = $("fb"); if (fb) { fb.classList.add("hide"); clearTimeout(fb._t); } }
     viewKey = k; render(st, newStep);
+    if (SOLO && newStep) soloHintForStep(st);
   } else patch(st);
   bookRefresh(st);
 }
@@ -571,7 +618,7 @@ async function cxPresent(st) {
 addEventListener("keydown", (e) => {
   if (/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) return;
   const st = S && SCRIPT && SCRIPT.steps[S.pos], inCross = st && st.t === "testimony" && S.sub.phase === "cross" && !S.sub.revealed;
-  if (S && S.free && !inCross) { const f = { ArrowRight: "next", PageDown: "next", Enter: "next", ArrowLeft: "prev", PageUp: "prev" }[e.key]; if (f) { e.preventDefault(); freeAct(f); } return; }
+  if (S && S.free && !inCross) { const f = { ArrowRight: "next", ArrowDown: "next", " ": "next", PageDown: "next", Enter: "next", ArrowLeft: "prev", ArrowUp: "prev", PageUp: "prev" }[e.key]; if (f) { e.preventDefault(); freeAct(f); } return; }
   if (!L.cx) return;
   const k = { ArrowLeft: "prev", ArrowRight: "next", Enter: "adv", " ": "adv" }[e.key]; if (k) { e.preventDefault(); window.CrossUI.cmd(k); }
 });

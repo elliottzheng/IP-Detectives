@@ -38,6 +38,7 @@
 | [LICENSE](../LICENSE) | 引擎代码许可（MIT） |
 | [LICENSE-CONTENT](../LICENSE-CONTENT) | 第一话内容许可（CC BY 4.0） |
 | [NOTICE](../NOTICE) | 署名格式与第三方素材/运行时许可 |
+| [交接文档](交接文档.md) | 项目现状、发布流程、Gitee 镜像、待办与验证清单 |
 
 ## 快速入口
 

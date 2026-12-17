@@ -541,3 +541,14 @@
 .v6trap { margin: 8px 0 4px; padding: 8px 12px; border-radius: 10px; background: rgba(220, 38, 38, .22); border: 2px solid #ff6b6b; color: #ffd9d9; font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
 .v6trap .gi { width: 18px; height: 18px; flex: none; }
 .v6trap b { color: #ffd96a; }
+
+/* ===== 单机沉浸模式：顶栏默认隐藏，移到屏幕上沿才滑出 ===== */
+body.solo #top { position: fixed; top: 0; left: 0; right: 0; z-index: 200; transform: translateY(-110%); transition: transform .26s cubic-bezier(.2,.8,.2,1); border-bottom: 2px solid rgba(245,197,66,.75); box-shadow: 0 12px 32px rgba(0,0,0,.55); }
+body.solo #top.show { transform: translateY(0); }
+body.solo #top .fr-tag { color: #ffe9a8; background: rgba(255,255,255,.12); border: 1px solid rgba(245,197,66,.5); }
+body.solo #freeCtl .fr-next { background: linear-gradient(180deg,#ffd96a,#c58f16); color: #2a1a00; border-color: rgba(255,255,255,.85); }
+body.solo #freeCtl .fr-next:hover { background: linear-gradient(180deg,#ffe590,#d9a021); }
+body.solo #game, body.solo #arena { height: 100vh; }
+#soloHint { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 150; padding: 7px 18px; border-radius: 999px; background: rgba(8,14,34,.62); border: 1px solid rgba(160,190,255,.35); color: #dbe6ff; font-size: 14px; letter-spacing: .5px; white-space: nowrap; pointer-events: none; backdrop-filter: blur(6px); transition: opacity .6s ease; opacity: 1; }
+#soloHint.fade { opacity: 0; }
+@media (max-width: 600px) { #soloHint { font-size: 12px; bottom: 16px; padding: 6px 12px; } }
