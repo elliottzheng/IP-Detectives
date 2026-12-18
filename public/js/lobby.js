@@ -98,12 +98,12 @@ window.Lobby = (() => {
     const pv = (G.EP.meta.cover && G.EP.meta.cover.pv) || {};
     const src = "assets/" + (pvLang === "jp" ? (pv.jp || pv.zh) : (pv.zh || pv.jp));
     return `<div class="lb-pvw">
-      <div class="lb-pvbar">
-        ${pv.zh ? `<button class="btn sm ${pvLang === "zh" ? "blue" : "ghost"}" data-pvl="zh">中文配音版</button>` : ""}
-        ${pv.jp ? `<button class="btn sm ${pvLang === "jp" ? "blue" : "ghost"}" data-pvl="jp">日语配音版</button>` : ""}
-        <span class="lb-tip" style="margin:0">默认静音带字幕，点播放器右下角喇叭可开声音</span>
+      <div class="lb-pv-bar">
+        ${pv.zh ? `<button class="btn sm ${pvLang === "zh" ? "on" : "ghost"}" data-pvl="zh">中文配音版</button>` : ""}
+        ${pv.jp ? `<button class="btn sm ${pvLang === "jp" ? "on" : "ghost"}" data-pvl="jp">日语配音版</button>` : ""}
+        <span class="lb-pv-note">默认静音带字幕，点播放器右下角喇叭可开声音</span>
       </div>
-      <video id="lbPvVid" class="lb-pvvid" src="${src}" controls muted playsinline autoplay></video>
+      <div class="lb-pv-wrap"><video id="lbPvVid" src="${src}" controls muted playsinline autoplay></video></div>
     </div>`;
   }
 

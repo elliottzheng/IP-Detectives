@@ -10,11 +10,11 @@
 
 [![Code License](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Content License](https://img.shields.io/badge/content-CC%20BY%204.0-gold.svg)](LICENSE-CONTENT)
-[![Release](https://img.shields.io/badge/release-v1.0.2-green.svg)](https://github.com/elliottzheng/IP-Detectives/releases/tag/v1.0.2)
+[![Release](https://img.shields.io/badge/release-v1.0.3-green.svg)](https://github.com/elliottzheng/IP-Detectives/releases/tag/v1.0.3)
 
 ## 下载即玩（Release）
 
-到 [Releases](https://github.com/elliottzheng/IP-Detectives/releases/tag/v1.0.2)
+到 [Releases](https://github.com/elliottzheng/IP-Detectives/releases/tag/v1.0.3)
 页面下载 `Source code (zip)`，解压到任意目录，双击 **`启动游戏.bat`**，
 浏览器会自动打开游戏。包内已内置 Windows 版 `runtime/node.exe`，
 **不需要安装 Node.js**，也无需联网。

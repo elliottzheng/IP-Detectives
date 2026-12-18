@@ -31,6 +31,15 @@
 
 /* 课前大厅：四个模块卡片 + 单模块展开 */
 #lobby{padding-bottom:24px}
+.lb-h{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.lb-h h2{flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:24px;color:#f5c542;margin:0;min-width:0}
+.lb-h h2 .gi,.lb-h h2 .ic{width:30px;height:30px;flex:none}
+.lb-h h2 small{font-size:16px;font-weight:700;color:#cfe0ff}
+.lb-wait{display:flex;align-items:center;gap:6px;flex:none;font-size:16px;color:#cfe0ff}
+.lb-wait .dot,.lb-wait i{width:12px;height:12px;border-radius:50%;background:#f5c542;box-shadow:0 0 10px #f5c542;animation:blink 1.4s infinite;flex:none}
+.lb-back{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.lb-back .btn{width:auto;margin:0;padding:8px 16px;flex:none}
+.lb-back h3{flex:1;display:flex;align-items:center;gap:8px;font-size:24px;color:#f5c542;margin:0;min-width:0}
 .lb-goal{display:flex;align-items:center;gap:12px;font-size:19px;line-height:1.5;padding:12px 18px;border-radius:14px;margin-bottom:14px;background:linear-gradient(90deg,#3a2a08,#1a1204);border:3px solid #f5c542;box-shadow:0 0 24px rgba(245,197,66,.25)}
 .lb-goal>.gi,.lb-goal>.ic{width:34px;height:34px;flex:none;animation:lgSpin 3s ease-in-out infinite}
 .lb-goal span{flex:1}
@@ -491,6 +500,7 @@
 @keyframes mkShk { 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
 
 /* 课前大厅预告片模块 */
+.lb-pvw { max-width: 960px; margin: 0 auto; }
 .lb-pv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .lb-pv-bar .btn.on { background: linear-gradient(180deg, #f5c542, #c98600); color: #2a1a00; border-color: #fff; }
 .lb-pv-note { font-size: 13px; color: #9fb6ff; margin-left: auto; }
