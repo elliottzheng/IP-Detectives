@@ -4,10 +4,16 @@ function createSSE({ buildShared, buildForClient, onScheduleSave }) {
   let bumpTimer = null;
 
   function sendOne(c, shared) {
+    if (!c || !c.res || c.res.writableEnded || c.res.destroyed) {
+      clients.delete(c);
+      return;
+    }
     try {
       const payload = buildForClient(shared, c.role, c.pid);
       c.res.write("data: " + JSON.stringify(payload) + "\n\n");
-    } catch (e) {}
+    } catch (e) {
+      clients.delete(c);
+    }
   }
 
   function flush() {
@@ -35,7 +41,8 @@ function createSSE({ buildShared, buildForClient, onScheduleSave }) {
 
   const heartbeat = setInterval(() => {
     clients.forEach((c) => {
-      try { c.res.write(": ping\n\n"); } catch (e) {}
+      if (!c || !c.res || c.res.writableEnded || c.res.destroyed) { clients.delete(c); return; }
+      try { c.res.write(": ping\n\n"); } catch (e) { clients.delete(c); }
     });
   }, 15000);
   if (heartbeat.unref) heartbeat.unref();

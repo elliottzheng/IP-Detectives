@@ -15,6 +15,7 @@ const MIME = {
   ".mp3": "audio/mpeg",
   ".ogg": "audio/ogg",
   ".mp4": "video/mp4",
+  ".webm": "video/webm",
   ".svg": "image/svg+xml",
   ".woff2": "font/woff2",
 };
@@ -105,7 +106,7 @@ function serveFile(req, res, file) {
       "Accept-Ranges": "bytes",
       ETag: etag,
       "Last-Modified": lastMod,
-      "Cache-Control": isAsset ? "public, max-age=86400" : "no-cache",
+      "Cache-Control": isAsset ? "public, max-age=604800, stale-while-revalidate=86400" : "no-cache",
     };
 
     const pipeStream = (opts) => {
