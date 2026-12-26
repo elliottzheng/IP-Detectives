@@ -4,7 +4,29 @@ const SOUND_PV = Q.has("sound");
 const PREVIEW = Q.has("preview") && !SOUND_PV;
 const VIEWER = Q.has("viewer");
 let MUTED = VIEWER && sessionStorage.getItem("ipc_snd") !== "1";
-const vdir = () => (VIEWER && STATE && STATE.settings && STATE.settings.stuVideo === "lo" ? "video_lo/" : "video/");
+/* 网络感知：实测吞吐 + 浏览器连接信息 + 播放卡顿事件，供画质选择与预加载调度共用 */
+const Net = (() => {
+  let emaBps = 0, lastWaitingAt = 0;
+  document.addEventListener("waiting", () => { lastWaitingAt = Date.now(); }, true);
+  document.addEventListener("stalled", () => { lastWaitingAt = Date.now(); }, true);
+  return {
+    note(bytes, ms) {
+      if (!bytes || ms < 30) return;
+      const bps = bytes / (ms / 1000);
+      emaBps = emaBps ? emaBps * 0.6 + bps * 0.4 : bps;
+    },
+    get bps() { return emaBps; },
+    slow() {
+      const c = navigator.connection || {};
+      if (c.saveData) return true;
+      if (/^(slow-2g|2g|3g)$/.test(c.effectiveType || "")) return true;
+      return !!(emaBps && emaBps < 180 * 1024); // 实测 < 约 1.4Mbps 视为低带宽
+    },
+    waitingRecently(ms) { return Date.now() - lastWaitingAt < ms; },
+  };
+})();
+const vdir = () => (VIEWER && ((STATE && STATE.settings && STATE.settings.stuVideo === "lo") || Net.slow()) ? "video_lo/" : "video/");
+const loopDir = () => (VIEWER ? "video_lo/" : vdir()); // 待机循环视频学生端永远流畅版，不下高清
 const BDIR = VIEWER ? "bgm_lo/" : "bgm/";
 const KEY = Q.get("key") ? "&key=" + Q.get("key") : "";
 const $ = (id) => document.getElementById(id);
@@ -24,26 +46,137 @@ const Audio2 = window.createStageAudio({
   isSoundPv: () => SOUND_PV,
 });
 const Solo = Audio2.solo;
-// 真正的 Blob URL 预加载缓存（避免 fetch 200 缓存无法被 <video> 206 Range 命中导致的双倍带宽浪费）
+// Blob URL 预加载缓存：分片 Range 下载（每片之间可让路/限速）、在途去重。
+// 避免 fetch 200 缓存无法被 <video> 206 Range 命中导致的双倍带宽浪费。
 const VideoCache = (() => {
-  const map = new Map();
+  const map = new Map(), pending = new Map();
   let bytes = 0;
-  const MAX_BYTES = 28 * 1024 * 1024;
+  const MAX_BYTES = 48 * 1024 * 1024, CHUNK = 384 * 1024;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   return {
     resolve(url) { return map.get(url) || url; },
-    async store(url) {
-      if (map.has(url) || bytes >= MAX_BYTES) return false;
-      try {
-        const res = await fetch(url);
-        if (!res.ok) return false;
-        const blob = await res.blob();
-        if (bytes + blob.size > MAX_BYTES) return false;
-        bytes += blob.size;
-        map.set(url, URL.createObjectURL(blob));
-        return true;
-      } catch (e) { return false; }
+    has(url) { return map.has(url) || pending.has(url); },
+    // gate: 每片下载前调用，返回后才继续（调度器在此等待 idle 窗口）
+    // rate: {factor, capBps} 预加载速率预算占实测带宽的比例与上限
+    store(url, gate, rate) {
+      if (map.has(url)) return Promise.resolve(true);
+      if (pending.has(url)) return pending.get(url);
+      if (bytes >= MAX_BYTES) return Promise.resolve(false);
+      const job = (async () => {
+        try {
+          const parts = [];
+          let off = 0, total = Infinity;
+          while (off < total) {
+            if (gate) await gate();
+            const t0 = performance.now();
+            const res = await fetch(url, { headers: { Range: `bytes=${off}-${off + CHUNK - 1}` }, priority: "low" });
+            if (!res.ok && res.status !== 206) return false;
+            const buf = await res.arrayBuffer();
+            const ms = performance.now() - t0;
+            Net.note(buf.byteLength, ms);
+            if (res.status === 200) { parts.length = 0; parts.push(buf); total = buf.byteLength; off = total; break; }
+            const m = /\/(\d+)$/.exec(res.headers.get("Content-Range") || "");
+            if (m) total = parseInt(m[1], 10);
+            if (!buf.byteLength) break;
+            parts.push(buf); off += buf.byteLength;
+            if (buf.byteLength < CHUNK) break;
+            // 限速：把平均速率压到预算内，给当前播放留带宽
+            if (rate && Net.bps) {
+              const target = Math.min(rate.capBps, Math.max(50 * 1024, Net.bps * rate.factor));
+              const wait = (buf.byteLength / target) * 1000 - ms;
+              if (wait > 30) await sleep(Math.min(wait, 8000));
+            }
+          }
+          const blob = new Blob(parts, { type: url.endsWith(".webm") ? "video/webm" : "video/mp4" });
+          if (!blob.size || bytes + blob.size > MAX_BYTES) return false;
+          bytes += blob.size;
+          map.set(url, URL.createObjectURL(blob));
+          return true;
+        } catch (e) { return false; } finally { pending.delete(url); }
+      })();
+      pending.set(url, job);
+      return job;
     },
     get size() { return map.size; },
+  };
+})();
+
+/* ---------------- 素材调度器 ----------------
+   原则：播放只加载自己的；预加载只在真 idle 时无感进行，绝不跟当前
+   视频/配音抢带宽。idle = 页面可见 + 最近无播放卡顿 + 当前步的 P0
+   素材已抢先 + 不在台词/全屏视频播放中（远期素材）。
+   优先级按剧本距离：下一步要用的先下，远期只下流畅版保底；
+   格式感知：能播 VP9 Alpha 就预加载 WebM（与实际播放一致），
+   低带宽/流畅档则预加载 video_lo，不再白下高清 MP4。 */
+const AssetScheduler = (() => {
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const canAlpha = (() => { try { return !!document.createElement("video").canPlayType('video/webm; codecs="vp9"'); } catch (e) { return false; } })();
+  let queue = [], running = false, started = false, lastPos = null, posChangedAt = 0;
+  const clipUrl = (name) => (canAlpha && vdir() === "video/" ? A + "video_alpha/" + name + ".webm" : A + vdir() + name + ".mp4");
+
+  function rebuild(pos) {
+    const items = new Map();
+    const add = (url, prio, kind) => { if (url && !VideoCache.has(url) && (!items.has(url) || items.get(url).prio > prio)) items.set(url, { url, prio, kind }); };
+    if (SCRIPT && SCRIPT.steps) {
+      let voices = 0;
+      for (let i = Math.max(0, pos + 1); i < SCRIPT.steps.length; i++) {
+        const s = SCRIPT.steps[i], dist = i - pos;
+        if (s.t === "video" && s.src) add(A + vdir() + s.src + ".mp4", dist, "video");
+        else if (s.t === "anim" && s.clip) add(clipUrl(s.clip), dist, "video");
+        else if (s.t === "say" && voices < 4) { voices++; add(A + "voice/" + ScriptParser.voiceId(s.who, s.text) + ".mp3?v=126", dist, "voice"); }
+      }
+    }
+    // 远期保底：预告顺序 + 全部片段，低优先级（格式与播放一致）
+    const order = ((G.EP.cast && G.EP.cast.prefetchOrder) || []).filter((n) => !["cover_idle", "ending_idle", "ep2_idle"].includes(n));
+    [...new Set(order.concat(Object.keys(G.CLIPS || {})))].forEach((n, i) => {
+      add(G.CLIPS && G.CLIPS[n] ? clipUrl(n) : A + vdir() + n + ".mp4", 1000 + i, "video");
+    });
+    queue = [...items.values()].sort((a, b) => a.prio - b.prio);
+  }
+
+  async function gate(item) {
+    for (;;) {
+      if (document.hidden) { await sleep(1000); continue; }
+      if (Net.waitingRecently(4000)) { await sleep(800); continue; }
+      // 当前步的 P0 素材先行：位置刚变化时预加载让路 2 秒
+      if (Date.now() - posChangedAt < 2000) { await sleep(500); continue; }
+      // 台词/全屏视频播放中，远期素材暂停；近未来（≤10 步）限速继续
+      const cur = SCRIPT && STATE && SCRIPT.steps[STATE.pos];
+      if (cur && (cur.t === "say" || cur.t === "video") && item.prio > 10) { await sleep(800); continue; }
+      return;
+    }
+  }
+
+  async function run() {
+    if (running) return;
+    running = true;
+    try {
+      while (queue.length) {
+        const item = queue.shift();
+        if (VideoCache.has(item.url)) continue;
+        if (item.kind === "voice") {
+          await gate(item);
+          try { const r = await fetch(item.url, { priority: "low" }); if (r.ok) await r.blob(); } catch (e) {}
+        } else {
+          const near = item.prio <= 10;
+          await VideoCache.store(item.url, () => gate(item), near ? { factor: 0.6, capBps: 1536 * 1024 } : { factor: 0.25, capBps: 512 * 1024 });
+        }
+      }
+    } finally { running = false; }
+  }
+
+  return {
+    update(state) {
+      if (!VIEWER || !state) return;
+      if (state.pos !== lastPos) { lastPos = state.pos; posChangedAt = Date.now(); rebuild(state.pos); }
+      if (!started) {
+        started = true;
+        // 课堂全班错峰（单人/自由模式不用等）；大厅等待期就是预加载窗口
+        const pid = Q.get("pid") || "";
+        let h = 0; for (const ch of pid) h = (h * 31 + ch.charCodeAt(0)) % 12000;
+        setTimeout(run, state.free ? 800 : 3000 + h);
+      } else run();
+    },
   };
 })();
 
@@ -626,7 +759,7 @@ function endingRender(live) {
   const cr = (STATE.credits || []).map(G.esc);
   const roll = cr.map((n) => `<div>${n}</div>`).join("");
   const edVid = ed.video || "ending_idle.mp4", edPoster = A + (ed.poster || "bg/ending_idle_poster.jpg");
-  E.innerHTML = `<video class="ed-art" src="${A}${bgForceLo ? "video_lo/" : vdir()}${edVid}" poster="${edPoster}" autoplay muted loop playsinline disablepictureinpicture></video><div class="ed-shade"></div>
+  E.innerHTML = `<video class="ed-art" src="${A}${bgForceLo ? "video_lo/" : loopDir()}${edVid}" poster="${edPoster}" autoplay muted loop playsinline disablepictureinpicture></video><div class="ed-shade"></div>
     <div class="ed-stamp"><span>结</span><span>案</span></div>
     ${cr.length ? `<div class="ed-cred"><div class="ec-h">${G.ic("star")} 感谢这些见习侦探</div><div class="ec-win"><div class="ec-roll ${cr.length > 8 ? "go" : ""}" style="animation-duration:${Math.max(12, cr.length * 1.6)}s">${roll}${cr.length > 8 ? roll : ""}</div></div><div class="ec-n">共 <b>${cr.length}</b> 名</div></div>` : ""}
     <div class="ed-bar">
@@ -678,7 +811,7 @@ function buildCoverHtml() {
   const m = G.EP.meta || {}, cv = m.cover || {};
   const mainChars = [...(m.seriesMain || "探案社")].map((ch) => `<span>${G.esc(ch)}</span>`).join("");
   const cvVid = cv.video || "cover_idle.mp4", cvPoster = A + (cv.poster || "bg/cover_idle_poster.jpg");
-  return `<video class="cv-art" src="${A}${bgForceLo ? "video_lo/" : vdir()}${cvVid}" poster="${cvPoster}" autoplay muted loop playsinline disablepictureinpicture></video><div class="cv-shade"></div>
+  return `<video class="cv-art" src="${A}${bgForceLo ? "video_lo/" : loopDir()}${cvVid}" poster="${cvPoster}" autoplay muted loop playsinline disablepictureinpicture></video><div class="cv-shade"></div>
     <div class="cv-logo"><div class="cv-ip">${G.esc(m.seriesBadge || "IP")}</div><div class="cv-main">${mainChars}</div>
       <div class="cv-en">${G.esc(m.seriesEn || "").replace(/\s+/g, "&nbsp;")}</div>
       <div class="cv-ep"><b>${G.esc(m.epLabel || "")}</b>${G.esc(m.title || "")}</div></div>
@@ -714,7 +847,7 @@ function onPos(from, to) {
   else runBlocking(s, live);
 }
 
-let lastPeekSeq = 0, prefetchStarted = false;
+let lastPeekSeq = 0;
 function renderTipBanner(tb) {
   let el = $("tipBar");
   if (!tb || !tb.text) { if (el) el.classList.remove("on"); return; }
@@ -725,7 +858,7 @@ function renderTipBanner(tb) {
 
 function onState(s) {
   const firstState = !STATE; STATE = s;
-  if (VIEWER && !prefetchStarted) { prefetchStarted = true; prefetch(); }
+  AssetScheduler.update(s);
   if (!SCRIPT) return;
   renderTipBanner(s.tipBanner);
   if (firstState) lastPeekSeq = (s.peekCmd && s.peekCmd.seq) || 0;
@@ -808,17 +941,6 @@ function soundBtn() {
     Audio2.refreshBgm();
   };
   draw(); document.body.appendChild(b);
-}
-function prefetch() {
-  // 只错峰预加载短小剧情动作片段到 Blob URL（排除 1080p 大体积循环待机背景，避免机房带宽峰值与双倍下载）
-  const heavyLoops = new Set(["cover_idle", "ending_idle", "ep2_idle"]);
-  const order = ((G.EP.cast && G.EP.cast.prefetchOrder) || []).filter((n) => !heavyLoops.has(n));
-  const names = [...new Set(order.concat(Object.keys(G.CLIPS || {})))];
-  setTimeout(async function next() {
-    const n = names.shift(); if (!n) return;
-    if (!document.hidden) await VideoCache.store(A + vdir() + n + ".mp4");
-    setTimeout(next, 2000 + Math.random() * 3000);
-  }, 5000 + Math.random() * 25000);
 }
 window.kick = () => { try { Audio2.ac().resume(); } catch (e) {} if (!MUTED) { Solo.claim(); Audio2.restart(); } };
 if (!PREVIEW && !VIEWER && !SOUND_PV) ["pointerdown", "keydown"].forEach((t) => addEventListener(t, () => { if (Audio2.yielded && !$("start")) { Solo.claim(); Audio2.ac().resume(); } }, true));
