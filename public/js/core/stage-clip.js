@@ -186,13 +186,46 @@ window.createStageClip = function ({ canvasEl, charEl, assetBase, getVideoDir, r
     }
   };
 
-  function play(name, done, fb, retryLo) {
+  // 原生 VP9 Alpha 透明视频通道（零 CPU 逐像素抠像、零 WebGL，全剧集通用；不可用时自动降级到 2D Canvas MP4 抠像）
+  const wrap = charEl && charEl.parentElement;
+  const canVp9Alpha = Boolean(wrap && vid.canPlayType && vid.canPlayType('video/webm; codecs="vp9"'));
+  let alphaVid = null;
+  let alphaMode = false;
+  if (canVp9Alpha) {
+    alphaVid = document.getElementById("alphaClip");
+    if (!alphaVid) {
+      alphaVid = document.createElement("video");
+      alphaVid.id = "alphaClip";
+      alphaVid.className = "hide";
+      alphaVid.muted = true;
+      alphaVid.playsInline = true;
+      alphaVid.preload = "auto";
+      alphaVid.setAttribute("playsinline", "");
+      alphaVid.setAttribute("webkit-playsinline", "");
+      alphaVid.style.cssText =
+        "position:absolute;left:50%;bottom:0;max-width:1300px;transform:translateX(-50%);transform-origin:50% 100%;pointer-events:none;";
+      wrap.insertBefore(alphaVid, cv || null);
+    }
+  }
+
+  function stopAlpha() {
+    alphaMode = false;
+    if (!alphaVid) return;
+    alphaVid.onerror = null;
+    alphaVid.onplaying = null;
+    alphaVid.onended = null;
+    alphaVid.ontimeupdate = null;
+    alphaVid.pause();
+    if (alphaVid.getAttribute("src")) { alphaVid.removeAttribute("src"); alphaVid.load(); }
+    alphaVid.classList.add("hide");
+  }
+
+  function play(name, done, fb, retryLo, skipAlpha) {
     const cfg = G.CLIPS && G.CLIPS[name];
     if (!cfg || !ctx || clipDisabled) { done && done(false); return false; }
     stop();
     const tok = ++playTok;
     curName = name;
-    curDir = (forceLo || retryLo) ? "video_lo/" : getVideoDir();
     fallback = fb || null;
     onDone = done || null;
     hold = cfg.hold || 0;
@@ -202,6 +235,57 @@ window.createStageClip = function ({ canvasEl, charEl, assetBase, getVideoDir, r
     badFrames = 0;
     playing = true;
 
+    // 优先使用离线精抠的原生透明 VP9 WebM（0 getImageData、0 主线程像素循环）
+    if (alphaVid && !skipAlpha && !retryLo && getVideoDir() !== "video_lo/") { // 流畅档/低带宽不下高清 WebM，走 video_lo MP4
+      alphaMode = true;
+      const rawWebm = assetBase + "video_alpha/" + name + ".webm";
+      alphaVid.src = resolveUrl ? resolveUrl(rawWebm) : rawWebm;
+      alphaVid.currentTime = 0;
+      alphaVid.style.height = (cfg.h || 1010) + "px";
+      alphaVid.style.bottom = (cfg.b || 0) + "px";
+      alphaVid.style.transform = "translateX(calc(-50% + " + (cfg.x || 0) + "px))";
+      alphaVid.classList.add("hide");
+      cv.classList.add("hide");
+      charEl.classList.add("hide");
+
+      const fallbackToCanvas = () => {
+        if (tok !== playTok) return;
+        const d = onDone, f = fallback;
+        play(name, d, f, false, true);
+      };
+
+      alphaVid.onplaying = () => {
+        if (tok !== playTok || !playing) return;
+        if (!revealed && alphaVid.videoWidth > 0) {
+          revealed = true;
+          clearTimeout(startTimer); startTimer = 0;
+          alphaVid.classList.remove("hide");
+        }
+      };
+      alphaVid.onended = () => finish(tok);
+      alphaVid.ontimeupdate = () => {
+        if (!playing || tok !== playTok) return;
+        if (!revealed && alphaVid.videoWidth > 0 && alphaVid.readyState >= 2) {
+          revealed = true;
+          clearTimeout(startTimer); startTimer = 0;
+          alphaVid.classList.remove("hide");
+        }
+        if ((hold && alphaVid.currentTime >= hold) || (end && alphaVid.currentTime >= end)) {
+          alphaVid.pause();
+          finish(tok);
+        }
+      };
+      alphaVid.onerror = fallbackToCanvas;
+      startTimer = setTimeout(() => {
+        if (tok === playTok && playing && !revealed) fallbackToCanvas();
+      }, 2400);
+
+      alphaVid.play().catch(fallbackToCanvas);
+      return true;
+    }
+
+    alphaMode = false;
+    curDir = (forceLo || retryLo) ? "video_lo/" : getVideoDir();
     clearCanvas();
     const rawUrl = assetBase + curDir + name + ".mp4";
     vid.src = resolveUrl ? resolveUrl(rawUrl) : rawUrl;
@@ -218,7 +302,7 @@ window.createStageClip = function ({ canvasEl, charEl, assetBase, getVideoDir, r
       if (curDir !== "video_lo/") {
         forceLo = true;
         const d = onDone, f = fallback;
-        play(name, d, f, true);
+        play(name, d, f, true, true);
         return;
       }
       failCurrent(tok);
@@ -228,7 +312,7 @@ window.createStageClip = function ({ canvasEl, charEl, assetBase, getVideoDir, r
       if (curDir !== "video_lo/") {
         forceLo = true;
         const d = onDone, f = fallback;
-        play(name, d, f, true);
+        play(name, d, f, true, true);
         return;
       }
       failCurrent(tok);
@@ -249,6 +333,7 @@ window.createStageClip = function ({ canvasEl, charEl, assetBase, getVideoDir, r
     badFrames = 0;
     cancelNext();
     clearTimeout(startTimer); startTimer = 0;
+    stopAlpha();
     vid.onerror = null;
     vid.pause();
     if (vid.getAttribute("src")) { vid.removeAttribute("src"); vid.load(); }
@@ -258,8 +343,8 @@ window.createStageClip = function ({ canvasEl, charEl, assetBase, getVideoDir, r
     fallback = null;
   }
 
-  function active() { return !cv.classList.contains("hide") || playing; }
-  function mode() { return { engine: "canvas2d", ok: !!ctx && !clipDisabled, forceLo, disabled: clipDisabled }; }
+  function active() { return (alphaVid && !alphaVid.classList.contains("hide")) || !cv.classList.contains("hide") || playing; }
+  function mode() { return { engine: alphaMode ? "vp9-alpha" : "canvas2d", vp9AlphaReady: !!alphaVid, ok: !!ctx && !clipDisabled, forceLo, disabled: clipDisabled }; }
 
   return { play, stop, active, mode };
 };
